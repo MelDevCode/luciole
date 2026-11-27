@@ -76,6 +76,12 @@ public/img/           ← images (served from /img/...)
 6. IPA for any sentence with eSpeak NG
 7. Mon carnet (save searches)
 
+## Backlog (ideas for later)
+
+- Redesign the two Luciole firefly icons: `app/icon.svg` (browser tab) and
+  `public/img/luciole.svg` (Accueil in the menu), and make them match
+- Accueil icon in the painterly style of the icon set (optional)
+
 ## Adding a phonetics rule
 
 Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
