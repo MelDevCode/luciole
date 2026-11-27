@@ -35,7 +35,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${zen.variable} ${cormorant.variable} ${gentium.variable}`}>
-      <body>
+      {/* suppressHydrationWarning: browser extensions (e.g. Grammarly in Edge) add their own
+          attributes to <body> before React loads. This only silences that one warning,
+          for <body> itself, not for anything inside it. */}
+      <body suppressHydrationWarning>
         <Ambiance />
         {children}
       </body>
