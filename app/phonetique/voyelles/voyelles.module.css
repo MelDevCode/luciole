@@ -1,0 +1,154 @@
+/* =========================================================
+   "Les voyelles" · CSS Module
+   A CSS Module only applies to the component that imports it:
+   Next.js renames each class (.vcard → .voyelles_vcard__x7Kq2) so it can't
+   clash with another page. In JSX: className={styles.vcard}.
+   Classes from globals.css (like .greet) are written :global(.greet).
+   ========================================================= */
+
+.vHead :global(.greet) { margin-bottom: 14px; }
+.vLegend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--soft); margin-bottom: 8px; }
+.hl { color: var(--accent); font-weight: 700; }
+.badgeIco { font-weight: 400; margin-right: 4px; }
+
+.vSection { margin-top: 40px; }
+.vTitle {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-size: 22px; font-weight: 700;
+  background: var(--band); color: var(--band-t);
+  padding: 6px 18px; border-radius: 999px;
+}
+.vTitle small { font-weight: 500; font-size: 15px; }
+.vTip {
+  margin: 4px 0 16px;
+  font-size: 15px;
+  background: var(--note-bg); border-radius: 16px;
+  padding: 10px 14px;
+}
+
+/* ---------- Oral grid ---------- */
+/* first column = row labels (Fermées…): as thick as the column headers are tall */
+.vGrid {
+  display: grid;
+  grid-template-columns: 56px repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.gh {
+  text-align: center;
+  font-weight: 600; font-size: 15px; line-height: 1.2;
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 14px;
+  padding: 8px;
+}
+.gh small { font-weight: 500; color: var(--soft); }
+.gh.corner { background: none; border: 0; }
+.gh.mid { background: var(--note-bg); border-color: var(--c2d); }
+.rh {
+  display: grid; place-items: center;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-weight: 600; font-size: 15px; color: var(--band-t);
+  background: var(--band); border-radius: 14px;
+}
+.cell { display: flex; }
+.cell > .vcard { flex: 1; }
+.cell.mid > .vcard { border-color: var(--c2d); }
+
+.vPair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; margin-left: 68px; }   /* 56px label column + 12px gap */
+.vRow  { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+/* ---------- Card ---------- */
+.vcard {
+  background: var(--card);
+  border: 3px solid var(--edge);
+  border-radius: 24px;
+  padding: 14px 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  text-align: center;
+}
+.vtop { display: flex; align-items: center; justify-content: center; position: relative; }
+.vsym {
+  margin: 0;
+  font-family: var(--font-ipa);
+  font-size: 34px; font-weight: 700;
+  color: var(--text);
+}
+.vplay {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: var(--btn); color: #fff; font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 0 var(--btn-d);
+}
+.vplay:active { transform: translateY(calc(-50% + 4px)); box-shadow: none; }
+.vplay.playing { animation: pulse .6s ease infinite alternate; }
+@keyframes pulse { to { transform: translateY(-50%) scale(1.15); } }
+
+.vmouth {
+  width: 100%; max-width: 240px; height: auto;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--edge), 0 0 18px rgba(167, 139, 255, .18);
+}
+.vbadges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.vbadge {
+  display: inline-flex; align-items: center;
+  font-size: 12.5px; font-weight: 600;
+  background: var(--neutral); color: var(--band-t);
+  padding: 3px 9px; border-radius: 10px;
+}
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-2); border: 1.5px solid var(--btn); display: block; }
+.dots i.on { background: var(--btn); }
+.vLegend .dots { vertical-align: middle; margin-right: 4px; }
+
+.vdesc { margin: 0; font-size: 15px; font-weight: 500; }
+.vspell { margin: 0; font-size: 13px; color: var(--soft); }
+.vex { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.vword {
+  font: inherit; font-size: 17px; font-weight: 500;
+  color: var(--text);
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 14px;
+  padding: 3px 12px; cursor: pointer;
+}
+.vword:hover { border-color: var(--btn); }
+.vword.playing { background: var(--btn); border-color: var(--btn); color: #fff; }
+.vword.playing .hl { color: #fff; }
+.vnote {
+  margin: 4px 0 0;
+  font-size: 13px; line-height: 1.35; text-align: left;
+  background: var(--note-bg); border-radius: 12px;
+  padding: 8px 10px;
+}
+.vplay:focus-visible, .vword:focus-visible, .pword:focus-visible {
+  outline: 3px solid var(--text); outline-offset: 2px;
+}
+
+/* ---------- Minimal pairs ---------- */
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; background: var(--band); border-radius: 22px; padding: 14px; }
+.pair { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--surface-2); border-radius: 16px; padding: 10px; }
+.pword {
+  font: inherit; font-size: 17px; font-weight: 600; color: var(--text);
+  display: flex; flex-direction: column; align-items: center; line-height: 1.15;
+  background: var(--neutral); border: 0; border-radius: 12px; padding: 6px 12px; cursor: pointer;
+  box-shadow: 0 3px 0 var(--neutral-d);
+}
+.pword .ipa { font-family: var(--font-ipa); font-size: 15px; font-weight: 400; color: var(--soft); }
+.pword:active { transform: translateY(3px); box-shadow: none; }
+.pword.playing { background: var(--btn); color: #fff; box-shadow: 0 3px 0 var(--btn-d); }
+.pword.playing .ipa { color: #fff; }
+.vs { font-weight: 700; color: var(--accent); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .vGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gh.corner { display: none; }
+  .rh { grid-column: 1 / -1; writing-mode: horizontal-tb; transform: none; padding: 6px; }
+  .vPair { margin-left: 0; }
+  .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .vGrid, .vRow, .vPair { grid-template-columns: minmax(0, 1fr); }
+  .gh { display: none; }
+  .pairs { grid-template-columns: minmax(0, 1fr); }
+}

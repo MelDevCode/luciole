@@ -1,0 +1,38 @@
+"use client";
+/* A clickable example: the word (with *highlighted* letters), its IPA and
+   meaning. Click → plays the recording if there is one, else the voice.
+   Usage: <WordChip ex={{ w: "m*ai*son", ipa: "mɛ.zɔ̃", en: "house" }} audio={RULES_AUDIO} />  */
+import { useState } from "react";
+import { playWord } from "@/lib/audio";
+import Ipa from "./Ipa";
+import styles from "./WordChip.module.css";
+
+export const plainWord = w => w.replace(/\*/g, "");
+
+// "m*ai*son" → m<b>ai</b>son
+export function Highlighted({ word, className }) {
+  return word.split(/(\*[^*]+\*)/).filter(Boolean).map((part, i) =>
+    part.startsWith("*") ? <b key={i} className={className ?? styles.hl}>{part.slice(1, -1)}</b> : part
+  );
+}
+
+export default function WordChip({ ex, audio = {}, compact = false }) {
+  const [playing, setPlaying] = useState(false);
+  const word = plainWord(ex.w);
+
+  async function play() {
+    setPlaying(true);
+    // "grand · grande" → read both, with a pause
+    await playWord(word.replace(/ · /g, ", "), audio[word]);
+    setPlaying(false);
+  }
+
+  return (
+    <button type="button" onClick={play} aria-label={`Écouter ${word}`}
+            className={`${styles.chip} ${compact ? styles.compact : ""} ${playing ? styles.playing : ""}`}>
+      <span className={styles.w}><Highlighted word={ex.w} /></span>
+      <Ipa text={ex.ipa} className={styles.ipa} />
+      {!compact && ex.en && <span className={styles.en}>{ex.en}</span>}
+    </button>
+  );
+}

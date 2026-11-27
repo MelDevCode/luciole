@@ -22,6 +22,17 @@ npm run lint     # check the code with ESLint
 app/                  ← pages (each folder = a URL)
   layout.js           ← wraps every page: fonts, global CSS, sky ambience
   page.js             ← Accueil  →  /
+  phonetique/
+    page.js           ← /phonetique (topic tiles)
+    guide/            ← /phonetique/guide  (Mon guide: printable summary of every rule)
+    lettre-au-son/    ← /phonetique/lettre-au-son (hub of 4 topics)
+      [sujet]/page.js   dynamic route: /groupes, /accents, /lettres-muettes, /consonnes-finales
+      rules.module.css
+    voyelles/         ← /phonetique/voyelles
+      page.js           the page layout (Server Component)
+      VowelCard.js      one vowel card (Client Component: clicks + audio)
+      PairButton.js     one word of a minimal pair
+      voyelles.module.css  styles for this page only (CSS Module)
   not-found.js        ← any page that doesn't exist (yet)
   globals.css         ← Heure bleue styles (colours = CSS variables in :root)
   icon.svg            ← the firefly favicon
@@ -32,12 +43,18 @@ components/           ← reusable pieces of UI
   Ambiance.js         ← stars, hills, mushrooms   ·  Fireflies.js
   Meli.js             ← <Meli pose="lecture" />
   Ipa.js              ← <Ipa text="vu.z‿a.ve" /> with liaison colours
+  WordChip.js         ← clickable example: word · IPA · meaning (+ audio)
   TodayLine.js        ← today's date in French + IPA
   QuoteBubble.js      ← quote of the day (hover = English)
 lib/                  ← plain JavaScript helpers (no UI)
   voice.js            ← pick a natural voice, speak()
   frenchDate.js       ← numbers and dates in IPA
   quotes.js           ← the quotes
+  vowels.js           ← vowel cards data + their native recordings
+  audio.js            ← playWord(): recording if any, else the voice
+  phonetics/
+    lettreAuSon.js    ← ALL spelling → sound rules (pages + guide read from here)
+    audio.js          ← native recordings for their examples
   useIsClient.js      ← true once the page runs in the browser
 public/img/           ← images (served from /img/...)
 ```
@@ -51,8 +68,16 @@ public/img/           ← images (served from /img/...)
 ## Roadmap
 
 1. ✅ Shell + Accueil
-2. Phonétique (+ Voyelles), Vocabulaire, Grammaire
-3. Dictionnaire (search, autocomplete, conjugation, history)
-4. Backend: `app/api/translate/route.js` + DeepL key in `.env.local` (never committed)
-5. IPA for any sentence with eSpeak NG
-6. Mon carnet (save searches)
+2. ✅ Phonétique: Voyelles, De la lettre au son (4 topics), Mon guide
+   · next in Phonétique: L'alphabet, Les consonnes, Liaison & enchaînement, Paires minimales
+3. Vocabulaire, Grammaire
+4. Dictionnaire (search, autocomplete, conjugation, history)
+5. Backend: `app/api/translate/route.js` + DeepL key in `.env.local` (never committed)
+6. IPA for any sentence with eSpeak NG
+7. Mon carnet (save searches)
+
+## Adding a phonetics rule
+
+Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
+It appears on the topic page AND in Mon guide. Example words use *asterisks*
+around the letters the rule is about: `"m*ai*son"`.

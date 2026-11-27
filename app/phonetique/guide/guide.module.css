@@ -1,0 +1,48 @@
+/* Mon guide: screen + print */
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.head :global(.meli) { width: 150px; max-width: 150px; margin: 0; flex: none; }
+.lede { margin: 6px 0 12px; color: var(--soft); font-size: 17px; }
+.print {
+  font: inherit; font-weight: 600; cursor: pointer; color: #fff;
+  border: 0; border-radius: 14px; padding: 8px 16px;
+  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45);
+}
+
+.section { margin-top: 26px; }
+.sectionTitle {
+  display: inline-block; margin: 0 0 12px; font-size: 20px;
+  background: var(--band); color: var(--band-t); padding: 6px 18px; border-radius: 999px;
+}
+.topic {
+  background: var(--card); border: 1.5px solid var(--edge); border-radius: 20px;
+  padding: 14px 18px; margin-bottom: 14px; backdrop-filter: blur(10px);
+}
+.topicTitle { margin: 0 0 8px; font-size: 18px; }
+.topicTitle a { color: var(--accent); text-decoration: none; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 8px 0; border-top: 1px dashed var(--edge);
+}
+.item:first-child { border-top: 0; }
+.rule { color: var(--text); text-decoration: none; flex: 1 1 320px; line-height: 1.45; }
+.rule:hover { color: var(--accent); }
+.ex { display: flex; gap: 6px; flex-wrap: wrap; }
+.printEx { display: none; }
+.more { margin-top: 18px; color: var(--soft); font-size: 14px; text-align: center; }
+
+/* ---------- Print: black on white, compact, no buttons ---------- */
+@media print {
+  .head :global(.meli), .print, .ex, .more { display: none !important; }
+  .lede { color: #444; font-size: 11pt; margin-bottom: 4pt; }
+  .section { margin-top: 10pt; }
+  .sectionTitle { background: none; color: #000; padding: 0; font-size: 15pt; border-bottom: 2px solid #8E6CF0; border-radius: 0; }
+  .topic { background: none; border: 1px solid #ccc; border-radius: 8px; padding: 6pt 10pt; margin-bottom: 8pt; break-inside: avoid; backdrop-filter: none; }
+  .topicTitle { font-size: 12pt; margin-bottom: 2pt; }
+  .topicTitle a, .rule { color: #000; }
+  .item { padding: 3pt 0; border-top: 1px dotted #ccc; break-inside: avoid; font-size: 10.5pt; }
+  .printEx { display: inline-flex; gap: 10pt; color: #555; font-size: 10pt; }
+  .printEx :global(.lz) { color: #0077a3; font-weight: 700; }
+  .printEx :global(.enc) { color: #c2185b; font-weight: 700; }
+}

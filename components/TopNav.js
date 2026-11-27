@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import VoicePicker from "./VoicePicker";
 
 export const SECTIONS = [
-  { href: "/",             label: "Accueil",      emoji: "✨" },
+  { href: "/",             label: "Accueil",      icon: "/img/luciole.svg" },   // Luciole's firefly
   { href: "/phonetique",   label: "Phonétique",   icon: "/img/icons/phonetique.png" },
   { href: "/vocabulaire",  label: "Vocabulaire",  icon: "/img/icons/vocabulaire.png" },
   { href: "/grammaire",    label: "Grammaire",    icon: "/img/icons/grammaire.png" },
@@ -24,9 +24,8 @@ export default function TopNav() {
     <nav className="topnav" aria-label="Sections">
       {SECTIONS.map(s => (
         <Link key={s.href} href={s.href} aria-current={isCurrent(s.href) ? "page" : undefined}>
-          {s.emoji
-            ? <span className="e" aria-hidden="true">{s.emoji}</span>
-            : <Image className="nav-ico" src={s.icon} width={24} height={24} alt="" />}
+          {/* SVGs are already sharp at any size: no need for Next.js to optimise them */}
+          <Image className="nav-ico" src={s.icon} width={24} height={24} alt="" unoptimized={s.icon.endsWith(".svg")} />
           <span>{s.label}</span>
         </Link>
       ))}

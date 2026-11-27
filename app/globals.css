@@ -719,3 +719,20 @@ body {
 
 /* not-found page */
 .construction .page-title { justify-content: center; }
+
+/* =========================================================
+   Print (used by Mon guide): plain black on white, no decoration
+   ========================================================= */
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  .amb-stars, .amb-hills, .amb-mush, .amb-flies, .topnav, .crumbs { display: none !important; }
+  .app { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .page-title { color: #000 !important; font-size: 20pt !important; margin: 0 !important; text-shadow: none !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+  @page { margin: 14mm; }
+}
+
+/* Phonétique hub */
+.tile.featured { grid-column: 1 / -1; }
+.tile .tile-step { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+.tile .tile-meli { width: 72px; max-width: 72px; height: auto; margin: 0; flex: none; }
