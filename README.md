@@ -28,6 +28,8 @@ app/                  ← pages (each folder = a URL)
     lettre-au-son/    ← /phonetique/lettre-au-son (hub of 4 topics)
       [sujet]/page.js   dynamic route: /groupes, /accents, /lettres-muettes, /consonnes-finales
       rules.module.css
+    alphabet/         ← /phonetique/alphabet (26 letters + spelling)
+    consonnes/        ← /phonetique/consonnes (articulation map + voiced/unvoiced pairs)
     voyelles/         ← /phonetique/voyelles
       page.js           the page layout (Server Component)
       VowelCard.js      one vowel card (Client Component: clicks + audio)
@@ -54,6 +56,8 @@ lib/                  ← plain JavaScript helpers (no UI)
   audio.js            ← playWord(): recording if any, else the voice
   phonetics/
     lettreAuSon.js    ← ALL spelling → sound rules (pages + guide read from here)
+    alphabet.js       ← letters, accents, symbols + spell()
+    consonnes.js      ← tricky consonants, voiced/unvoiced pairs, the map
     audio.js          ← native recordings for their examples
   useIsClient.js      ← true once the page runs in the browser
 public/img/           ← images (served from /img/...)
@@ -69,7 +73,8 @@ public/img/           ← images (served from /img/...)
 
 1. ✅ Shell + Accueil
 2. ✅ Phonétique: Voyelles, De la lettre au son (4 topics), Mon guide
-   · next in Phonétique: L'alphabet, Les consonnes, Liaison & enchaînement, Paires minimales
+   · then L'alphabet and Les consonnes
+   · next in Phonétique: Liaison & enchaînement, Paires minimales
 3. Vocabulaire, Grammaire
 4. Dictionnaire (search, autocomplete, conjugation, history)
 5. Backend: `app/api/translate/route.js` + DeepL key in `.env.local` (never committed)

@@ -20,7 +20,7 @@ const TOPICS = [
     title: "L'alphabet", text: "Le nom des lettres, épeler son nom, son e-mail" },
   { step: "2 · Les sons", href: "/phonetique/voyelles", color: "c-phon", icon: ICON("voyelles"),
     title: "Les voyelles", text: "16 voyelles et 3 semi-voyelles, bouche et audio" },
-  { step: "2 · Les sons", color: "c-gram", icon: ICON("consonnes"),
+  { step: "2 · Les sons", href: "/phonetique/consonnes", color: "c-gram", icon: ICON("consonnes"),
     title: "Les consonnes", text: "[ʁ], [ʒ], [ɲ]… et les autres" },
   { step: "3 · De la lettre au son", href: "/phonetique/lettre-au-son", color: "c-dict", icon: ICON("lettre-au-son"),
     title: "De la lettre au son", text: "Groupes de lettres, accents, lettres muettes, consonnes finales" },
