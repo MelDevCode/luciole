@@ -660,7 +660,7 @@ body {
 .page-title .ico-img { width: 60px; height: 60px; }
 .topnav a .nav-ico { width: 24px; height: 24px; border-radius: 50%; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.page-head .meli { width: 130px; }
+.page-head .meli { width: 150px; max-width: 150px; margin: 0; flex: none; }   /* pinned to the right edge, like De la lettre au son */
 
 /* ---------- Méli ---------- */
 .meli { display: block; width: 100%; max-width: 180px; height: auto; margin: 0 auto;
@@ -687,7 +687,7 @@ body {
   .hero { aspect-ratio: 4 / 3; border-radius: 22px; }
   .hero-img { object-position: 28% center; }
   .hero-text { left: 18px; top: 16px; font-size: 30px; }
-  .page-head .meli { width: 90px; }
+  .page-head .meli { width: 96px; max-width: 96px; }
   .scene .meli { max-width: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { .meli { animation: none; } }
