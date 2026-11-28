@@ -24,7 +24,7 @@ const TOPICS = [
     title: "Les consonnes", text: "[ʁ], [ʒ], [ɲ]… et les autres" },
   { step: "3 · De la lettre au son", href: "/phonetique/lettre-au-son", color: "c-dict", icon: ICON("lettre-au-son"),
     title: "De la lettre au son", text: "Groupes de lettres, accents, lettres muettes, consonnes finales" },
-  { step: "4 · Entre les mots", color: "c-voc", icon: ICON("liaison"),
+  { step: "4 · Entre les mots", href: "/phonetique/liaison", color: "c-voc", icon: ICON("liaison"),
     title: "Liaison & enchaînement", text: "nous‿avons, il⁀est, l'ami" },
   { step: "5 · Entraînement", color: "c-gram", icon: ICON("paires-minimales"),
     title: "Paires minimales", text: "tu / tout, peu / peur : entraîne ton oreille" },
