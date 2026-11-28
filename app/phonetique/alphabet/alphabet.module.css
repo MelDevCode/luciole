@@ -1,0 +1,58 @@
+/* L'alphabet: everything on one screen */
+
+.headText { flex: 1; min-width: 0; }
+.headText :global(.page-title) { margin: 0; }
+
+/* ---------- spelling box ---------- */
+.spellIn { display: flex; gap: 8px; align-items: center; margin: 18px 0 0; }   /* space under the title */
+.spellIn label { color: var(--soft); font-size: 14px; }
+.spellIn input {
+  flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--text);
+  background: var(--surface-2); border: 1.5px solid var(--edge); border-radius: 14px; padding: 7px 12px;
+}
+.spellIn input:focus { outline: none; border-color: var(--btn); box-shadow: 0 0 14px rgba(167, 139, 255, .35); }
+.spellIn button {
+  font: inherit; font-weight: 600; color: #fff; cursor: pointer; border: 0; border-radius: 14px; padding: 8px 14px;
+  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45); white-space: nowrap;
+}
+.spellIn button:disabled { opacity: .5; cursor: default; }
+
+/* ---------- letters: 9 columns × 3 rows ---------- */
+.grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.tile {
+  position: relative; font: inherit; color: var(--text); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  height: 72px; padding: 6px 4px; border-radius: 18px;
+  background: var(--card); border: 1.5px solid var(--edge); backdrop-filter: blur(10px);
+  transition: transform .12s, border-color .2s, box-shadow .2s, background .2s;
+}
+.tile:hover { border-color: var(--btn); transform: translateY(-2px); }
+.tile:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.letter { font-size: 28px; font-weight: 700; line-height: 1; }
+.ipa { font-family: var(--font-ipa); font-size: 17px; color: var(--soft); }
+.on { border-color: var(--glow) !important; background: var(--band); box-shadow: 0 0 22px rgba(127, 232, 247, .5); transform: translateY(-2px); }
+.on .ipa { color: #fff; }
+.warn {
+  position: absolute; top: 6px; right: 8px; width: 16px; height: 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  background: var(--pink); color: #2A1640;
+}
+
+/* ---------- accents & symbols: 2 rows of 6, symbol and IPA side by side ---------- */
+.refTitle { margin: 10px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+.refGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.compact { height: auto; min-height: 42px; border-radius: 14px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 4px 12px; }
+.compact .letter { font-size: 21px; min-width: 18px; text-align: center; }
+.compact .ipa { font-size: 13.5px; line-height: 1.15; text-align: left; }
+
+/* ---------- tip line ---------- */
+.tip { margin: 10px 0 0; font-size: 14px; color: var(--soft); min-height: 21px; }   /* between the letters and the accents */
+.tip b { color: var(--pink); }
+
+@media (max-width: 760px) {
+  .spellIn { flex-wrap: wrap; }
+  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .refGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { height: 76px; }
+  .letter { font-size: 24px; }
+}

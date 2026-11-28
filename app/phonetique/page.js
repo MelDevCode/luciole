@@ -16,7 +16,7 @@ const GUIDE = { href: "/phonetique/guide", color: "c-phon", icon: ICON("guide"),
 
 // In learning order. `step` is the small label above the title.
 const TOPICS = [
-  { step: "1 · L'alphabet", color: "c-voc", icon: ICON("alphabet"),
+  { step: "1 · L'alphabet", href: "/phonetique/alphabet", color: "c-voc", icon: ICON("alphabet"),
     title: "L'alphabet", text: "Le nom des lettres, épeler son nom, son e-mail" },
   { step: "2 · Les sons", href: "/phonetique/voyelles", color: "c-phon", icon: ICON("voyelles"),
     title: "Les voyelles", text: "16 voyelles et 3 semi-voyelles, bouche et audio" },
