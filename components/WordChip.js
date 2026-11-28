@@ -23,7 +23,7 @@ export default function WordChip({ ex, audio = {}, compact = false }) {
   async function play() {
     setPlaying(true);
     // "grand · grande" → read both, with a pause
-    await playWord(word.replace(/ · /g, ", "), audio[word]);
+    await playWord(word.replace(/ [·|] /g, ", "), audio[word]);   // "et | un" → a pause, no liaison
     setPlaying(false);
   }
 
