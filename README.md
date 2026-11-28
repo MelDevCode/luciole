@@ -1,12 +1,36 @@
 # Luciole ✨
 
-My personal French notebook, built around **sound**: every word and sentence comes
-with its IPA (with ‿ liaison and ⁀ enchaînement marks) and can be heard with a
-natural voice. Heure bleue design: twilight sky, fireflies, glowing mushrooms and
-Méli the jellyfish.
+**A personal French notebook built around sound.** Every word comes with its IPA
+(with ‿ liaison and ⁀ enchaînement marks) and can be heard with a natural voice.
+I'm learning French in Ottawa as a Spanish and English speaker; Luciole focuses on
+exactly what sounds different for me.
 
-Built with **Next.js 16** (App Router, JavaScript) and plain CSS.
-Successor of *Petit Dico* (`../petit-dictionary`), which is being moved here page by page.
+![Luciole: Accueil, with today's date in IPA and Méli's quote of the day](docs/screenshots/accueil.png)
+
+| L'alphabet: spell any name or e-mail | Les consonnes: articulation map + voiced/unvoiced pairs |
+|---|---|
+| ![L'alphabet](docs/screenshots/alphabet.png) | ![Les consonnes](docs/screenshots/consonnes.png) |
+
+## Features
+
+- **Accueil**: today's date written in French *and* in IPA (with the six/dix/huit rules), and a quote of the day; hover to see the English
+- **Phonétique**
+  - **Les voyelles**: 16 vowels and 3 semivowels with mouth illustrations, native recordings and minimal pairs
+  - **Les consonnes**: a map of French consonants from the lips to the throat; the sounds that are tricky for Spanish and English speakers glow, and each voiced/unvoiced pair shows a vibrating-throat indicator
+  - **L'alphabet**: the 26 letters with IPA; type any name or e-mail and hear it spelled, letters and accents lighting up as they're said (*double esse*, *a accent aigu*, *arobase*…)
+  - **De la lettre au son**: 27 spelling → sound rules (letter groups, accents, silent letters, CaReFuL), with clickable examples
+  - **Mon guide**: every rule summarised on one printable page
+- **Voices**: picks the most natural French voice in the browser (Edge's *Natural* voices work best), with a menu to choose your own
+- **Heure bleue design**: twilight sky, fireflies, glowing mushrooms and Méli the jellyfish
+
+## Tech
+
+- **Next.js 16** (App Router) · **React 19** · JavaScript
+- Plain CSS: global design tokens (CSS variables) + **CSS Modules** per page
+- Server Components by default; Client Components only where the browser is needed (audio, today's date, interactions)
+- **Web Speech API** for voices; native recordings from Wikimedia Commons where available
+- Dynamic routes with `generateStaticParams`, `next/font`, `next/image`, print styles, customizable `<select>`
+- ESLint (Next.js core-web-vitals)
 
 ## Run it
 
@@ -41,7 +65,7 @@ app/                  ← pages (each folder = a URL)
 components/           ← reusable pieces of UI
   PageShell.js        ← page column + menu
   TopNav.js           ← the menu (sections list lives here)
-  VoicePicker.js      ← 🗣️ choose the French voice
+  VoicePicker.js      ← choose the French voice
   Ambiance.js         ← stars, hills, mushrooms   ·  Fireflies.js
   Meli.js             ← <Meli pose="lecture" />
   Ipa.js              ← <Ipa text="vu.z‿a.ve" /> with liaison colours
@@ -61,9 +85,16 @@ lib/                  ← plain JavaScript helpers (no UI)
     audio.js          ← native recordings for their examples
   useIsClient.js      ← true once the page runs in the browser
 public/img/           ← images (served from /img/...)
+docs/screenshots/     ← images used in this README
 ```
 
-## Server vs Client Components (quick reminder)
+### Adding a phonetics rule
+
+Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
+It appears on the topic page AND in Mon guide. Example words use *asterisks*
+around the letters the rule is about: `"m*ai*son"`.
+
+### Server vs Client Components (quick reminder)
 
 - By default a component is a **Server Component**: rendered to HTML, no JavaScript sent.
 - Add `"use client"` at the top when it needs the browser: state (`useState`),
@@ -72,23 +103,24 @@ public/img/           ← images (served from /img/...)
 ## Roadmap
 
 1. ✅ Shell + Accueil
-2. ✅ Phonétique: Voyelles, De la lettre au son (4 topics), Mon guide
-   · then L'alphabet and Les consonnes
-   · next in Phonétique: Liaison & enchaînement, Paires minimales
+2. ✅ Phonétique: Voyelles, De la lettre au son, Mon guide, L'alphabet, Les consonnes
+   · next: Liaison & enchaînement, Paires minimales
 3. Vocabulaire, Grammaire
 4. Dictionnaire (search, autocomplete, conjugation, history)
-5. Backend: `app/api/translate/route.js` + DeepL key in `.env.local` (never committed)
+5. Backend: translation route (DeepL) with the key in `.env.local` (never committed)
 6. IPA for any sentence with eSpeak NG
 7. Mon carnet (save searches)
 
-## Backlog (ideas for later)
+## Backlog
 
-- Redesign the two Luciole firefly icons: `app/icon.svg` (browser tab) and
-  `public/img/luciole.svg` (Accueil in the menu), and make them match
+- Flag emojis (🇪🇸 🇬🇧) show as letters on Windows: replace them with styled badges
+- Redesign the two Luciole firefly icons (`app/icon.svg` and `public/img/luciole.svg`) and make them match
 - Accueil icon in the painterly style of the icon set (optional)
 
-## Adding a phonetics rule
+## Credits
 
-Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
-It appears on the topic page AND in Mon guide. Example words use *asterisks*
-around the letters the rule is about: `"m*ai*son"`.
+- **Illustrations**: Méli and the icons were generated with Google Gemini and ChatGPT from my own prompts and art direction, then cut out and adjusted for the app
+- **Audio**: native recordings from [Wikimedia Commons](https://commons.wikimedia.org/) (via Wiktionary), under their respective free licences; other words use the browser's speech synthesis
+- **Fonts**: Zen Maru Gothic, Cormorant Garamond and Gentium Book Plus (Google Fonts, SIL Open Font License)
+
+Built by Melissa Chavez, with Claude as a pair-programming mentor.
