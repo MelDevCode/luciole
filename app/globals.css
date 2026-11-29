@@ -264,6 +264,7 @@ body {
 .lz { color: var(--accent); font-weight: 700; }
 .el { color: var(--pink); font-weight: 700; }
 .silent { opacity: .35; }
+.agree { color: var(--soft); font-size: .8em; }
 
 /* Liaisons OFF: hide ‿, add a space so words don't stick together */
 .lz-off { display: none; }
