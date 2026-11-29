@@ -54,11 +54,22 @@ app/                  ← pages (each folder = a URL)
       rules.module.css
     alphabet/         ← /phonetique/alphabet (26 letters + spelling)
     consonnes/        ← /phonetique/consonnes (articulation map + voiced/unvoiced pairs)
+    liaison/          ← /phonetique/liaison (three lights + Labo)
+    paires-minimales/ ← /phonetique/paires-minimales (listening quiz)
     voyelles/         ← /phonetique/voyelles
       page.js           the page layout (Server Component)
       VowelCard.js      one vowel card (Client Component: clicks + audio)
       PairButton.js     one word of a minimal pair
       voyelles.module.css  styles for this page only (CSS Module)
+  dictionnaire/       ← /dictionnaire
+    page.js             Server Component: title, Méli, word count
+    Dictionnaire.js     search box, suggestions, history (Client Component)
+    ResultCard.js       the result: IPA, meanings, audio, link to the conjugation
+    Conjugation.js      one tense table with liaison / silent letters
+    conjugaison/[verbe]/ ← /dictionnaire/conjugaison/aimer (dynamic route, 7,000 verbs)
+      ConjugationTabs.js  Présent · Passé composé · Imparfait · Futur (+ futur proche)
+  api/dictionnaire/
+    route.js          ← Route Handler: GET /api/dictionnaire?q=pomme  (JSON)
   not-found.js        ← any page that doesn't exist (yet)
   globals.css         ← Heure bleue styles (colours = CSS variables in :root)
   icon.svg            ← the firefly favicon
@@ -83,7 +94,15 @@ lib/                  ← plain JavaScript helpers (no UI)
     alphabet.js       ← letters, accents, symbols + spell()
     consonnes.js      ← tricky consonants, voiced/unvoiced pairs, the map
     audio.js          ← native recordings for their examples
+  dictionnaire/
+    engine.js         ← search + suggestions (server only: reads data/dict.json)
+    fold.js           ← "Fenêtre" → "fenetre" (shared by server and browser)
+    tenses.js         ← tense names, groups, avoir/être tables (server + browser)
+    format.js · words.js
   useIsClient.js      ← true once the page runs in the browser
+  useStored.js        ← a value kept in localStorage (history, settings)
+data/dict.json        ← the dictionary (88,000 entries + 7,000 verb tables, 21 MB, stays on the server)
+scripts/build-dict.cjs ← rebuilds data/dict.json from the raw Wiktionary dumps
 public/img/           ← images (served from /img/...)
 docs/screenshots/     ← images used in this README
 ```
@@ -94,6 +113,23 @@ Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit
 It appears on the topic page AND in Mon guide. Example words use *asterisks*
 around the letters the rule is about: `"m*ai*son"`.
 
+### Rebuilding the dictionary
+
+The data comes from Wiktionary dumps on [kaikki.org](https://kaikki.org/).
+Put `kaikki.org-dictionary-French.jsonl` in `data-raw/` (566 MB, ignored by git), then:
+
+```bash
+node scripts/build-dict.cjs
+```
+
+### Why the dictionary has an API route
+
+`data/dict.json` is 21 MB: too big to send to the browser. So it stays on the
+server, and the page asks `/api/dictionnaire?q=…` for just the result (under 1 KB).
+Open `http://localhost:3000/api/dictionnaire?q=pomme` to see the raw JSON.
+The conjugation page doesn't need the API: it's a Server Component, already on
+the server, so it reads the engine directly and sends finished HTML.
+
 ### Server vs Client Components (quick reminder)
 
 - By default a component is a **Server Component**: rendered to HTML, no JavaScript sent.
@@ -103,10 +139,11 @@ around the letters the rule is about: `"m*ai*son"`.
 ## Roadmap
 
 1. ✅ Shell + Accueil
-2. ✅ Phonétique: Voyelles, De la lettre au son, Mon guide, L'alphabet, Les consonnes
-   · next: Liaison & enchaînement, Paires minimales
-3. Vocabulaire, Grammaire
-4. Dictionnaire (search, autocomplete, conjugation, history)
+2. ✅ Phonétique: Voyelles, De la lettre au son, Mon guide, L'alphabet, Les consonnes,
+   Liaison & enchaînement, Paires minimales
+3. ✅ Dictionnaire (search, autocomplete, history, conjugation pages for 7,000 verbs,
+   search by conjugated form: "irai" → aller)
+4. Vocabulaire, Grammaire
 5. Backend: translation route (DeepL) with the key in `.env.local` (never committed)
 6. IPA for any sentence with eSpeak NG
 7. Mon carnet (save searches)

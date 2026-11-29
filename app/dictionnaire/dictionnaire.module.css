@@ -1,0 +1,24 @@
+/* Dictionnaire: the few styles not already in globals.css (the card, conjugation,
+   suggestions and history come from Petit Dico's styles in globals.css) */
+
+/* EN / FR badges instead of flag emojis (Windows shows flags as plain letters) */
+.flag {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: 24px; height: 18px; padding: 0 5px; border-radius: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em; line-height: 1;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--edge);
+  vertical-align: 1px;
+}
+.hint { margin: 6px 0 0; min-height: 18px; text-align: center; font-size: 13px; color: var(--soft); }
+.answer { margin-top: 22px; }
+
+/* "irai = aller · futur · je" line on the result card */
+.formOf { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 15px; color: var(--band-t); }
+.formOf a { color: var(--glow); font-weight: 700; }
+
+/* Écouter + Conjugaison side by side */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.actions > * { margin-top: 0; }
+.conjLink { display: inline-block; text-decoration: none; background: var(--btn); box-shadow: 0 4px 0 var(--btn-d); }
+.conjLink:hover { filter: brightness(1.08); }
+.conjLink:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
