@@ -70,6 +70,12 @@ app/                  ← pages (each folder = a URL)
       ConjugationTabs.js  Présent · Passé composé · Imparfait · Futur (+ futur proche)
   api/dictionnaire/
     route.js          ← Route Handler: GET /api/dictionnaire?q=pomme  (JSON)
+  vocabulaire/        ← /vocabulaire (?c=u3 a unit, ?c=l:<id> one of my lists)
+    Vocabulaire.js      collections + words (Voir · Écoute · Cartes)
+    WordCard.js         picture card (words that can be drawn) and list row (the others)
+    WordPanel.js        the word's panel: IPA, sound, sentence, Je sais / À revoir, note
+    Practice.js         Écoute (listen and pick) and Cartes (flashcards)
+    AddWord.js          add a word to a list (A1 words + the whole dictionary)
   not-found.js        ← any page that doesn't exist (yet)
   globals.css         ← Heure bleue styles (colours = CSS variables in :root)
   icon.svg            ← the firefly favicon
@@ -83,6 +89,7 @@ components/           ← reusable pieces of UI
   WordChip.js         ← clickable example: word · IPA · meaning (+ audio)
   TodayLine.js        ← today's date in French + IPA
   QuoteBubble.js      ← quote of the day (hover = English)
+  AddToList.js        ← "＋ Liste" button (Vocabulaire and Dictionnaire)
 lib/                  ← plain JavaScript helpers (no UI)
   voice.js            ← pick a natural voice, speak()
   frenchDate.js       ← numbers and dates in IPA
@@ -99,12 +106,18 @@ lib/                  ← plain JavaScript helpers (no UI)
     fold.js           ← "Fenêtre" → "fenetre" (shared by server and browser)
     tenses.js         ← tense names, groups, avoir/être tables (server + browser)
     format.js · words.js
+  vocab/
+    data.js           ← the A1 words: Odyssée units 0–4 + icon themes (one word per line)
+    items.js          ← one shape for words and phrases, from any source
+    useVocab.js       ← my lists, Je sais / À revoir, notes (saved in the browser)
   useIsClient.js      ← true once the page runs in the browser
   useStored.js        ← a value kept in localStorage (history, settings)
 data/dict.json        ← the dictionary (88,000 entries + 7,000 verb tables, 21 MB, stays on the server)
 scripts/build-dict.cjs ← rebuilds data/dict.json from the raw Wiktionary dumps
 public/img/           ← images (served from /img/...)
 docs/screenshots/     ← images used in this README
+docs/image-prompts.md     ← image prompts (icons + Méli) and their file names
+docs/style-reference.png  ← attach it to every icon request
 ```
 
 ### Adding a phonetics rule
@@ -112,6 +125,13 @@ docs/screenshots/     ← images used in this README
 Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
 It appears on the topic page AND in Mon guide. Example words use *asterisks*
 around the letters the rule is about: `"m*ai*son"`.
+
+### Adding vocabulary
+
+Open `lib/vocab/data.js`, copy a line inside the right section and edit it.
+`img: true` = it can be drawn (shown as a card); put the file in `public/img/vocab/`
+and add `icon: "folder/name"`. Without `img` the word goes in the list below the cards.
+`node scripts/vocab-icons-todo.mjs` lists the words still waiting for an icon.
 
 ### Rebuilding the dictionary
 
@@ -143,10 +163,12 @@ the server, so it reads the engine directly and sends finished HTML.
    Liaison & enchaînement, Paires minimales
 3. ✅ Dictionnaire (search, autocomplete, history, conjugation pages for 7,000 verbs,
    search by conjugated form: "irai" → aller)
-4. Vocabulaire, Grammaire
-5. Backend: translation route (DeepL) with the key in `.env.local` (never committed)
-6. IPA for any sentence with eSpeak NG
-7. Mon carnet (save searches)
+4. Vocabulaire (prototype): Odyssée A1 units, picture cards, my lists, Écoute, Cartes
+   · all 140 A1 icons and 16 new Méli poses done · next: more example sentences
+5. Grammaire
+6. Backend: translation route (DeepL) with the key in `.env.local` (never committed)
+7. IPA for any sentence with eSpeak NG, translated phrases saved to lists
+8. Lists saved on the server (instead of the browser)
 
 ## Backlog
 

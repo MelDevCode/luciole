@@ -1,0 +1,65 @@
+"use client";
+/* Two ways to show an item:
+   - WordCard: picture card (words that can be drawn). Placeholder until the icon exists.
+   - WordRow:  a line in a list (expressions, verbs, abstract words…).
+   Hover (mouse) shows the IPA and plays the word after a short pause;
+   a click opens the word's panel. On touch screens: tap = open the panel. */
+import Image from "next/image";
+import { useRef } from "react";
+import Ipa from "@/components/Ipa";
+import { playWord } from "@/lib/audio";
+import { sayText, audioUrl, iconSrc } from "@/lib/vocab/items";
+import s from "./vocabulaire.module.css";
+
+const HOVER_DELAY = 350;   // ms: long enough not to fire while the mouse just passes by
+
+function useHoverSound(item, enabled) {
+  const timer = useRef(null);
+  return {
+    onMouseEnter: () => {
+      if (!enabled || !window.matchMedia("(hover: hover)").matches) return;
+      timer.current = setTimeout(() => playWord(sayText(item), audioUrl(item)), HOVER_DELAY);
+    },
+    onMouseLeave: () => clearTimeout(timer.current),
+  };
+}
+
+function Status({ value }) {
+  if (!value) return null;
+  return <span className={`${s.status} ${s[value]}`} title={value === "sais" ? "Je sais" : "À revoir"} aria-label={value === "sais" ? "je sais" : "à revoir"} />;
+}
+
+export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
+  const hover = useHoverSound(item, hoverSound);
+  const src = iconSrc(item);
+  return (
+    <div className={s.cardWrap}>
+      <button type="button" className={`${s.card} ${ipaAlways ? s.ipaOn : ""}`} onClick={() => onOpen(item)} {...hover}
+              aria-label={`${item.fr}, ${item.en}`}>
+        <span className={s.pic}>
+          {src ? <Image src={src} width={112} height={112} alt="" />
+               : <span className={s.placeholder} title="Image à venir" aria-hidden="true">✦</span>}
+        </span>
+        <span className={s.cardFr}>{item.fr}</span>
+        <span className={s.cardIpa}><Ipa text={item.ipa} /></span>
+        <Status value={status} />
+      </button>
+      {onRemove && <button type="button" className={s.remove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
+    </div>
+  );
+}
+
+export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
+  const hover = useHoverSound(item, hoverSound);
+  return (
+    <li className={`${s.row} ${ipaAlways ? s.ipaOn : ""}`}>
+      <button type="button" className={s.rowMain} onClick={() => onOpen(item)} {...hover}>
+        <span className={s.rowFr}>{item.fr}<Status value={status} /></span>
+        <span className={s.rowIpa}><Ipa text={item.ipa} /></span>
+        <span className={s.rowEn}>{item.en}</span>
+      </button>
+      <button type="button" className={s.rowPlay} onClick={() => playWord(sayText(item), audioUrl(item))} aria-label={`Écouter ${item.fr}`}>🔊</button>
+      {onRemove && <button type="button" className={s.rowRemove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
+    </li>
+  );
+}

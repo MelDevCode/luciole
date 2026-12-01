@@ -1,0 +1,88 @@
+"use client";
+/* The word's panel (side drawer on desktop, bottom sheet on phones):
+   word, IPA, sound, meaning, sentence in context, "Je sais / À revoir",
+   a personal note, add to a list, links to the dictionary and conjugation.
+   ← → go to the previous / next word, Esc closes.                         */
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect } from "react";
+import Ipa from "@/components/Ipa";
+import AddToList from "@/components/AddToList";
+import { GENDER, typeClass } from "@/lib/dictionnaire/format";
+import { playWord } from "@/lib/audio";
+import { sayText, audioUrl, iconSrc, itemKey } from "@/lib/vocab/items";
+import { useStatus, useNotes } from "@/lib/vocab/useVocab";
+import s from "./vocabulaire.module.css";
+
+export default function WordPanel({ item, onClose, onPrev, onNext }) {
+  const [status, setStatus] = useStatus();
+  const [notes, setNote] = useNotes();
+  const key = itemKey(item);
+  const src = iconSrc(item);
+
+  useEffect(() => {
+    const onKey = e => {
+      if (e.target.closest?.("textarea, input")) return;
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") onPrev?.();
+      else if (e.key === "ArrowRight") onNext?.();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose, onPrev, onNext]);
+
+  const toggle = value => setStatus(key, status[key] === value ? null : value);
+
+  return (
+    <aside className={s.panel} aria-label={`Fiche : ${item.fr}`}>
+      <div className={s.panelTop}>
+        <button type="button" className={s.navBtn} onClick={onPrev} disabled={!onPrev} aria-label="Mot précédent">‹</button>
+        <button type="button" className={s.navBtn} onClick={onNext} disabled={!onNext} aria-label="Mot suivant">›</button>
+        <span className={s.grow} />
+        <button type="button" className={s.navBtn} onClick={onClose} aria-label="Fermer">×</button>
+      </div>
+
+      {src && <Image className={s.panelPic} src={src} width={150} height={150} alt="" />}
+      <h2 className={s.panelWord}>{item.fr}</h2>
+      {item.ipa && <p className={s.panelIpa}><Ipa text={item.ipa} /></p>}
+      <button type="button" className="listen" onClick={() => playWord(sayText(item), audioUrl(item))}>
+        {audioUrl(item) ? "🔊 Écouter (voix native)" : "🔊 Écouter"}
+      </button>
+
+      <div className={`tags ${s.panelTags}`}>
+        {item.t && <span className={typeClass(item.t)}>{item.t}</span>}
+        {item.g && GENDER[item.g] && <span className={`tag ${item.g[0]}`}>{GENDER[item.g]}</span>}
+        {item.from === "dictionnaire" && <span className="tag info">du dictionnaire</span>}
+      </div>
+      <p className={s.panelEn}>{item.en}</p>
+
+      {item.ex ? (
+        <div className={s.sentence}>
+          <button type="button" className={s.sentenceFr} onClick={() => playWord(item.ex.replace(/[‿⁀]/g, ""))} title="Écouter la phrase">
+            <Ipa text={item.ex} slashes={false} /> <span className={s.spk} aria-hidden="true">🔊</span>
+          </button>
+          {item.exIpa && <p className={s.sentenceIpa}><Ipa text={item.exIpa} /></p>}
+          <p className={s.sentenceEn}>{item.exEn}</p>
+          {item.src && <p className={s.src}>Vu en classe · {item.src}</p>}
+        </div>
+      ) : (
+        <p className={s.noSentence}>Pas encore de phrase pour ce mot.</p>
+      )}
+
+      <div className={s.statusRow} role="group" aria-label="Où j'en suis">
+        <button type="button" className={s.stBtn} aria-pressed={status[key] === "sais"} onClick={() => toggle("sais")}>✓ Je sais</button>
+        <button type="button" className={s.stBtn} aria-pressed={status[key] === "revoir"} onClick={() => toggle("revoir")}>↻ À revoir</button>
+      </div>
+
+      <label className={s.noteLabel} htmlFor="note">Ma note</label>
+      <textarea id="note" className={s.note} rows={2} maxLength={300} placeholder="Un truc pour m'en souvenir, où je l'ai vu…"
+                value={notes[key] || ""} onChange={e => setNote(key, e.target.value)} />
+
+      <div className={s.panelActions}>
+        <AddToList item={item} />
+        {item.conj && <Link className={s.link} href={`/dictionnaire/conjugaison/${encodeURIComponent(item.base)}`}>📖 Conjugaison</Link>}
+        <Link className={s.link} href={`/dictionnaire?q=${encodeURIComponent(item.base)}`}>Dictionnaire →</Link>
+      </div>
+    </aside>
+  );
+}
