@@ -8,8 +8,8 @@
 .saved { border-color: var(--warm); color: var(--warm); }
 
 .menu {
-  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 240px;
-  display: grid; gap: 4px; padding: 8px;
+  position: fixed; z-index: 100;                 /* top/left/bottom set by AddToList.js */
+  display: grid; gap: 4px; padding: 8px; overflow-y: auto; align-content: start;
   background: #1c1946; border: 2px solid var(--edge); border-radius: 16px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
 }
@@ -29,3 +29,5 @@
   background: var(--surface-2); border: 1px solid var(--edge); border-radius: 10px; padding: 6px 10px;
 }
 .new button { font: inherit; color: var(--text); background: var(--btn); border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer; }
+
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
