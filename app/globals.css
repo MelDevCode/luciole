@@ -176,6 +176,14 @@ body {
 }
 .tag.m { background: var(--tag-m); color: var(--tag-m-t); }
 .tag.f { background: var(--tag-f); color: var(--tag-f-t); }
+/* word type (same colours as Petit Dico): nom keeps the default yellow */
+.tag.t-verbe { background: rgba(167, 139, 255, .2); color: #D9CCFF; }
+.tag.t-adjectif { background: rgba(127, 232, 247, .16); color: #A8F0FB; }
+.tag.t-expression, .tag.t-interjection, .tag.t-locution { background: rgba(255, 138, 201, .16); color: #FFB6DD; }
+.tag.t-nombre { background: rgba(143, 211, 255, .16); color: #B9E3FF; }
+.tag.t-adverbe, .tag.t-preposition, .tag.t-pronom, .tag.t-conjonction { background: rgba(126, 224, 161, .14); color: #B6F0CB; }
+/* extra info (verb group, auxiliary, source): quiet */
+.tag.info { background: rgba(255, 255, 255, .07); color: var(--soft); }
 
 .tag.reg { background: var(--reg-bg); color: var(--reg-t); }
 

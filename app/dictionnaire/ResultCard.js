@@ -1,13 +1,16 @@
 "use client";
 /* The result card: French word + article, IPA, type and gender, English
    meanings, feminine form, learner note, audio, a link to the verb's
-   conjugation page, and the other possible translations.
+   conjugation page, "＋ Liste" (save it to a vocabulary list), and the other
+   possible translations.
    If the search was a conjugated form ("irai"), a line says which verb it is. */
 import { useState } from "react";
 import Link from "next/link";
-import { GENDER, ipaWithArticle } from "@/lib/dictionnaire/format";
+import { GENDER, ipaWithArticle, typeClass } from "@/lib/dictionnaire/format";
 import { GROUP, AUX, PERSONS, TENSES } from "@/lib/dictionnaire/tenses";
 import { playWord } from "@/lib/audio";
+import AddToList from "@/components/AddToList";
+import { itemFromDictionary } from "@/lib/vocab/items";
 import styles from "./dictionnaire.module.css";
 
 export function Flag({ lang }) {
@@ -51,10 +54,10 @@ export default function ResultCard({ res, onSwitch }) {
       {ipa && <p className="ipa">/{ipa}/</p>}
 
       <div className="tags">
-        <span className="tag">{e.pos}</span>
+        <span className={typeClass(e.pos)}>{e.pos}</span>
         {e.g && <span className={`tag ${e.g[0]}`}>{GENDER[e.g]}</span>}
-        {e.verb && <span className="tag">{GROUP[e.verb.group]}</span>}
-        {e.verb && <span className="tag">{AUX[e.verb.aux]}</span>}
+        {e.verb && <span className="tag info">{GROUP[e.verb.group]}</span>}
+        {e.verb && <span className="tag info">{AUX[e.verb.aux]}</span>}
         {e.senses[0]?.reg && <span className="tag reg">{e.senses[0].reg}</span>}
       </div>
 
@@ -77,6 +80,7 @@ export default function ResultCard({ res, onSwitch }) {
         {e.verb && (
           <Link className={`listen ${styles.conjLink}`} href={conjHref(e.fr)}>📖 Conjugaison →</Link>
         )}
+        <AddToList item={itemFromDictionary(e)} />
       </div>
 
       {others.length > 0 && (

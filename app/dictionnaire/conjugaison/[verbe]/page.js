@@ -39,8 +39,8 @@ export default async function ConjugaisonPage({ params, searchParams }) {
           <h1 className={`page-title ${styles.verb}`}>{c.verb}</h1>
           {c.ipa && <p className={styles.ipa}>/{c.ipa}/</p>}
           <div className={`tags ${styles.tags}`}>
-            <span className="tag">{GROUP[c.group]}</span>
-            <span className="tag">{AUX[c.aux]}</span>
+            <span className="tag info">{GROUP[c.group]}</span>
+            <span className="tag info">{AUX[c.aux]}</span>
           </div>
           {c.meaning && <p className={styles.meaning}>{c.meaning}</p>}
           <ListenButton word={c.verb} audio={c.audio} />

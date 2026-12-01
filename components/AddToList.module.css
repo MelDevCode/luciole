@@ -1,0 +1,31 @@
+.wrap { position: relative; display: inline-block; }
+.btn {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer;
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 16px; padding: 6px 14px;
+}
+.btn:hover { border-color: var(--btn); }
+.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.saved { border-color: var(--warm); color: var(--warm); }
+
+.menu {
+  position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 240px;
+  display: grid; gap: 4px; padding: 8px;
+  background: #1c1946; border: 2px solid var(--edge); border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+.empty { margin: 4px 6px 6px; font-size: 13px; color: var(--soft); }
+.opt {
+  display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center;
+  font: inherit; font-size: 14px; color: var(--text); text-align: left; cursor: pointer;
+  background: transparent; border: 0; border-radius: 10px; padding: 7px 8px;
+}
+.opt:hover { background: rgba(255, 255, 255, .06); }
+.opt:focus-visible { outline: 2px solid var(--text); }
+.check { color: var(--warm); font-weight: 700; }
+.count { font-size: 12px; color: var(--soft); }
+.new { display: flex; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--edge); }
+.new input {
+  flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--edge); border-radius: 10px; padding: 6px 10px;
+}
+.new button { font: inherit; color: var(--text); background: var(--btn); border: 0; border-radius: 10px; padding: 0 12px; cursor: pointer; }
