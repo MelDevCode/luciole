@@ -76,6 +76,8 @@ app/                  ← pages (each folder = a URL)
     WordPanel.js        the word's panel: IPA, sound, sentence, Je sais / À revoir, note
     Practice.js         Écoute (listen and pick) and Cartes (flashcards)
     AddWord.js          add a word to a list (A1 words + the whole dictionary)
+    nombres/            the "Les nombres" theme: any number in words + IPA, pieces,
+                        liaison before a noun, tips, grid 0–100 (Fredoka font)
   not-found.js        ← any page that doesn't exist (yet)
   globals.css         ← Heure bleue styles (colours = CSS variables in :root)
   icon.svg            ← the firefly favicon
@@ -107,9 +109,11 @@ lib/                  ← plain JavaScript helpers (no UI)
     tenses.js         ← tense names, groups, avoir/être tables (server + browser)
     format.js · words.js
   vocab/
-    data.js           ← the A1 words: Odyssée units 0–4 + icon themes (one word per line)
+    data.js           ← the A1 words: units 0–4 + icon themes (one word per line)
     items.js          ← one shape for words and phrases, from any source
     useVocab.js       ← my lists, Je sais / À revoir, notes (saved in the browser)
+  nombres.js          ← 0 → 999 999 999 999 in French words + IPA (liaisons, 1990 spelling,
+                        Belgium/Switzerland, rules)
   useIsClient.js      ← true once the page runs in the browser
   useStored.js        ← a value kept in localStorage (history, settings)
 data/dict.json        ← the dictionary (88,000 entries + 7,000 verb tables, 21 MB, stays on the server)
@@ -163,7 +167,7 @@ the server, so it reads the engine directly and sends finished HTML.
    Liaison & enchaînement, Paires minimales
 3. ✅ Dictionnaire (search, autocomplete, history, conjugation pages for 7,000 verbs,
    search by conjugated form: "irai" → aller)
-4. Vocabulaire (prototype): Odyssée A1 units, picture cards, my lists, Écoute, Cartes
+4. Vocabulaire (prototype): A1 units, picture cards, my lists, Écoute, Cartes
    · all 140 A1 icons and 16 new Méli poses done · next: more example sentences
 5. Grammaire
 6. Backend: translation route (DeepL) with the key in `.env.local` (never committed)
@@ -175,6 +179,13 @@ the server, so it reads the engine directly and sends finished HTML.
 - Flag emojis (🇪🇸 🇬🇧) show as letters on Windows: replace them with styled badges
 - Redesign the two Luciole firefly icons (`app/icon.svg` and `public/img/luciole.svg`) and make them match
 - Accueil icon in the painterly style of the icon set (optional)
+- **Numbers in balloon letters (pinned, chosen: « Ballon brillant »):** Sniglet font, each digit its own
+  glossy balloon (white highlight, deeper colour at the edge, soft shadow + glow). Preview:
+  nombres-ballons-options (option A). Apply to the big number, the 0–100 squares and the 123 badge.
+- **Icon style (pinned, undecided):** ChatGPT icons have more detail, but too much glow around the object
+  and a bright violet circle; Gemini's slate-indigo circle blends better with Luciole, but its colours are
+  a bit opaque. Toning the colours down in code wasn't enough (see the A/B/C test), so maybe ask ChatGPT to
+  edit them later: less glow, a Gemini-like background. Decide before generating sheets R1–R3.
 
 ## Credits
 

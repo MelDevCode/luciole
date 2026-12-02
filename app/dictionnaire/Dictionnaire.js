@@ -9,7 +9,9 @@
      shared, or come back to from a conjugation page. The server renders
      that first result (initial), so it appears without waiting.           */
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import Meli from "@/components/Meli";
+import { parseNumber, frenchNumber } from "@/lib/nombres";
 import { useStored } from "@/lib/useStored";
 import { fold } from "@/lib/dictionnaire/fold";
 import ResultCard, { Flag } from "./ResultCard";
@@ -175,7 +177,14 @@ export default function Dictionnaire({ initial = null }) {
       </div>
 
       <section className={styles.answer} aria-live="polite">
-        {res && (res.results.length
+        {res && parseNumber(res.query) !== null ? (
+          // a number typed in digits: send it to the Nombres page
+          <Link className={styles.numberCard} href={`/vocabulaire?c=nombres&n=${parseNumber(res.query)}`}>
+            <span className={styles.numberDigits}>{res.query}</span>
+            <span>{frenchNumber(parseNumber(res.query)).words}</span>
+            <span className={styles.numberGo}>Voir dans Les nombres →</span>
+          </Link>
+        ) : res && (res.results.length
           ? <ResultCard key={res.query + res.lang} res={res} onSwitch={l => run(res.query, l)} />
           : (
             <div className="empty">

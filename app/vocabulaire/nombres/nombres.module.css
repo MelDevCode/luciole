@@ -1,0 +1,72 @@
+/* Les nombres. Fredoka for the numbers and words; --hue gives each decade its colour. */
+.wrap { margin-top: 12px; }
+.grow { flex: 1; min-width: 0; }
+.h2 { margin: 0; font-size: 20px; }
+
+/* ---------- shared ---------- */
+.search { position: relative; display: flex; gap: 8px; }
+.search input {
+  flex: 1; min-width: 0; font: inherit; font-size: 17px; color: var(--text);
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 18px; padding: 10px 16px;
+}
+.search input:focus { outline: none; border-color: var(--btn); }
+.search button { font: inherit; font-weight: 700; color: var(--text); background: var(--btn); border: 0; border-radius: 18px; padding: 0 20px; box-shadow: 0 4px 0 var(--btn-d); cursor: pointer; }
+.search button:active { transform: translateY(4px); box-shadow: none; }
+.error { position: absolute; top: 100%; left: 8px; margin: 6px 0 0; font-size: 13px; color: var(--pink); }
+.contexts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.smallBtn {
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer;
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 14px; padding: 6px 14px;
+}
+.smallBtn:hover { border-color: var(--btn); }
+.listen { position: absolute; top: 18px; right: 18px; margin-top: 0; }   /* same pill as the Dictionnaire, in the top right corner */
+
+/* ---------- the number ---------- */
+.dida { display: grid; gap: 18px; }
+.didaCard {
+  --c: hsl(var(--hue) 85% 72%);
+  position: relative;
+  padding: 20px 22px; background: var(--card); border: 3px solid var(--edge); border-radius: 26px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
+}
+.didaTop { display: flex; align-items: center; gap: 18px; padding-right: 120px; }
+.didaNum {
+  flex: none; min-width: 96px; text-align: center;
+  font-family: var(--font-fredoka), var(--font-zen); font-weight: 700; font-size: clamp(48px, 9vw, 76px); line-height: 1;
+  color: var(--c); text-shadow: 0 4px 0 color-mix(in srgb, var(--c) 35%, #000), 0 0 26px color-mix(in srgb, var(--c) 45%, transparent);
+}
+.didaWords { margin: 0; font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
+.didaIpa { margin: 4px 0 0; font-family: var(--font-ipa); font-size: 20px; color: var(--soft); overflow-wrap: anywhere; }
+.pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.piece {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 12px; border-radius: 14px; background: color-mix(in srgb, var(--c) 14%, var(--surface-2));
+  border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
+.piece b { font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 17px; }
+.piece small { font-family: var(--font-ipa); font-size: 14px; color: var(--soft); }
+.pieceEt { background: rgba(255, 138, 201, .14); border-color: rgba(255, 138, 201, .45); }
+.sum { font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 18px; color: var(--warm); margin-left: 6px; }
+.tips { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--band-t); }
+
+.gridHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.tile {
+  --c: hsl(var(--hue) 85% 72%);
+  aspect-ratio: 1; display: grid; place-items: center;
+  font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: clamp(14px, 2.2vw, 20px);
+  color: var(--c); cursor: pointer;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface-2)); border: 2px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 14px; transition: transform .12s, background .12s;
+}
+.tile:hover { transform: translateY(-2px) scale(1.06); background: color-mix(in srgb, var(--c) 22%, var(--surface-2)); }
+.tile:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.tileOn { color: #1a1640; background: var(--c); border-color: var(--c); transform: scale(1.1); box-shadow: 0 0 18px var(--c); }
+.grid .tile:last-child { grid-column: 1 / -1; aspect-ratio: auto; padding: 8px; }   /* 100 gets its own row */
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .didaTop { flex-wrap: wrap; padding-right: 0; gap: 10px; }
+  .didaTop .grow { flex-basis: 100%; }
+}
