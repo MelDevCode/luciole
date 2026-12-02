@@ -116,6 +116,11 @@ lib/                  ← plain JavaScript helpers (no UI)
                         Belgium/Switzerland, rules)
   useIsClient.js      ← true once the page runs in the browser
   useStored.js        ← a value kept in localStorage (history, settings)
+db/
+  schema.js           ← the database tables, described in JavaScript (Drizzle)
+  index.js            ← the connection (server code only)
+  migrations/         ← the SQL Drizzle generated, one file per change (committed)
+drizzle.config.js     ← where the schema and migrations are, which database
 data/dict.json        ← the dictionary (88,000 entries + 7,000 verb tables, 21 MB, stays on the server)
 scripts/build-dict.cjs ← rebuilds data/dict.json from the raw Wiktionary dumps
 public/img/           ← images (served from /img/...)
@@ -129,6 +134,34 @@ docs/style-reference.png  ← attach it to every icon request
 Open `lib/phonetics/lettreAuSon.js`, copy a rule inside the right topic and edit it.
 It appears on the topic page AND in Mon guide. Example words use *asterisks*
 around the letters the rule is about: `"m*ai*son"`.
+
+### Database (PostgreSQL + Drizzle)
+
+Luciole stores translations (and later lists and notes) in PostgreSQL.
+Local setup, once:
+
+```sql
+-- in psql as postgres
+CREATE ROLE luciole WITH LOGIN PASSWORD '…';
+CREATE DATABASE luciole OWNER luciole;
+```
+
+```bash
+# .env.local (never committed)
+DATABASE_URL=postgres://luciole:…@localhost:5432/luciole
+
+npx drizzle-kit migrate          # creates the tables from db/migrations
+```
+
+Changing a table: edit `db/schema.js`, then
+
+```bash
+npx drizzle-kit generate --name what-changed   # writes the SQL migration
+npx drizzle-kit migrate                        # applies it
+```
+
+Tables so far: `users`, `translations` (every DeepL result, stored whole; the
+unique index is the cache) and `segments` (source ↔ target pairs aligned by hand).
 
 ### Adding vocabulary
 
