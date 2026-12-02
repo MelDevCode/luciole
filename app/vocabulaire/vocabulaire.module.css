@@ -8,7 +8,14 @@
   position: sticky; top: 16px; display: flex; flex-direction: column; gap: 4px;
   max-height: calc(100vh - 32px); overflow-y: auto; padding: 12px;
   background: var(--card); border: 2px solid var(--edge); border-radius: 22px;
+  /* discreet scrollbar: thin, faint violet, no grey track */
+  scrollbar-width: thin;                                   /* Firefox, Chrome, Edge */
+  scrollbar-color: rgba(167, 139, 255, .35) transparent;
 }
+.side::-webkit-scrollbar { width: 6px; }                   /* older Chrome / Safari */
+.side::-webkit-scrollbar-track { background: transparent; }
+.side::-webkit-scrollbar-thumb { background: rgba(167, 139, 255, .35); border-radius: 6px; }
+.side::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 255, .6); }
 .sideTitle { margin: 10px 8px 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
 .sideTitle:first-child { margin-top: 2px; }
 .sideItem {
@@ -23,6 +30,16 @@
 .sideItem span { display: flex; flex-direction: column; min-width: 0; }
 .sideItem b { font-size: 14px; font-weight: 700; }
 .sideItem small { font-size: 12px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* "Les nombres" placeholder icon: a glowing badge in the style of the painted icons */
+.numBadge {
+  flex: none; display: grid !important; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  font-family: var(--font-fredoka), var(--font-zen); font-weight: 700; font-size: 13px; letter-spacing: -.02em;
+  color: #ffd9a8; text-shadow: 0 0 8px rgba(255, 194, 122, .8);
+  background: radial-gradient(circle at 50% 40%, #5b3fc4, #2a1f78 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 0 12px rgba(142, 108, 240, .45);
+}
+.numBadgeBig { width: 72px; height: 72px; font-size: 22px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 0 24px rgba(167, 139, 255, .35); }
+.numbersWrap { margin-top: 18px; }
 .listDot { flex: none; display: grid !important; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--warm); background: rgba(255, 194, 122, .1); }
 .newList { display: flex; gap: 6px; margin-top: 6px; }
 .newList input, .renameInput, .addWord input {

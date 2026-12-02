@@ -22,3 +22,12 @@
 .conjLink { display: inline-block; text-decoration: none; background: var(--btn); box-shadow: 0 4px 0 var(--btn-d); }
 .conjLink:hover { filter: brightness(1.08); }
 .conjLink:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* a number typed in the search box */
+.numberCard {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; text-decoration: none; color: var(--text);
+  background: var(--card); border: 3px solid var(--edge); border-radius: var(--radius); padding: 18px 22px;
+}
+.numberCard:hover { border-color: var(--warm); }
+.numberDigits { font-size: 34px; font-weight: 700; color: var(--warm); }
+.numberGo { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--glow); }
