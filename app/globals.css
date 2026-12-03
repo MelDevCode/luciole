@@ -536,6 +536,7 @@ body {
 .c-voc  { --c: var(--warm);   --bd: var(--warm); }
 .c-gram { --c: var(--pink);   --bd: var(--pink); }
 .c-dict { --c: var(--glow);   --bd: var(--glow); }
+.c-trad { --c: #B6F0CB;       --bd: #7EE0A1; }
 
 /* glowing round icon (emoji for now, illustrations later) */
 .ico {
@@ -617,6 +618,7 @@ body {
 
 /* ---------- Big coloured tiles ---------- */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tile.wide { grid-column: 1 / -1; }   /* an odd last tile takes the whole row */
 .tile {
   position: relative;
   display: flex; align-items: center; gap: 16px; text-align: left;

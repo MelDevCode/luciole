@@ -6,7 +6,7 @@
    Start: 3 tables. More come with their features (items, collections,
    pages…): see "Base de données" in the Carnet d'idées.                    */
 import { sql } from "drizzle-orm";
-import { pgTable, uuid, text, integer, jsonb, timestamp, check, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, integer, boolean, jsonb, timestamp, check, index, uniqueIndex } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -53,6 +53,7 @@ export const segments = pgTable("segments", {
   sourceText: text("source_text").notNull(),
   targetText: text("target_text").notNull(),
   alignedBy: text("aligned_by").notNull().default("auto"),        // auto (suggested) | manual (checked)
+  edited: boolean("edited").notNull().default(false),             // true = Mel corrected the text by hand
   note: text("note"),
   createdAt: createdAt(),
 }, t => [

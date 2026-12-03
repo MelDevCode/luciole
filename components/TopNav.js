@@ -13,6 +13,7 @@ export const SECTIONS = [
   { href: "/vocabulaire",  label: "Vocabulaire",  icon: "/img/icons/vocabulaire.png" },
   { href: "/grammaire",    label: "Grammaire",    icon: "/img/icons/grammaire.png" },
   { href: "/dictionnaire", label: "Dictionnaire", icon: "/img/icons/dictionnaire.png" },
+  { href: "/traduire",     label: "Traduire",     icon: "/img/icons/app/traduire.png" },
 ];
 
 export default function TopNav() {

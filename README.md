@@ -163,6 +163,31 @@ npx drizzle-kit migrate                        # applies it
 Tables so far: `users`, `translations` (every DeepL result, stored whole; the
 unique index is the cache) and `segments` (source ↔ target pairs aligned by hand).
 
+### Traduire (DeepL)
+
+```bash
+# .env.local (never committed)
+DEEPL_API_KEY=…:fx          # a key ending in :fx uses the free endpoint
+```
+
+How a translation flows, and why it never pays twice:
+
+1. While you type, the page asks `POST /api/traduire/check` whether this exact
+   text (same languages, same tu/vous) is already in `translations`. Database only.
+2. **Traduire** → `POST /api/traduire`: cache first; DeepL only for a new text.
+   The result is stored whole, with `billed_characters`.
+3. **Aligner** suggests a sentence split (`Intl.Segmenter`, in the browser).
+   Merge / cut / shift / correct, then **Enregistrer** → `PUT /api/traduire/<id>`
+   replaces that translation's rows in `segments`.
+   A corrected segment has `edited = true`; DeepL's original stays in `translations.result_text`.
+
+Files: `lib/traduire/deepl.js` (the only file that talks to DeepL, server only),
+`lib/traduire/store.js` (database), `lib/traduire/langs.js` (shared),
+`app/api/traduire/` (routes), `app/traduire/` (the page).
+
+⚠️ Before deploying: the `/api/traduire` routes have no login yet. Online,
+anyone could spend the DeepL credit. Add authentication first.
+
 ### Adding vocabulary
 
 Open `lib/vocab/data.js`, copy a line inside the right section and edit it.

@@ -14,6 +14,7 @@ const TILES = [
   { href: "/vocabulaire",  color: "c-voc",  icon: "vocabulaire",  title: "Vocabulaire",  text: "Les mots de mes cours" },
   { href: "/grammaire",    color: "c-gram", icon: "grammaire",    title: "Grammaire",    text: "Verbes, articles, questions", soon: true },
   { href: "/dictionnaire", color: "c-dict", icon: "dictionnaire", title: "Dictionnaire", text: "Anglais ↔ français, avec l'API" },
+  { href: "/traduire",     color: "c-trad wide", icon: "app/traduire", title: "Traduire", text: "Un texte entier avec DeepL, puis aligné phrase par phrase" },
 ];
 
 export default function Home() {
