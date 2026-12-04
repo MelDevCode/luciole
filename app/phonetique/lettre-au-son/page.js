@@ -13,7 +13,6 @@ export const metadata = { title: "De la lettre au son" };
 export default function LettreAuSon() {
   return (
     <PageShell>
-      <p className="crumbs"><Link href="/phonetique">Phonétique</Link> › De la lettre au son</p>
 
       <div className={styles.head}>
         <div>

@@ -18,6 +18,18 @@
 .side::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 255, .6); }
 .sideTitle { margin: 10px 8px 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
 .sideTitle:first-child { margin-top: 2px; }
+
+/* level selector (A1 … C2): levels without units yet are dimmed ("bientôt") */
+.levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 3px; margin-bottom: 4px;
+  border-radius: 14px; background: var(--surface-2); border: 1px solid var(--edge); }
+.levels button {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--soft); cursor: pointer;
+  padding: 6px 0; border: 0; border-radius: 10px; background: transparent;
+}
+.levels button:hover:not(:disabled) { color: var(--text); background: rgba(255, 255, 255, .06); }
+.levels button[aria-checked="true"] { color: #2A1A05; background: var(--warm); box-shadow: 0 0 12px rgba(255, 194, 122, .45); }
+.levels button:disabled { opacity: .35; cursor: default; }
+.levels button:focus-visible { outline: 3px solid var(--text); outline-offset: 1px; }
 .sideItem {
   display: flex; align-items: center; gap: 10px; width: 100%;
   font: inherit; color: var(--text); text-align: left; cursor: pointer;
@@ -230,6 +242,7 @@
   .layout { grid-template-columns: 1fr; gap: 14px; }
   .side { position: static; max-height: none; flex-direction: row; overflow-x: auto; padding: 8px; scroll-snap-type: x proximity; }
   .sideTitle { display: none; }
+  .levels { flex: none; width: 260px; align-self: center; margin: 0 4px 0 0; }
   .sideItem { flex: none; width: auto; scroll-snap-align: start; padding: 4px 10px 4px 4px; }
   .sideItem small { display: none; }
   .newList { flex: none; margin: 0; align-items: center; }

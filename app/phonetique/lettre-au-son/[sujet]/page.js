@@ -35,7 +35,7 @@ export default async function Sujet({ params }) {
   return (
     <PageShell>
       <p className="crumbs">
-        <Link href="/phonetique">Phonétique</Link> › <Link href="/phonetique/lettre-au-son">De la lettre au son</Link> › {topic.title}
+        <Link href="/phonetique/lettre-au-son">← De la lettre au son</Link>
       </p>
 
       <div className={styles.head}>

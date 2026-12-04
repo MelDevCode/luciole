@@ -3,7 +3,6 @@
    The interactive pieces (VowelCard, PairButton) are Client Components that
    live next to this page. Files other than page.js in a route folder don't
    become pages, so keeping a page's own components here is tidy and safe. */
-import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { ORAL_ROWS, ORAL_EXTRA, NASALS, SEMIS, PAIRS } from "@/lib/vowels";
 import VowelCard, { OpeningDots } from "./VowelCard";
@@ -15,12 +14,11 @@ export const metadata = { title: "Les voyelles" };
 export default function Voyelles() {
   return (
     <PageShell wide>
-      <p className="crumbs"><Link href="/phonetique">Phonétique</Link> › Les voyelles</p>
 
       <header className={styles.vHead}>
-        <h1 className="greet">Les voyelles françaises
-          <span className="date">Regarde la bouche, écoute, répète. Clique sur un mot pour l&apos;entendre.</span>
-        </h1>
+        {/* same title + intro styles as the other pages (the intro is no longer inside the <h1>) */}
+        <h1 className="page-title">Les voyelles françaises</h1>
+        <p className="page-lede">Regarde la bouche, écoute, répète. Clique sur un mot pour l&apos;entendre.</p>
         <div className={styles.vLegend} aria-label="Légende">
           <span><b className={styles.badgeIco}>👄</b> lèvres</span>
           <span><b className={styles.badgeIco}>👅</b> langue</span>

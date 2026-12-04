@@ -21,7 +21,7 @@ export default async function VocabulairePage({ searchParams }) {
             <Image className="ico-img" src="/img/icons/vocabulaire.png" width={256} height={256} alt="" />
             Vocabulaire
           </h1>
-          <p className="page-lede">Les mots du niveau A1 en images et en listes, avec l&apos;API, le son et des phrases.</p>
+          <p className="page-lede">Les mots par niveau et par thème, en images et en listes, avec le son et des phrases.</p>
         </div>
         <Meli pose="lecture" priority />
       </div>

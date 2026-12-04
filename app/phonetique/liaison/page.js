@@ -2,7 +2,6 @@
    1. the three lights (obligatoire / interdite / facultative)
    2. how the sound changes · enchaînement · élision
    3. Le laboratoire (Labo.js): switch links on and off and hear the difference */
-import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import WordChip from "@/components/WordChip";
@@ -16,7 +15,6 @@ export const metadata = { title: "Liaison & enchaînement" };
 export default function Liaison() {
   return (
     <PageShell wide>
-      <p className="crumbs"><Link href="/phonetique">Phonétique</Link> › Liaison &amp; enchaînement</p>
 
       <div className="page-head">
         <div>

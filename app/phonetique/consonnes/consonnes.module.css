@@ -1,27 +1,27 @@
-/* Les consonnes */
-.lede { margin: 4px 0 0; color: var(--soft); }
+/* Les consonnes. Sizes come from the type scale in globals.css (--fs-…). */
+.lede { margin: 4px 0 0; font-size: var(--fs-base); line-height: var(--lh-tight); color: var(--soft); }
 
 /* ---------- text pieces of the panel ---------- */
 .cardTop { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.sym { white-space: nowrap; font-family: var(--font-ipa); font-size: 24px; font-weight: 700; color: var(--lv, var(--text)); text-shadow: 0 0 12px color-mix(in srgb, var(--lv, var(--accent)) 50%, transparent); }
-.level { font-size: 11px; font-weight: 600; color: var(--lv); border: 1px solid var(--lv); border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
-.cardTitle { margin: 0; font-size: 16px; }
-.cardTitle small { font-weight: 500; color: var(--soft); font-size: 13px; margin-left: 4px; }
-.how { margin: 0; font-size: 13px; line-height: 1.38; color: var(--text); opacity: .92; }
-.cmps { display: flex; flex-direction: column; gap: 3px; }
-.cmp { font-size: 12.5px; color: var(--soft); }
-.cmp b { font-family: var(--font-ipa); }
+.sym { white-space: nowrap; font-family: var(--font-ipa); font-size: var(--fs-lg); font-weight: 700; color: var(--lv, var(--text)); text-shadow: 0 0 12px color-mix(in srgb, var(--lv, var(--accent)) 50%, transparent); }
+.level { font-size: var(--fs-xs); font-weight: 600; color: var(--lv); border: 1px solid var(--lv); border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+.cardTitle { margin: 0; font-size: var(--fs-md); line-height: var(--lh-tight); }
+.cardTitle small { font-weight: 500; color: var(--soft); font-size: var(--fs-sm); margin-left: 6px; }
+.how { margin: 0; font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text); max-width: 65ch; }
+.cmps { display: flex; flex-direction: column; gap: 4px; }
+.cmp { font-size: var(--fs-sm); line-height: var(--lh-tight); color: var(--soft); }
+.cmp b { font-family: var(--font-ipa); font-size: var(--ipa-scale); }
 .same b { color: #9FE6A0; }
 .close b { color: var(--warm); }
 .diff b { color: var(--pink); }
-.exLine { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: auto; padding-top: 4px; border-top: 1px dashed var(--edge); }
+.exLine { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--edge); }
 .exLine button {
-  font: inherit; font-size: 13.5px; color: var(--text); cursor: pointer;
-  background: none; border: 0; border-radius: 8px; padding: 2px 5px;
+  font: inherit; font-size: var(--fs-base); color: var(--text); cursor: pointer;
+  background: none; border: 0; border-radius: 8px; padding: 3px 7px;
 }
 .exLine button:hover { background: var(--surface-2); }
 .exLine button.on { background: var(--btn); color: #fff; }
-.exLine i { font-family: var(--font-ipa); font-style: normal; color: var(--soft); font-size: 12.5px; }
+.exLine i { font-family: var(--font-ipa); font-style: normal; color: var(--soft); font-size: var(--ipa-scale); }
 .exLine button.on i { color: #fff; }
 .exHl { color: var(--lv, var(--accent)); font-weight: 700; }
 
@@ -29,18 +29,18 @@
 .pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; border: 1.5px solid var(--edge); }
 .side {
   font: inherit; color: var(--text); cursor: pointer; border: 0; text-align: center;
-  display: grid; justify-items: center; gap: 2px; padding: 10px 6px;
+  display: grid; justify-items: center; gap: 4px; padding: 12px 8px;
   background: var(--card); backdrop-filter: blur(10px); transition: background .2s, box-shadow .2s;
 }
 .voiced { border-right: 1.5px dashed var(--edge); }
 .side:hover { background: var(--surface-2); }
 .side.on { background: var(--band); box-shadow: inset 0 0 22px rgba(127, 232, 247, .35); }
-.pl { font-size: 26px; font-weight: 700; line-height: 1; }
-.pl small { font-family: var(--font-ipa); font-size: 15px; font-weight: 400; color: var(--soft); margin-left: 4px; }
-.pw { font-size: 14px; }
+.pl { font-size: 1.75rem; font-weight: 700; line-height: 1; }   /* 28px: the letter itself */
+.pl small { font-family: var(--font-ipa); font-size: var(--fs-md); font-weight: 400; color: var(--soft); margin-left: 4px; }
+.pw { font-size: var(--fs-base); }
 .pw b { color: var(--accent); }
-.pw i { font-family: var(--font-ipa); font-style: normal; color: var(--soft); font-size: 13px; }
-.vib { font-size: 11px; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
+.pw i { font-family: var(--font-ipa); font-style: normal; color: var(--soft); font-size: var(--ipa-scale); }
+.vib { font-size: var(--fs-xs); font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
 .throat { width: 30px; height: 30px; fill: none; stroke: var(--soft); stroke-width: 2; stroke-linecap: round; }
 .cords { fill: var(--soft); stroke: none; }
 .voiced .cords { fill: var(--glow); }
@@ -52,12 +52,13 @@
 /* ---------- the map ---------- */
 .map { display: grid; grid-template-columns: 92px repeat(6, minmax(0, 1fr)); gap: 5px; position: relative; }
 .map::before {                      /* the glowing line from the lips to the throat */
-  content: ""; position: absolute; left: 97px; right: 0; top: 44px; height: 2px;
+  /* placed in the header row of the grid, so it follows the headers' height at any font size */
+  content: ""; position: absolute; grid-column: 2 / -1; grid-row: 1 / 2; left: 0; right: 0; bottom: 7px; height: 2px;
   background: linear-gradient(90deg, var(--pink), var(--accent), var(--glow)); opacity: .6; border-radius: 2px;
 }
-.mapHead { text-align: center; font-size: 12.5px; font-weight: 600; padding: 4px 2px 14px; line-height: 1.15; }
-.mapHead small, .mapRow small { display: block; font-weight: 400; font-size: 11px; color: var(--soft); }
-.mapRow { font-size: 13px; font-weight: 600; display: flex; flex-direction: column; justify-content: center; }
+.mapHead { text-align: center; font-size: var(--fs-sm); font-weight: 700; padding: 4px 2px 16px; line-height: var(--lh-tight); hyphens: auto; }
+.mapHead small, .mapRow small { display: block; margin-top: 2px; font-weight: 400; font-size: var(--fs-xs); color: var(--soft); }
+.mapRow { font-size: var(--fs-sm); font-weight: 700; line-height: var(--lh-tight); display: flex; flex-direction: column; justify-content: center; }
 .mapCell { min-height: 56px; display: flex; gap: 4px; align-items: center; justify-content: center; background: rgba(255, 255, 255, .03); border-radius: 12px; }
 .cons {
   position: relative; font-family: var(--font-ipa); font-size: 20px; color: var(--text); cursor: pointer;
@@ -70,14 +71,13 @@
 .cons .dot { position: absolute; top: 3px; right: 3px; }
 
 /* ---------- map size + detail panel ---------- */
-.mapWide { margin-top: 12px; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); gap: 6px; }
-.mapWide::before { left: 116px; }
+.mapWide { margin-top: 12px; grid-template-columns: 124px repeat(6, minmax(0, 1fr)); gap: 6px; }
 .mapWide .mapCell { min-height: 54px; }
-.mapWide .cons { width: 44px; height: 40px; font-size: 22px; }
-.legend { margin: 8px 0 12px; font-size: 13px; color: var(--soft); }
+.mapWide .cons { width: 44px; height: 40px; font-size: 1.375rem; }   /* 22px */
+.legend { margin: 10px 0 14px; font-size: var(--fs-sm); line-height: var(--lh-tight); color: var(--soft); }
 .detail {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; align-items: stretch;
-  min-height: 162px; padding: 12px; border-radius: 22px;   /* same height for every sound: no jumping */
+  min-height: 190px; padding: 14px; border-radius: 22px;   /* same height for every sound: no jumping */
   background: var(--card); border: 1.5px solid var(--edge); backdrop-filter: blur(10px);
 }
 .detail .pair { border: 0; border-radius: 16px; }
@@ -85,17 +85,18 @@
 .detail .voiced { border-right-color: var(--edge); }
 .detail .single .voiced { border-right: 0; }
 .picked { box-shadow: inset 0 0 0 2px var(--btn); }
-.detailText { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.detailText { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
 .detailText .cardTop { justify-content: flex-start; gap: 10px; }
 
 @media (max-width: 900px) {
   .detail { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .mapWide { grid-template-columns: 64px repeat(6, minmax(0, 1fr)); gap: 3px; }
-  .mapWide::before { left: 68px; }
-  .mapWide .cons { width: 28px; height: 30px; font-size: 16px; }
-  .mapHead { font-size: 10.5px; }
+  /* phone: instead of shrinking the text, the map keeps a minimum width and scrolls */
+  .mapScroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: thin; scrollbar-color: rgba(167, 139, 255, .35) transparent; }
+  .mapWide { min-width: 540px; grid-template-columns: 92px repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .mapWide .cons { width: 32px; height: 34px; font-size: 1.25rem; }
+  .mapHead, .mapRow { font-size: var(--fs-xs); }
   .mapHead small, .mapRow small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .buzz .wave, .buzz .cords { animation: none; } }

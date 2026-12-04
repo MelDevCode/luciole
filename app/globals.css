@@ -41,18 +41,42 @@
 
   --neutral: rgba(255, 255, 255, .07); --neutral-d: rgba(0, 0, 0, .4);
 
-  --sky: linear-gradient(180deg, #090B26 0%, #16173F 35%, #2E2160 62%, #6B2F72 82%, #C4567A 93%, #F29A6B 100%);
+  /* The sky is in two parts:
+     night: fixed behind the window, the calm part you read on, however far you scroll;
+     dusk:  the warm horizon, at the very END of the page with the hills and mushrooms. */
+  --sky-night: linear-gradient(180deg, #090B26 0%, #16173F 45%, #261C58 100%);
+  --sky-dusk: linear-gradient(180deg, rgba(38, 28, 88, 0) 0%, #2E2160 22%, #6B2F72 55%, #C4567A 80%, #F29A6B 100%);
 
   --radius: 26px;
   --font: var(--font-zen), system-ui, sans-serif;
   --font-quote: var(--font-cormorant), Georgia, serif;
   --font-ipa: var(--font-gentium), "Charis SIL", "Doulos SIL", "Times New Roman", serif;
+
+  /* ---------- Type scale ----------
+     Every font-size in the app should be one of these. In rem, so text grows
+     when the reader sets a bigger default size in their browser (1rem = 16px).
+     Zen Maru Gothic has small lowercase letters (≈8% smaller than Arial),
+     so body text is 17px: it reads like 16px in an ordinary font.          */
+  --fs-xs:   .875rem;    /* 14px  smallest: badges, small labels, details */
+  --fs-sm:   .9375rem;   /* 15px  secondary text: notes, legends, captions */
+  --fs-base: 1.0625rem;  /* 17px  body text, explanations */
+  --fs-md:   1.25rem;    /* 20px  card titles, important words */
+  --fs-lg:   1.5rem;     /* 24px  section headings, big symbols */
+  --fs-xl:   clamp(2rem, 6vw, 2.75rem);  /* page titles (32 → 44px) */
+  --ipa-scale: 1.15em;   /* IPA (Gentium, even smaller letters): 15% bigger than the text around it */
+
+  --lh-tight: 1.25;      /* titles, labels on one or two lines */
+  --lh-body: 1.6;        /* anything that runs over several lines */
 }
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; min-height: 100%; }
-html { background: var(--sky); background-color: #0E0B22; background-attachment: fixed; }   /* the sky covers every page, short or long */
+html, body { margin: 0; }
+html { background: var(--sky-night); background-color: #261C58; background-attachment: fixed; }
+/* body is a column at least one window tall: the page content first, then the horizon.
+   margin-top: auto on the horizon pushes it down to the bottom of the window on a short
+   page; on a long page it simply comes after the last block of content.              */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 
 body {
   font-family: var(--font);
@@ -61,6 +85,7 @@ body {
 }
 
 .app {
+  width: 100%;                /* in body's flex column, keeps the full width up to max-width */
   max-width: 680px;
   margin: 0 auto;
   padding: clamp(36px, 8vh, 80px) 16px 48px;
@@ -467,11 +492,11 @@ body {
     radial-gradient(1.5px 1.5px at 78% 58%, #fff, transparent), radial-gradient(1px 1px at 18% 66%, #fff, transparent),
     radial-gradient(1px 1px at 48% 36%, #fff, transparent), radial-gradient(1px 1px at 96% 48%, #fff, transparent);
 }
-/* Hills: width 100% so they always span the whole window */
-.amb-hills {
-  position: fixed; left: 0; bottom: 0; z-index: 1; pointer-events: none;
-  width: 100%; height: 22vh; display: block;
-}
+/* The horizon: hills + mushrooms AFTER the content (order: 1 = after <main> in body's column).
+   The dusk colours rise a little above the hills (::before), behind the content.        */
+.amb-horizon { order: 1; margin-top: auto; position: relative; z-index: 1; height: 22vh; min-height: 120px; flex: none; pointer-events: none; }
+.amb-horizon::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; background: var(--sky-dusk); z-index: -1; }
+.amb-hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; display: block; }
 .amb-hills .h1 { fill: #1A1438; }
 .amb-hills .h2 { fill: #0E0B22; }
 
@@ -484,7 +509,7 @@ body {
 @keyframes amb-drift { from { transform: translate(0, 0); } to { transform: translate(var(--x), var(--y)); } }
 @keyframes amb-blink { 0%, 100% { opacity: .12; } 50% { opacity: 1; } }
 
-.amb-mush { position: fixed; bottom: 2.5vh; z-index: 2; pointer-events: none; width: 110px; filter: drop-shadow(0 0 12px var(--glow)); }
+.amb-mush { position: absolute; bottom: 2.5vh; z-index: 2; pointer-events: none; width: 110px; filter: drop-shadow(0 0 12px var(--glow)); }
 .amb-mush.l { left: 2vw; }
 .amb-mush.r { right: 3vw; width: 82px; transform: scaleX(-1); }
 .amb-mush .cap { fill: var(--glow); opacity: .9; }
@@ -546,28 +571,65 @@ body {
   box-shadow: inset 0 0 0 1.5px var(--c, var(--accent)), 0 0 18px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
 }
 
-/* ---------- Top navigation (every page) ---------- */
-.topnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-.topnav a {
-  display: inline-flex; align-items: center; gap: 6px;
-  text-decoration: none; color: var(--text);
-  font-weight: 600; font-size: 15px;
-  background: var(--surface-2); border: 1.5px solid var(--edge); border-radius: 16px;
-  padding: 5px 12px; backdrop-filter: blur(8px);
+/* ---------- Top navigation (every page): one glass bar ---------- */
+/* Top row: sections + voice button, always on one line. With less room, only the
+   current section keeps its word; the others show their icon (the word stays for
+   screen readers, hidden like .sr, and as a tooltip).
+   Second row: the pages of the current section, the current one underlined.   */
+.topnav {
+  margin-bottom: 28px; border-radius: 22px; border: 1px solid var(--edge);
+  background: rgba(22, 20, 58, .62); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
 }
-.topnav a .e { font-size: 17px; line-height: 1; }
-.topnav a.home { padding: 5px 12px; }
-.topnav a:hover { border-color: var(--btn); }
-.topnav a[aria-current="page"] { background: var(--btn); border-color: var(--btn); color: #fff; }
-.topnav a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-@media (max-width: 560px) { .topnav a span:not(.e) { display: none; } .topnav a { padding: 5px; } .topnav a.home { padding: 5px 10px; } }
+.topnav ul { list-style: none; margin: 0; padding: 0; }
+.topnav-top { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; }
+.topnav-list { display: flex; gap: 2px; flex: 1; min-width: 0; }
+.topnav-item {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  text-decoration: none; font-size: 15px; font-weight: 600; color: var(--soft);
+  padding: 7px 12px 7px 7px; border-radius: 16px;
+}
+.topnav-item:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+.topnav-item[aria-current="page"] { color: #fff; background: var(--btn); box-shadow: 0 0 16px rgba(142, 108, 240, .5); }
+.topnav-item:focus-visible, .topnav-subitem:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
-.crumbs { margin: -14px 0 18px; font-size: 14px; color: var(--soft); }
-.crumbs a { color: var(--accent); }
+.topnav-sub {
+  display: flex; gap: 4px; padding: 2px 12px 0 !important;
+  border-top: 1px solid var(--edge); overflow-x: auto; scrollbar-width: none;
+}
+/* phone: the row scrolls sideways; fade the right edge so it's clear there's more */
+@media (max-width: 760px) {
+  .topnav-sub { mask-image: linear-gradient(to right, #000 85%, transparent); }
+}
+.topnav-subitem {
+  display: block; position: relative; white-space: nowrap; text-decoration: none;
+  font-size: 15px; color: var(--soft); padding: 10px 10px 11px;
+}
+.topnav-subitem:hover { color: var(--text); }
+.topnav-subitem[aria-current="page"] { color: var(--text); font-weight: 700; }
+.topnav-subitem[aria-current="page"]::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--glow); box-shadow: 0 0 10px var(--glow);
+}
+
+@media (max-width: 860px) {
+  .topnav-item:not([aria-current="page"]) .topnav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topnav-item:not([aria-current="page"]) { padding: 7px; }
+}
+@media (max-width: 480px) {
+  .topnav-item .topnav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topnav-item { padding: 6px; }
+  .topnav-list { justify-content: space-between; }
+}
+
+/* "← back" link on third-level pages (a topic, a conjugation); the bar shows the rest */
+.crumbs { margin: -10px 0 18px; font-size: 15px; }
+.crumbs a { color: var(--accent); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
 
 .page-title { margin: 0 0 6px; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; display: flex; align-items: center; gap: 14px; }
 .page-title .ico { width: 58px; height: 58px; font-size: 28px; }
-.page-lede { margin: 0 0 26px; color: var(--soft); font-size: 17px; }
+.page-lede { margin: 0 0 26px; color: var(--soft); font-size: var(--fs-base); line-height: var(--lh-tight); }
 
 /* ---------- Home: greeting + speech bubble ---------- */
 .home-main { max-width: 860px; }
@@ -669,7 +731,7 @@ body {
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent), 0 0 22px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent);
 }
 .page-title .ico-img { width: 60px; height: 60px; }
-.topnav a .nav-ico { width: 24px; height: 24px; border-radius: 50%; }
+.topnav .nav-ico { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .page-head .meli { width: 150px; max-width: 150px; margin: 0; flex: none; }   /* pinned to the right edge, like De la lettre au son */
 
@@ -720,7 +782,7 @@ body {
 }
 
 /* Voice picker (components/VoicePicker.js): a small round lips-icon button; the real <select> sits invisibly on top */
-.voice-pick { position: relative; margin-left: auto; width: 38px; height: 38px; border-radius: 50%;
+.voice-pick { position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%;
   display: grid; place-items: center; font-size: 17px; cursor: pointer;
   background: var(--surface-2); border: 1.5px solid var(--edge); }
 .voice-pick:hover, .voice-pick:focus-within { border-color: var(--btn); box-shadow: 0 0 12px rgba(167, 139, 255, .4); }
@@ -802,7 +864,7 @@ body {
    ========================================================= */
 @media print {
   html, body { background: #fff !important; color: #000 !important; }
-  .amb-stars, .amb-hills, .amb-mush, .amb-flies, .topnav, .crumbs { display: none !important; }
+  .amb-stars, .amb-horizon, .amb-flies, .topnav, .crumbs { display: none !important; }
   .app { max-width: none !important; padding: 0 !important; margin: 0 !important; }
   .page-title { color: #000 !important; font-size: 20pt !important; margin: 0 !important; text-shadow: none !important; }
   a { color: #000 !important; text-decoration: none !important; }
