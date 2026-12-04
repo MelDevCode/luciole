@@ -31,7 +31,7 @@ export default async function ConjugaisonPage({ params, searchParams }) {
   return (
     <PageShell>
       <p className="crumbs">
-        <Link href={`/dictionnaire?q=${encodeURIComponent(verb)}`}>Dictionnaire</Link> › Conjugaison
+        <Link href={`/dictionnaire?q=${encodeURIComponent(verb)}`}>← {verb} dans le dictionnaire</Link>
       </p>
 
       <div className="page-head">

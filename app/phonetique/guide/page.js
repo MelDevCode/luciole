@@ -23,7 +23,6 @@ const SECTIONS = [
 export default function Guide() {
   return (
     <PageShell>
-      <p className="crumbs"><Link href="/phonetique">Phonétique</Link> › Mon guide</p>
 
       <div className={styles.head}>
         <div>

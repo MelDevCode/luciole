@@ -6,7 +6,7 @@
    Classes from globals.css (like .greet) are written :global(.greet).
    ========================================================= */
 
-.vHead :global(.greet) { margin-bottom: 14px; }
+.vHead :global(.page-lede) { margin-bottom: 14px; }
 .vLegend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--soft); margin-bottom: 8px; }
 .hl { color: var(--accent); font-weight: 700; }
 .badgeIco { font-weight: 400; margin-right: 4px; }

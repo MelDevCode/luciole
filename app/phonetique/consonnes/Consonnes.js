@@ -80,23 +80,26 @@ function CartePaires() {
 
   return (
     <>
-      <div className={`${styles.map} ${styles.mapWide}`} role="table" aria-label="Consonnes par lieu et manière d'articulation">
-        <div />
-        {PLACES.map(p => <div key={p.id} className={styles.mapHead}>{p.label}<small>{p.sub}</small></div>)}
-        {MANNERS.map(m => [
-          <div key={m.id} className={styles.mapRow}>{m.label}<small>{m.sub}</small></div>,
-          ...PLACES.map(pl => (
-            <div key={m.id + pl.id} className={styles.mapCell}>
-              {MAP.filter(c => c[0] === m.id && c[1] === pl.id).map(c => (
-                <button key={c[2]} type="button" onClick={() => play(c[2])}
-                        aria-label={`${c[2]} (${c[3]})${c[4] ? ", sonore" : ", sourde"}`}
-                        className={`${styles.cons} ${c[5] ? styles.tricky : styles.easy} ${c[2] === sel ? styles.on : ""}`}>
-                  {c[2]}{c[4] && <span className={styles.dot} aria-hidden="true" />}
-                </button>
-              ))}
-            </div>
-          )),
-        ])}
+      {/* on a phone the map keeps a readable size and scrolls sideways */}
+      <div className={styles.mapScroll}>
+        <div className={`${styles.map} ${styles.mapWide}`} role="table" aria-label="Consonnes par lieu et manière d'articulation">
+          <div />
+          {PLACES.map(p => <div key={p.id} className={styles.mapHead}>{p.label}<small>{p.sub}</small></div>)}
+          {MANNERS.map(m => [
+            <div key={m.id} className={styles.mapRow}>{m.label}<small>{m.sub}</small></div>,
+            ...PLACES.map(pl => (
+              <div key={m.id + pl.id} className={styles.mapCell}>
+                {MAP.filter(c => c[0] === m.id && c[1] === pl.id).map(c => (
+                  <button key={c[2]} type="button" onClick={() => play(c[2])}
+                          aria-label={`${c[2]} (${c[3]})${c[4] ? ", sonore" : ", sourde"}`}
+                          className={`${styles.cons} ${c[5] ? styles.tricky : styles.easy} ${c[2] === sel ? styles.on : ""}`}>
+                    {c[2]}{c[4] && <span className={styles.dot} aria-hidden="true" />}
+                  </button>
+                ))}
+              </div>
+            )),
+          ])}
+        </div>
       </div>
       <p className={styles.legend}><span className={styles.dot} /> sonore (vibre) · les sons <b>lumineux</b> sont tes pièges · clique sur un son pour l&apos;entendre</p>
 

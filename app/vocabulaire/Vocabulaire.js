@@ -1,6 +1,8 @@
 "use client";
 /* Vocabulaire (browser side)
-   Left: the collections → A1 units, Luciole themes, and MY lists.
+   The menu bar above has three views: Niveaux · Thèmes · Mes listes (?c=…).
+   Left: the collections of that view (a level selector + its units, the
+   themes, or MY lists).
    Right: the words of the selected collection, in three modes:
      Voir   → picture cards (words that can be drawn) + a list (the others)
      Écoute → listening practice      Cartes → flashcards
@@ -10,6 +12,8 @@
 import Image from "next/image";
 import Meli from "@/components/Meli";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { vocabGroup } from "@/components/TopNav";
 import { COLLECTIONS } from "@/lib/vocab/data";
 import { itemKey } from "@/lib/vocab/items";
 import { useLists, useStatus } from "@/lib/vocab/useVocab";
@@ -22,6 +26,10 @@ import Nombres from "./nombres/Nombres";
 import s from "./vocabulaire.module.css";
 
 const UNITS = COLLECTIONS.filter(c => c.kind === "unit");
+/* Levels of the Common European Framework. A unit without "level" is A1.
+   A level with no units yet shows as "bientôt" in the selector.          */
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const levelOf = c => c.level ?? "A1";
 const THEMES = COLLECTIONS.filter(c => c.kind === "theme");
 const A1_WORDS = (() => {
   const seen = new Map();
@@ -39,7 +47,10 @@ const countWords = c => c.sections.reduce((n, sec) => n + sec.words.length, 0);
 const mots = n => `${n} mot${n > 1 ? "s" : ""}`;
 
 export default function Vocabulaire({ initial, initialNumber }) {
-  const [sel, setSel] = useState(initial);
+  // What's selected lives in the URL (?c=…), so the menu bar above and this page agree
+  const sel = useSearchParams().get("c") ?? initial;
+  const group = vocabGroup(sel);
+  const [level, setLevel] = useState(() => levelOf(UNITS.find(u => u.id === sel) ?? UNITS[0]));
   const [mode, setMode] = useState("voir");
   const [openKey, setOpenKey] = useState(null);
   const [newName, setNewName] = useState("");
@@ -51,19 +62,21 @@ export default function Vocabulaire({ initial, initialNumber }) {
   const L = useLists();
 
   const numbers = sel === NUMBERS.id;
-  const list = sel.startsWith("l:") ? L.lists.find(l => l.id === sel.slice(2)) : null;
-  const collection = useMemo(() => (list ? null
+  // "Mes listes" without a chosen list opens the first one (if there is one)
+  const list = sel.startsWith("l:") ? L.lists.find(l => l.id === sel.slice(2))
+    : sel === "listes" ? L.lists[0] ?? null : null;
+  const noList = group === "listes" && !list;
+  const collection = useMemo(() => (list || noList ? null
     : numbers ? { ...NUMBERS, label: "Thème", sections: [] }
-    : COLLECTIONS.find(c => c.id === sel) ?? COLLECTIONS[0]), [list, numbers, sel]);
+    : COLLECTIONS.find(c => c.id === sel) ?? COLLECTIONS[0]), [list, noList, numbers, sel]);
 
   // Sections to show: a collection has titled sections, a list is one block
-  const sections = useMemo(() => (list ? [{ title: "", words: list.items }] : collection.sections), [list, collection]);
+  const sections = useMemo(() => (list ? [{ title: "", words: list.items }] : collection?.sections ?? []), [list, collection]);
   const words = useMemo(() => sections.flatMap(sec => sec.words), [sections]);
   const openIndex = words.findIndex(w => itemKey(w) === openKey);
   const open = openIndex >= 0 ? words[openIndex] : null;
 
   function choose(id) {
-    setSel(id);
     setOpenKey(null);
     setRenaming(false);
     setConfirmDelete(false);
@@ -78,6 +91,12 @@ export default function Vocabulaire({ initial, initialNumber }) {
     choose("l:" + id);
   }
 
+  function pickLevel(lv) {
+    setLevel(lv);
+    const first = UNITS.find(u => levelOf(u) === lv);
+    if (first) choose(first.id);
+  }
+
   const remove = list ? item => L.removeItem(list.id, itemKey(item)) : null;
   const props = { onOpen: w => setOpenKey(itemKey(w)), onRemove: remove, hoverSound: hover === "on", ipaAlways: ipa === "toujours" };
 
@@ -85,39 +104,60 @@ export default function Vocabulaire({ initial, initialNumber }) {
     <div className={s.layout}>
       {/* ---------- collections ---------- */}
       <nav className={s.side} aria-label="Collections">
-        <p className={s.sideTitle}>Niveau A1</p>
-        {UNITS.map(c => (
-          <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
-            <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
-            <span><b>{c.label}</b><small>{c.title}</small></span>
+        {group === "niveaux" && <>
+          <div className={s.levels} role="radiogroup" aria-label="Niveau">
+            {LEVELS.map(lv => {
+              const has = UNITS.some(u => levelOf(u) === lv);
+              return (
+                <button key={lv} type="button" role="radio" aria-checked={level === lv} disabled={!has}
+                        title={has ? `Niveau ${lv}` : `${lv} : bientôt`} onClick={() => pickLevel(lv)}>{lv}</button>
+              );
+            })}
+          </div>
+          <p className={s.sideTitle}>Unités · {level}</p>
+          {UNITS.filter(u => levelOf(u) === level).map(c => (
+            <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
+              <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
+              <span><b>{c.label}</b><small>{c.title}</small></span>
+            </button>
+          ))}
+        </>}
+
+        {group === "themes" && <>
+          <p className={s.sideTitle}>Thèmes</p>
+          {THEMES.map(c => (
+            <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
+              <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
+              <span><b>{c.title}</b><small>{mots(countWords(c))}</small></span>
+            </button>
+          ))}
+          <button type="button" className={s.sideItem} aria-current={numbers} onClick={() => choose(NUMBERS.id)}>
+            <NumberBadge />
+            <span><b>{NUMBERS.title}</b><small>0 → 100 et plus</small></span>
           </button>
-        ))}
-        <p className={s.sideTitle}>Thèmes</p>
-        {THEMES.map(c => (
-          <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
-            <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
-            <span><b>{c.title}</b><small>{mots(countWords(c))}</small></span>
-          </button>
-        ))}
-        <button type="button" className={s.sideItem} aria-current={numbers} onClick={() => choose(NUMBERS.id)}>
-          <NumberBadge />
-          <span><b>{NUMBERS.title}</b><small>0 → 100 et plus</small></span>
-        </button>
-        <p className={s.sideTitle}>Mes listes</p>
-        {L.lists.map(l => (
-          <button key={l.id} type="button" className={s.sideItem} aria-current={sel === "l:" + l.id} onClick={() => choose("l:" + l.id)}>
-            <span className={s.listDot} aria-hidden="true">✦</span>
-            <span><b>{l.name}</b><small>{mots(l.items.length)}</small></span>
-          </button>
-        ))}
-        <form className={s.newList} onSubmit={createList}>
-          <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Nouvelle liste…" maxLength={40} aria-label="Nom de la nouvelle liste" />
-          <button type="submit" aria-label="Créer la liste">＋</button>
-        </form>
+        </>}
+
+        {group === "listes" && <>
+          <p className={s.sideTitle}>Mes listes</p>
+          {L.lists.map(l => (
+            <button key={l.id} type="button" className={s.sideItem} aria-current={list?.id === l.id} onClick={() => choose("l:" + l.id)}>
+              <span className={s.listDot} aria-hidden="true">✦</span>
+              <span><b>{l.name}</b><small>{mots(l.items.length)}</small></span>
+            </button>
+          ))}
+          <form className={s.newList} onSubmit={createList}>
+            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Nouvelle liste…" maxLength={40} aria-label="Nom de la nouvelle liste" />
+            <button type="submit" aria-label="Créer la liste">＋</button>
+          </form>
+        </>}
       </nav>
 
       {/* ---------- the words ---------- */}
       <section className={s.main} aria-label="Mots">
+        {noList ? (
+          <p className={s.hint}>Tu n&apos;as pas encore de liste. Donne-lui un nom à gauche, puis ajoute des mots avec
+            « ＋ Liste » (dans une unité, un thème, le Dictionnaire ou le Traducteur).</p>
+        ) : <>
         <header className={s.head}>
           {numbers ? <NumberBadge big />
             : collection && <Image className={s.headIcon} src={`/img/vocab/${collection.icon}.png`} width={72} height={72} alt="" />}
@@ -136,7 +176,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
             <div className={s.listTools}>
               <button type="button" className={s.smallBtn} onClick={() => setRenaming(true)}>Renommer</button>
               {confirmDelete
-                ? <button type="button" className={`${s.smallBtn} ${s.danger}`} onClick={() => { L.remove(list.id); choose("u0"); }}>Supprimer pour de bon ?</button>
+                ? <button type="button" className={`${s.smallBtn} ${s.danger}`} onClick={() => { L.remove(list.id); choose("listes"); }}>Supprimer pour de bon ?</button>
                 : <button type="button" className={s.smallBtn} onClick={() => setConfirmDelete(true)}>Supprimer</button>}
             </div>
           )}
@@ -188,6 +228,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
         )}
         {!numbers && mode === "ecoute" && <Ecoute key={sel} words={words} />}
         {!numbers && mode === "cartes" && <Cartes key={sel} words={words} />}
+        </>}
       </section>
 
       {open && (
