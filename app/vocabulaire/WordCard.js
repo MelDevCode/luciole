@@ -29,7 +29,7 @@ function Status({ value }) {
   return <span className={`${s.status} ${s[value]}`} title={value === "sais" ? "Je sais" : "À revoir"} aria-label={value === "sais" ? "je sais" : "à revoir"} />;
 }
 
-export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
+export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways, eager = false }) {
   const hover = useHoverSound(item, hoverSound);
   const src = iconSrc(item);
   return (
@@ -37,7 +37,7 @@ export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways
       <button type="button" className={`${s.card} ${ipaAlways ? s.ipaOn : ""}`} onClick={() => onOpen(item)} {...hover}
               aria-label={`${item.fr}, ${item.en}`}>
         <span className={s.pic}>
-          {src ? <Image src={src} width={112} height={112} alt="" />
+          {src ? <Image src={src} width={112} height={112} alt="" loading={eager ? "eager" : "lazy"} />
                : <span className={s.placeholder} title="Image à venir" aria-hidden="true">✦</span>}
         </span>
         <span className={s.cardFr}>{item.fr}</span>

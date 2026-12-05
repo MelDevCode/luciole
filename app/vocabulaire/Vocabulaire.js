@@ -214,7 +214,8 @@ export default function Vocabulaire({ initial, initialNumber }) {
                 {sec.title && sections.length > 1 && <h3 className={s.sectionTitle}>{sec.title}</h3>}
                 {cards.length > 0 && (
                   <div className={s.cards}>
-                    {cards.map(w => <WordCard key={itemKey(w)} item={w} status={status[itemKey(w)]} {...props} />)}
+                    {/* the first cards are visible straight away: load their pictures first (better LCP) */}
+                    {cards.map((w, i) => <WordCard key={itemKey(w)} item={w} status={status[itemKey(w)]} eager={n === 0 && i < 6} {...props} />)}
                   </div>
                 )}
                 {rows.length > 0 && (
