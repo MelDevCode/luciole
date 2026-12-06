@@ -116,13 +116,15 @@ export default function Quiz() {
             <p className={styles.ask}>{done ? (picked === q.answer ? "✨ Bravo !" : "Presque… compare les deux :") : "Quel mot as-tu entendu ?"}</p>
 
             <div className={`${styles.opts} ${set.length === 3 ? styles.three : ""}`}>
-              {set.map(([w, ipa], i) => {
+              {set.map(([w, ipa, en], i) => {
                 const state = !done ? "" : i === q.answer ? styles.right : i === picked ? styles.wrong : styles.dim;
                 return (
                   <button key={w} type="button" className={`${styles.opt} ${state}`}
                           onClick={() => (done ? play(w, "o" + i) : answer(i))}>
                     <span className={styles.ow}>{w}</span>
                     <Ipa text={ipa} className={styles.oipa} />
+                    {/* inline style: paires.module.css also holds the unfinished day theme */}
+                    {en && <span lang="en" style={{ fontSize: "var(--fs-xs)", color: "var(--soft)", fontStyle: "italic" }}>{en}</span>}
                     {done && <span className={styles.replay} aria-hidden="true">{playing === "o" + i ? "♪" : "🔊"}</span>}
                   </button>
                 );

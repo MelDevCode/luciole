@@ -30,6 +30,9 @@ const TOPICS = [
     title: "Paires minimales", text: "tu / tout, peu / peur : entraîne ton oreille" },
 ];
 
+const TRANSCRIRE = { step: "Outil", href: "/phonetique/transcription", color: "c-dict", icon: ICON("lettres-muettes"),
+  title: "Transcrire en API", text: "Écris une phrase : l'API, les liaisons et les lettres muettes" };
+
 function Tile({ t, featured = false }) {
   const cls = `tile ${t.color} ${featured ? "featured" : ""}`;
   const inner = <TopicContent t={t} />;
@@ -69,7 +72,9 @@ export default function Phonetique() {
       </div>
 
       <nav className="tiles" aria-label="Thèmes de phonétique">
-        <Tile t={GUIDE} featured />
+        {/* 8 tiles, all the same size: the guide and Transcrire first, then the lessons */}
+        <Tile t={GUIDE} />
+        <Tile t={TRANSCRIRE} />
         {TOPICS.map(t => <Tile key={t.title} t={t} />)}
       </nav>
     </PageShell>

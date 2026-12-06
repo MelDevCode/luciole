@@ -1,0 +1,82 @@
+/* <IpaText>: same look as Phonétique → Liaison → Le laboratoire
+   (green ‿ obligatoire · gold facultative · red interdite · pink ⁀ enchaînement;
+   in the IPA line the linking consonant glows: .z‿). */
+.wrap { display: grid; gap: 10px; }
+
+/* ---------- the sentence ---------- */
+.sentence { margin: 4px 0 0; font-family: var(--font-quote); font-style: italic; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.4; }
+.wordWrap { display: inline-flex; align-items: baseline; }
+.word {
+  font: inherit; color: var(--text); white-space: nowrap; cursor: pointer;
+  background: none; border: 0; padding: 0 1px; border-radius: 8px;
+}
+.word:hover { background: var(--surface-2); }
+.word.on { background: var(--band); }
+.mute { opacity: .4; }
+.punct { color: var(--soft); }
+.gap { display: inline-block; width: .32em; }
+.hyphen { color: var(--soft); }
+
+.link {
+  --kc: var(--soft);
+  font: inherit; font-style: normal; font-size: .8em; color: color-mix(in srgb, var(--kc) 55%, transparent);
+  min-width: .7em; padding: 0 .12em; margin: 0 .02em; cursor: pointer;
+  background: none; border: 0; border-bottom: 2px dotted color-mix(in srgb, var(--kc) 45%, transparent); border-radius: 6px;
+}
+.link:hover { background: color-mix(in srgb, var(--kc) 14%, transparent); }
+.link:focus-visible, .word:focus-visible, .ph:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.linkOn { color: var(--kc); font-size: 1.15em; font-weight: 700; border-bottom-color: transparent; text-shadow: 0 0 10px var(--kc), 0 0 2px var(--kc); }
+.oblig { --kc: #9FE6A0; }
+.facult { --kc: var(--warm); }
+.interdite { --kc: #FF8A9A; }
+.enchain { --kc: var(--pink); }
+
+/* ---------- the IPA line ---------- */
+.ipa { margin: 0; font-family: var(--font-ipa); font-size: 22px; line-height: 1.6; color: var(--soft); overflow-wrap: anywhere; }
+.ipa .lz { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
+.ipa .enc { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px var(--pink); }
+.ipa .bad { color: #FF8A9A; font-weight: 700; text-decoration: line-through; }
+.ph { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 4px; cursor: pointer; }
+button.ph:hover { color: var(--text); background: var(--band); }
+.phOn { color: var(--text); background: var(--band); }
+.schwa { opacity: .55; }
+.trap { color: var(--pink); text-decoration: underline dotted; text-underline-offset: 4px; }
+
+/* ---------- actions ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.btn, .ghost { font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; padding: 7px 16px; border-radius: 99px; }
+.btn { color: var(--btn-t, #fff); background: var(--btn); border: 0; }
+.ghost { color: var(--band-t); background: transparent; border: 1px solid var(--edge); }
+
+/* ---------- the explanation card ---------- */
+.card {
+  display: grid; gap: 8px; margin-top: 6px; padding: 16px 18px; border-radius: 18px;
+  background: var(--surface-2); border: 1px solid var(--edge); border-left: 4px solid var(--accent);
+}
+.card_oblig { border-left-color: #9FE6A0; }
+.card_facult { border-left-color: var(--warm); }
+.card_interdite { border-left-color: #FF8A9A; }
+.card_enchain { border-left-color: var(--pink); }
+.card p { margin: 0; }
+.cardKind { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+.cardBig { font-family: var(--font-quote); font-style: italic; font-size: var(--fs-lg); }
+.cardIpa { font-family: var(--font-ipa); font-size: var(--fs-md); color: var(--soft); }
+.cardText { font-size: var(--fs-base); line-height: var(--lh-body); max-width: 65ch; }
+.verdict { font-weight: 700; }
+.verdict.ok { color: #9FE6A0; }
+.verdict.bad { color: #FF8A9A; }
+.verdict.warn { color: var(--warm); }
+.verdict.info { color: var(--soft); }
+.letters { display: flex; flex-wrap: wrap; gap: 6px; }
+.pair { display: grid; justify-items: center; gap: 2px; padding: 6px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--edge); }
+.pair b { font-size: var(--fs-base); }
+.pair span { font-family: var(--font-ipa); font-size: var(--fs-base); color: var(--glow); }
+.pairMute { opacity: .6; }
+.pairMute span { font-family: inherit; font-size: var(--fs-xs); color: var(--soft); }
+.cardActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+.more { font-size: var(--fs-sm); color: var(--accent); text-decoration: none; }
+.more:hover { text-decoration: underline; }
+
+/* compact (translator): smaller sentence and IPA */
+.compact .sentence { font-size: var(--fs-md); }
+.compact .ipa { font-size: var(--fs-md); }

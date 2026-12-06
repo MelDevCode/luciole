@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server";
 import { invalidRequest } from "@/lib/traduire/langs";
 import { translate, DeepLError } from "@/lib/traduire/deepl";
-import { currentUser, findCached, touch, saveTranslation, replaceTranslation } from "@/lib/traduire/store";
+import { currentUser, findCached, touch, saveTranslation, replaceTranslation, withIpa } from "@/lib/traduire/store";
 
 export async function POST(request) {
   const body = await request.json().catch(() => ({}));
@@ -25,7 +25,7 @@ export async function POST(request) {
 
     // 1. In the cache and not forced: free
     if (cached && !body.force) {
-      return NextResponse.json({ translation: await touch(cached.id), cached: true, billed: 0 });
+      return NextResponse.json({ translation: await withIpa(await touch(cached.id)), cached: true, billed: 0 });
     }
 
     // 2. Ask DeepL (billed)
@@ -33,7 +33,8 @@ export async function POST(request) {
     const translation = cached
       ? await replaceTranslation(cached.id, req, result)
       : await saveTranslation(user.id, req, result);
-    return NextResponse.json({ translation, cached: false, billed: result.billed });
+    // 3. the IPA of the French side, saved with it (free)
+    return NextResponse.json({ translation: await withIpa(translation), cached: false, billed: result.billed });
   } catch (err) {
     if (err instanceof DeepLError) return NextResponse.json({ error: err.message }, { status: err.status });
     console.error("[traduire]", err);

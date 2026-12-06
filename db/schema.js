@@ -35,6 +35,7 @@ export const translations = pgTable("translations", {
   context: text("context"),                                       // hint sent to DeepL (not billed)
   provider: text("provider").notNull().default("deepl"),
   billedCharacters: integer("billed_characters"),
+  ipa: jsonb("ipa"),                                              // IPA of the French side (lib/ipa/transcribe.js), free, made by Luciole
   timesRequested: integer("times_requested").notNull().default(1),
   createdAt: createdAt(),
   lastRequestedAt: timestamp("last_requested_at", { withTimezone: true }).notNull().defaultNow(),

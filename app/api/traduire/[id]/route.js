@@ -3,7 +3,7 @@
    PUT    → save the alignment. body: { segments: [{ sourceText, targetText, edited }], manual }
    DELETE → delete the translation (its segments go with it: ON DELETE CASCADE) */
 import { NextResponse } from "next/server";
-import { currentUser, getTranslation, saveSegments, deleteTranslation } from "@/lib/traduire/store";
+import { currentUser, getTranslation, saveSegments, deleteTranslation, withIpa } from "@/lib/traduire/store";
 
 const notFound = () => NextResponse.json({ error: "Traduction introuvable." }, { status: 404 });
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -12,7 +12,7 @@ export async function GET(_request, { params }) {
   const { id } = await params;
   if (!UUID.test(id)) return notFound();
   const user = await currentUser();
-  const t = await getTranslation(user.id, id);
+  const t = await withIpa(await getTranslation(user.id, id));   // older translations get their IPA now
   return t ? NextResponse.json({ translation: t }) : notFound();
 }
 

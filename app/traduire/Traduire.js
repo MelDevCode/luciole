@@ -5,10 +5,13 @@
      3. Aligner → split into sentences, merge / cut / shift / edit, save the pairs
    The DeepL key never comes here: the browser only talks to our own /api routes. */
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import AddToList from "@/components/AddToList";
 import { speak } from "@/lib/voice";
 import { LANGS, FORMALITY, MAX_CHARS, langOf, splitSentences } from "@/lib/traduire/langs";
+import IpaText from "@/components/IpaText";
 import styles from "./traduire.module.css";
+import ipaStyles from "./ipa.module.css";
 
 const fmt = n => (n ?? 0).toLocaleString("fr-FR");
 const glue = lang => (lang === "ja" ? "" : " ");   // Japanese sentences join without a space
@@ -318,6 +321,20 @@ export default function Traduire({ initialHistory, credit }) {
           </div>
         </div>
       </section>
+
+      {/* ---------- pronunciation of the French side (made and saved by the server, free) ---------- */}
+      {result?.ipa?.words?.length > 0 && !busy && (
+        <section className={ipaStyles.box} aria-label="Prononciation">
+          <div className={ipaStyles.head}>
+            <h2 className={ipaStyles.title}>Prononciation <span>{result.ipa.side === "result" ? "de la traduction" : "du texte"}</span></h2>
+            <Link className={ipaStyles.more} href={`/phonetique/transcription?text=${encodeURIComponent(result.ipa.text.slice(0, 1500))}`}>
+              Ouvrir dans Transcrire →
+            </Link>
+          </div>
+          <IpaText data={result.ipa} compact />
+          <p className={ipaStyles.hint}>Click a word to hear it, a dashed link to switch it. Transcrire explains every rule.</p>
+        </section>
+      )}
 
       {/* ---------- aligner ---------- */}
       {result && align && (

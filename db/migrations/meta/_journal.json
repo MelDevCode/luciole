@@ -15,6 +15,13 @@
       "when": 1796272428420,
       "tag": "0001_segments-edited",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796535429267,
+      "tag": "0002_translations-ipa",
+      "breakpoints": true
     }
   ]
 }

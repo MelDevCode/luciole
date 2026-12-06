@@ -1,0 +1,11 @@
+/* Traduire · the pronunciation block (kept apart from traduire.module.css) */
+.box {
+  display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--radius, 22px);
+  background: var(--card); border: 1px solid var(--edge); backdrop-filter: blur(8px);
+}
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.title { margin: 0; font-size: var(--fs-md); }
+.title span { font-size: var(--fs-sm); font-weight: 500; color: var(--soft); }
+.more { font-size: var(--fs-sm); color: var(--accent); text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.hint { margin: 0; font-size: var(--fs-xs); color: var(--soft); }
