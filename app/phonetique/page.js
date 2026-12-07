@@ -30,7 +30,7 @@ const TOPICS = [
     title: "Paires minimales", text: "tu / tout, peu / peur : entraîne ton oreille" },
 ];
 
-const TRANSCRIRE = { step: "Outil", href: "/phonetique/transcription", color: "c-dict", icon: ICON("lettres-muettes"),
+const TRANSCRIRE = { step: "Outil", href: "/phonetique/transcription", color: "c-dict", icon: ICON("transcription"),
   title: "Transcrire en API", text: "Écris une phrase : l'API, les liaisons et les lettres muettes" };
 
 function Tile({ t, featured = false }) {
