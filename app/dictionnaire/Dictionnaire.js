@@ -3,21 +3,20 @@
    server route /api/dictionnaire for suggestions while you type and for the
    result when you search.
    - autocomplete: ↑ ↓ to move, Enter to choose, Esc to close (combobox pattern)
-   - language: Auto / Anglais / Français (remembered)
-   - history: the last 10 searches (remembered), click to search again
+   - English or French: the server works out which one (no selector)
+   - a small keyboard types the French letters most keyboards are missing
    - the search is kept in the URL (?q=pomme): the page can be reloaded,
      shared, or come back to from a conjugation page. The server renders
      that first result (initial), so it appears without waiting.           */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Meli from "@/components/Meli";
 import { parseNumber, frenchNumber } from "@/lib/nombres";
-import { useStored } from "@/lib/useStored";
 import { fold } from "@/lib/dictionnaire/fold";
 import ResultCard, { Flag } from "./ResultCard";
+import AccentKeys from "./AccentKeys";
 import styles from "./dictionnaire.module.css";
 
-const HISTORY_MAX = 10;
 const api = params => fetch("/api/dictionnaire?" + new URLSearchParams(params)).then(r => r.json());
 
 // Highlight the typed part, even when accents differ (fen → <mark>fen</mark>être)
@@ -34,13 +33,10 @@ export default function Dictionnaire({ initial = null }) {
   const [loading, setLoading] = useState(false);
   const [sugg, setSugg] = useState([]);
   const [active, setActive] = useState(-1);
-  const [lang, setLang] = useStored("luciole.lang", "auto");
-  const [historyRaw, setHistoryRaw] = useStored("luciole.history", "[]");
-  const history = useMemo(() => { try { return JSON.parse(historyRaw); } catch { return []; } }, [historyRaw]);
+  const lang = "auto";                                   // the server detects English or French
 
   const inputRef = useRef(null);
   const goRef = useRef(null);
-  const dialogRef = useRef(null);
   const timer = useRef(null);
   const controller = useRef(null);
   const searchId = useRef(0);
@@ -60,7 +56,7 @@ export default function Dictionnaire({ initial = null }) {
   }, [initial, lang]);
 
   /* ---------- search ---------- */
-  async function run(text, forceLang, record = true) {
+  async function run(text, forceLang) {
     const q = text.trim();
     if (!q) return;
     closeSuggestions();
@@ -71,10 +67,6 @@ export default function Dictionnaire({ initial = null }) {
     setLoading(false);
     setRes({ ...data, query: q });
     window.history.replaceState(null, "", `?q=${encodeURIComponent(q)}`);
-    if (record && data.term) {
-      const list = [{ term: data.term, found: data.results.length > 0 }, ...history.filter(h => h.term !== data.term)];
-      setHistoryRaw(JSON.stringify(list.slice(0, HISTORY_MAX)));
-    }
   }
 
   function onSubmit(e) {
@@ -87,8 +79,18 @@ export default function Dictionnaire({ initial = null }) {
   }
 
   /* ---------- autocomplete ---------- */
-  function onType(e) {
-    const text = e.target.value;
+  function onType(e) { typed(e.target.value); }
+
+  /* a key of the French keyboard: insert it where the cursor is */
+  function insertChar(ch) {
+    const el = inputRef.current;
+    const start = el?.selectionStart ?? query.length, end = el?.selectionEnd ?? query.length;
+    const text = query.slice(0, start) + ch + query.slice(end);
+    typed(text);
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(start + ch.length, start + ch.length); });
+  }
+
+  function typed(text) {
     setQuery(text);
     setActive(-1);
     clearTimeout(timer.current);
@@ -125,17 +127,6 @@ export default function Dictionnaire({ initial = null }) {
     else if (e.key === "Escape") closeSuggestions();
   }
 
-  /* ---------- language and history ---------- */
-  function chooseLang(l) {
-    setLang(l);
-    if (query.trim()) run(query, l, false);                 // re-run, without touching the history
-    inputRef.current?.focus();
-  }
-
-  function clearHistory(e) {
-    if (e.target.returnValue === "confirm") { setHistoryRaw("[]"); setRes(null); inputRef.current?.focus(); }
-  }
-
   const open = sugg.length > 0;
 
   return (
@@ -169,12 +160,7 @@ export default function Dictionnaire({ initial = null }) {
         </button>
       </form>
 
-      <div className="lang" role="group" aria-label="Langue de recherche">
-        <span className="lang-label">Je cherche en :</span>
-        <button className="lang-opt" type="button" aria-pressed={lang === "auto"} onClick={() => chooseLang("auto")}>Auto</button>
-        <button className="lang-opt" type="button" aria-pressed={lang === "en"} onClick={() => chooseLang("en")}>Anglais</button>
-        <button className="lang-opt" type="button" aria-pressed={lang === "fr"} onClick={() => chooseLang("fr")}>Français</button>
-      </div>
+      <AccentKeys onKey={insertChar} />
 
       <section className={styles.answer} aria-live="polite">
         {res && parseNumber(res.query) !== null ? (
@@ -194,32 +180,6 @@ export default function Dictionnaire({ initial = null }) {
           ))}
       </section>
 
-      {history.length > 0 && (
-        <section className="history" aria-label="Recherches récentes">
-          <span className="hl">Récemment</span>
-          <div className="chips">
-            {history.map(h => (
-              <button key={h.term} type="button" className={h.found ? "chip" : "chip missing"}
-                      onClick={() => { setQuery(h.term); run(h.term); }}>{h.term}</button>
-            ))}
-          </div>
-          <button className="clear" type="button" onClick={() => dialogRef.current?.showModal()}>Effacer</button>
-        </section>
-      )}
-
-      {/* native <dialog>: focus trapping and Esc-to-close for free */}
-      <dialog className="modal" ref={dialogRef} aria-labelledby="dlg-title" onClose={clearHistory}
-              onClick={e => { if (e.target === dialogRef.current) dialogRef.current.close("cancel"); }}>
-        <form method="dialog">
-          <Meli pose="reflexion" className="small" />
-          <h2 id="dlg-title">Tu es sûre ?</h2>
-          <p>{history.length === 1 ? "Ton mot récent va disparaître." : `Tes ${history.length} mots récents vont disparaître.`}</p>
-          <div className="mrow">
-            <button className="mbtn" value="cancel" autoFocus>Annuler</button>
-            <button className="mbtn pri" value="confirm">Effacer</button>
-          </div>
-        </form>
-      </dialog>
       <p className={styles.hint}>{loading ? "Je cherche…" : " "}</p>
     </>
   );
