@@ -4,6 +4,7 @@
    (The search ignores accents anyway: "fenetre" finds "fenêtre". The keys are
    for typing a word correctly, and for learning where the accents go.)       */
 import { useState } from "react";
+import { fredoka } from "@/app/vocabulaire/nombres/fonts";   // the same rounded font as Les nombres
 import styles from "./keys.module.css";
 
 const GROUPS = [
@@ -16,23 +17,22 @@ const GROUPS = [
   ["œ", "æ"],
 ];
 
+// one colour per vowel family, like the decades in Les nombres
+const HUE = i => (i * 47 + 250) % 360;
+
 export default function AccentKeys({ onKey }) {
   const [caps, setCaps] = useState(false);
   return (
-    <div className={styles.keys} role="group" aria-label="Lettres françaises">
-      {GROUPS.map(g => (
-        <div key={g[0]} className={styles.group}>
-          {g.map(ch => {
-            const c = caps ? ch.toUpperCase() : ch;
-            return (
-              // onMouseDown + preventDefault: the search box keeps the focus (and its cursor)
-              <button key={ch} type="button" className={styles.key} onMouseDown={e => e.preventDefault()}
-                      onClick={() => onKey(c)} aria-label={`Taper ${c}`}>{c}</button>
-            );
-          })}
-        </div>
-      ))}
-      <button type="button" className={`${styles.key} ${styles.shift}`} aria-pressed={caps}
+    <div className={`${styles.keys} ${fredoka.variable}`} role="group" aria-label="Lettres françaises">
+      {GROUPS.flatMap((g, gi) => g.map(ch => {
+        const c = caps ? ch.toUpperCase() : ch;
+        return (
+          // onMouseDown + preventDefault: the search box keeps the focus (and its cursor)
+          <button key={ch} type="button" className={styles.key} style={{ "--hue": HUE(gi) }}
+                  onMouseDown={e => e.preventDefault()} onClick={() => onKey(c)} aria-label={`Taper ${c}`}>{c}</button>
+        );
+      }))}
+      <button type="button" className={`${styles.key} ${styles.shift}`} style={{ "--hue": 250 }} aria-pressed={caps}
               onMouseDown={e => e.preventDefault()} onClick={() => setCaps(v => !v)}
               aria-label="Majuscules" title="Majuscules">⇧</button>
     </div>

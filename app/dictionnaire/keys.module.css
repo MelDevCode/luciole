@@ -1,20 +1,20 @@
-/* French letters keyboard: small glass keycaps, grouped by vowel */
-.keys { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; margin: 14px 0 6px; }
-.group { display: flex; gap: 5px; }
+/* French letters keyboard: the same coloured tiles as Les nombres (De 0 à 100),
+   one hue per vowel family, all evenly spaced */
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 6px; }
 .key {
-  font: inherit; font-size: 19px; font-weight: 600; line-height: 1; color: var(--text); cursor: pointer;
-  min-width: 40px; height: 42px; padding: 0 8px; border-radius: 12px;
-  background: var(--card); border: 1.5px solid var(--edge); backdrop-filter: blur(8px);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 22%, transparent);
-  transition: transform .08s, box-shadow .08s, border-color .15s, background .15s;
+  --c: hsl(var(--hue) 85% var(--num-l));
+  width: 44px; aspect-ratio: 1; display: grid; place-items: center; padding: 0;
+  font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 20px; line-height: 1;
+  color: var(--c); cursor: pointer;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface-2)); border: 2px solid color-mix(in srgb, var(--c) 30%, transparent);
+  border-radius: 14px; transition: transform .12s, background .12s;
 }
-.key:hover { border-color: var(--accent); }
-.key:active { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
-.key:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.shift { font-size: 17px; color: var(--soft); }
-.shift[aria-pressed="true"] { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+.key:hover { transform: translateY(-2px) scale(1.06); background: color-mix(in srgb, var(--c) 22%, var(--surface-2)); }
+.key:active { transform: scale(.95); }
+.key:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.shift { font-size: 18px; }
+.shift[aria-pressed="true"] { color: var(--num-on); background: var(--c); border-color: var(--c); box-shadow: 0 0 14px var(--c); }
 
 @media (max-width: 560px) {
-  .keys { gap: 8px 10px; }
-  .key { min-width: 36px; height: 40px; font-size: 18px; }
+  .key { width: 40px; font-size: 18px; }
 }
