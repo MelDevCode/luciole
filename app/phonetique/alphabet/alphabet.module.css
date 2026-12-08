@@ -12,8 +12,8 @@
 }
 .spellIn input:focus { outline: none; border-color: var(--btn); box-shadow: 0 0 14px rgba(167, 139, 255, .35); }
 .spellIn button {
-  font: inherit; font-weight: 600; color: #fff; cursor: pointer; border: 0; border-radius: 14px; padding: 8px 14px;
-  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45); white-space: nowrap;
+  font: inherit; font-weight: 600; color: var(--btn-t); cursor: pointer; border: 0; border-radius: 14px; padding: 8px 14px;
+  background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow); white-space: nowrap;
 }
 .spellIn button:disabled { opacity: .5; cursor: default; }
 
@@ -31,11 +31,11 @@
 .letter { font-size: 28px; font-weight: 700; line-height: 1; }
 .ipa { font-family: var(--font-ipa); font-size: 17px; color: var(--soft); }
 .on { border-color: var(--glow) !important; background: var(--band); box-shadow: 0 0 22px rgba(127, 232, 247, .5); transform: translateY(-2px); }
-.on .ipa { color: #fff; }
+.on .ipa { color: var(--btn-t); }
 .warn {
   position: absolute; top: 6px; right: 8px; width: 16px; height: 16px; border-radius: 50%;
   display: grid; place-items: center; font-size: 11px; font-weight: 700;
-  background: var(--pink); color: #2A1640;
+  background: #FF8AC9; color: #2A1640;   /* the night pink in both themes */
 }
 
 /* ---------- accents & symbols: 2 rows of 6, symbol and IPA side by side ---------- */

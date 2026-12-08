@@ -12,12 +12,15 @@
 .w { font-size: 18px; font-weight: 600; }
 .hl { color: var(--accent); font-weight: 700; text-shadow: 0 0 10px rgba(183, 156, 255, .5); }
 .ipa { font-family: var(--font-ipa); font-size: 15px; color: var(--soft); }
-.ipa :global(.lz) { color: var(--glow); font-weight: 700; }
-.ipa :global(.enc) { color: var(--pink); font-weight: 700; }
+.ipa :global(.lz) { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
+.ipa :global(.enc) { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }
 .en { font-size: 12px; color: var(--soft); opacity: .85; }
 .playing { background: var(--btn); border-color: var(--btn); box-shadow: 0 0 18px rgba(142, 108, 240, .6); }
-.playing .hl, .playing .ipa, .playing .en { color: #fff; text-shadow: none; }
+.playing .hl, .playing .ipa, .playing .en { color: var(--btn-t); text-shadow: none; }
 
-.compact { padding: 3px 10px; min-width: 0; border-radius: 12px; flex-direction: row; gap: 6px; align-items: baseline; }
+/* compact chip: word and IPA side by side when they fit, IPA below (left-aligned) when they don't;
+   the IPA is never smaller than the word (Gentium looks smaller, so 1px more) */
+.compact { padding: 4px 12px; min-width: 0; border-radius: 12px; flex-direction: row; flex-wrap: wrap; justify-content: flex-start;
+           gap: 0 8px; align-items: baseline; text-align: left; }
 .compact .w { font-size: 15px; }
-.compact .ipa { font-size: 13px; }
+.compact .ipa { font-size: 16px; }

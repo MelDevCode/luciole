@@ -2,7 +2,7 @@
    Hub of the four spelling → sound topics. Everything comes from
    lib/phonetics/lettreAuSon.js: add a topic there and it appears here. */
 import Link from "next/link";
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import { TOPICS } from "@/lib/phonetics/lettreAuSon";
@@ -25,7 +25,7 @@ export default function LettreAuSon() {
       <nav className={styles.tiles} aria-label="Thèmes">
         {TOPICS.map(t => (
           <Link key={t.slug} href={`/phonetique/lettre-au-son/${t.slug}`} className={styles.tile}>
-            <Image className="ico-img" src={t.icon} width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src={t.icon} width={256} height={256} alt="" />
             <span>
               <b>{t.title}</b>
               <small>{t.lede}</small>

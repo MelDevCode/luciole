@@ -3,7 +3,7 @@
    The parts that need the browser (today's date, the random quote) are
    small Client Components placed inside it.                                 */
 import Link from "next/link";
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import TodayLine from "@/components/TodayLine";
@@ -34,7 +34,7 @@ export default function Home() {
       <nav className="tiles" aria-label="Sections">
         {TILES.map(t => (
           <Link key={t.href} className={`tile ${t.color}`} href={t.href}>
-            <Image className="ico-img" src={`/img/icons/${t.icon}.png`} width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src={`/img/icons/${t.icon}.png`} width={256} height={256} alt="" />
             <span>
               <b>{t.title}{t.soon && <span className="soon">bientôt</span>}</b>
               <small>{t.text}</small>

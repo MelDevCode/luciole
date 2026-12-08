@@ -15,5 +15,5 @@
 .dict   { --c: var(--glow); }     /* cyan   */
 
 /* IPA: liaison ‿ in cyan, enchaînement ⁀ in pink, always visible */
-.ipa :global(.lz)  { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px color-mix(in srgb, var(--glow) 55%, transparent); }
-.ipa :global(.enc) { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px color-mix(in srgb, var(--pink) 55%, transparent); }
+.ipa :global(.lz)  { color: var(--lz-c, #7FE8F7); font-weight: 700; text-shadow: var(--lz-shadow, 0 0 8px #7FE8F7); }
+.ipa :global(.enc) { color: var(--enc-c, #FF8AC9); font-weight: 700; text-shadow: var(--enc-shadow, 0 0 8px #FF8AC9); }

@@ -28,7 +28,7 @@
 .arrow { min-width: 88px; font-size: 15px; }
 .arrow b { font-weight: 700; }
 .to { font-family: var(--font-ipa); color: var(--glow); font-weight: 700; }
-.enc { color: var(--pink); }
+.enc { color: var(--enc-c); }
 .apo { color: var(--accent); }
 
 /* ---------- 3. the lab ---------- */
@@ -64,11 +64,11 @@
 .oblig { --kc: #9FE6A0; }
 .facult { --kc: var(--warm); }
 .interdite { --kc: #FF8A9A; }
-.enchain { --kc: var(--pink); }
+.enchain { --kc: var(--enc-c); }
 
-.ipa { margin: 0; font-family: var(--font-ipa); font-size: 22px; color: var(--soft); }
-.ipa .lz { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
-.ipa .enc { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px var(--pink); }
+.ipa { margin: 0; font-family: var(--font-ipa); font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3; color: var(--soft); }   /* as big as the sentence */
+.ipa .lz { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
+.ipa .enc { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }
 .ipa .bad { color: #FF8A9A; font-weight: 700; text-decoration: line-through; }
 .en { margin: 2px 0 0; font-size: 14px; color: var(--soft); }
 .src { opacity: .7; }
@@ -76,12 +76,12 @@
 .labFoot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .msg { flex: 1; margin: 0; font-size: 14px; min-height: 20px; color: var(--soft); }
 .msg.ok { color: #9FE6A0; }
-.msg.warn { color: var(--warm); }
+.msg.warn { color: var(--warm-t); }
 .msg.bad { color: #FF8A9A; }
 .msg.info { color: var(--text); }
 .play {
-  font: inherit; font-weight: 600; color: #fff; cursor: pointer; border: 0; border-radius: 14px; padding: 8px 16px;
-  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45);
+  font: inherit; font-weight: 600; color: var(--btn-t); cursor: pointer; border: 0; border-radius: 14px; padding: 8px 16px;
+  background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow);
 }
 .play:disabled { opacity: .6; cursor: default; }
 .legend { margin: 10px 0 0; font-size: 12.5px; color: var(--soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -89,7 +89,7 @@
 .lgOblig { background: #9FE6A0; }
 .lgFacult { background: var(--warm); }
 .lgBad { background: #FF8A9A; }
-.lgEnc { background: var(--pink); }
+.lgEnc { background: var(--enc-c); }
 
 @media (max-width: 900px) {
   .lights { grid-template-columns: 1fr; }

@@ -8,15 +8,21 @@
 
 /* =========================================================
    Petit Dico: "Heure bleue" theme (twilight, light in the dark)
-   Every colour is a variable here, so a day mode = override :root.
+   Every colour is a variable here, so the day theme ("Matin lavande")
+   only overrides them: see [data-theme="jour"] just below :root.
    ========================================================= */
 :root {
   --text: #F4F0FF;
   --soft: #B9AEDD;
   --accent: #B79CFF;          /* text accents (liaison, articles) */
   --pink: #FF8AC9;
-  --warm: #FFC27A;            /* firefly / lamp light */
+  --warm: #FFC27A;            /* firefly / lamp light (backgrounds, glows) */
+  --warm-t: #FFC27A;          /* the same colour when it's TEXT (darker by day) */
   --glow: #7FE8F7;            /* bioluminescent cyan */
+  /* IPA links: the night colours in BOTH themes (not overridden by day) */
+  --lz-c: #7FE8F7;  --lz-shadow: 0 0 8px #7FE8F7;     /* liaison ‿ */
+  --enc-c: #FF8AC9; --enc-shadow: 0 0 8px #FF8AC9;    /* enchaînement ⁀ */
+  --green: #B6F0CB; --green-d: #7EE0A1;
 
   --card: rgba(24, 22, 60, .62);        /* glass panels */
   --surface-2: rgba(255, 255, 255, .07); /* inputs, chips, small buttons */
@@ -25,6 +31,13 @@
 
   --btn: #8E6CF0;
   --btn-d: #4E36A8;
+  --btn-t: #fff;                        /* text on a --btn background */
+  --btn-grad: linear-gradient(140deg, #8E6CF0 0%, #B565D9 55%, #E07BB5 100%);   /* main action buttons */
+  --btn-glow: rgba(167, 139, 255, .45);
+  --input-bg: rgba(9, 11, 38, .45);     /* big text boxes */
+  --pane: rgba(255, 255, 255, .04);     /* a quiet area inside a card (translation result) */
+  --nav-line: var(--glow);              /* underline of the current page in the menu */
+  --num-l: 72%; --num-on: #1a1640;      /* Les nombres: lightness of the coloured numbers, text on a lit tile */
 
   --band: rgba(167, 139, 255, .16);
   --band-t: #E3D8FF;
@@ -40,6 +53,29 @@
   --c3: rgba(255, 138, 201, .16); --c3d: rgba(0, 0, 0, .35);
 
   --neutral: rgba(255, 255, 255, .07); --neutral-d: rgba(0, 0, 0, .4);
+
+  /* word-type tags (verbe, adjectif…) */
+  --tv: rgba(167, 139, 255, .2);   --tv-t: #D9CCFF;   /* verbe */
+  --ta: rgba(127, 232, 247, .16);  --ta-t: #A8F0FB;   /* adjectif */
+  --te: rgba(255, 138, 201, .16);  --te-t: #FFB6DD;   /* expression */
+  --tn: rgba(143, 211, 255, .16);  --tn-t: #B9E3FF;   /* nombre */
+  --to: rgba(126, 224, 161, .14);  --to-t: #B6F0CB;   /* adverbe, préposition… */
+
+  /* surfaces that aren't see-through glass */
+  --solid: #1C1A45;                     /* dialogs, menus */
+  --nav-bg: rgba(22, 20, 58, .62);      /* the menu bar */
+  --popover: rgba(24, 22, 60, .94);     /* voice list */
+  --hover: rgba(255, 255, 255, .05);
+  --shadow-c: rgba(0, 0, 0, .35);       /* shadow colour */
+  --backdrop: rgba(5, 4, 20, .6);       /* behind a dialog */
+
+  /* the landscape */
+  --sky-base: #261C58;
+  --star: #fff;  --stars-opacity: .85;
+  --hill-1: #1A1438; --hill-2: #0E0B22;
+  --mush-cap: var(--glow); --mush-stem: #C9F5FC; --mush-glow: var(--glow);
+  --fly: var(--warm); --fly-halo: rgba(255, 194, 122, .35);
+  color-scheme: dark;                   /* native scrollbars, inputs, selects: dark */
 
   /* The sky is in two parts:
      night: fixed behind the window, the calm part you read on, however far you scroll;
@@ -69,10 +105,114 @@
   --lh-body: 1.6;        /* anything that runs over several lines */
 }
 
+/* ---------- Day theme: "Matin lavande" ----------
+   Set by <html data-theme="jour"> (see the script in app/layout.js).
+   Same names, daytime values: every rule that uses the variables follows.
+   All text colours pass 4.5:1 on the cards.                               */
+[data-theme="jour"] {
+  --text: #26204A;
+  --soft: #5B5282;
+  --accent: #6340D8;
+  --pink: #B4306F;
+  --warm: #F0B25A;   --warm-t: #8A5000;
+  --glow: #097384;
+  --green: #1E6E3E;  --green-d: #2E9A5A;
+
+  --card: rgba(255, 255, 255, .72);
+  --surface-2: rgba(38, 32, 74, .06);
+  --edge: rgba(99, 64, 216, .2);
+  --ring: rgba(110, 79, 224, .3);
+  /* buttons: pastel lavender with dark violet text (a saturated purple clashed by day) */
+  --btn: #DCD0FF;
+  --btn-d: #B9A6F5;
+  --btn-t: #3B2796;
+  --btn-grad: linear-gradient(140deg, #D6C9FF 0%, #E6CBF4 55%, #F5CDE2 100%);
+  --btn-glow: rgba(142, 108, 240, .22);
+  --input-bg: rgba(255, 255, 255, .85);
+  --pane: rgba(110, 79, 224, .06);
+  --nav-line: var(--accent);
+  --num-l: 40%; --num-on: #fff;
+  --band: rgba(110, 79, 224, .1);
+  --band-t: #4A2FB8;
+
+  --tag-m: rgba(9, 115, 132, .1);    --tag-m-t: #0B6B7A;
+  --tag-f: rgba(180, 48, 111, .1);   --tag-f-t: #A12A68;
+  --tag-pos: rgba(184, 106, 0, .12); --tag-pos-t: #8A5000;
+  --reg-bg: rgba(255, 196, 92, .24); --reg-t: #6E4300;
+  --note-bg: rgba(255, 196, 92, .22);
+  --c1: rgba(110, 79, 224, .12);  --c1d: rgba(74, 47, 184, .18);
+  --c2: rgba(240, 178, 90, .2);   --c2d: rgba(138, 80, 0, .15);
+  --c3: rgba(180, 48, 111, .1);   --c3d: rgba(161, 42, 104, .15);
+  --neutral: rgba(38, 32, 74, .06); --neutral-d: rgba(38, 32, 74, .15);
+
+  --tv: rgba(99, 64, 216, .1);   --tv-t: #5A36C8;
+  --ta: rgba(9, 115, 132, .1);   --ta-t: #0B6B7A;
+  --te: rgba(180, 48, 111, .1);  --te-t: #A12A68;
+  --tn: rgba(30, 95, 153, .1);   --tn-t: #1F5F99;
+  --to: rgba(30, 110, 62, .1);   --to-t: #1E6E3E;
+
+  --solid: #FBF9FF;
+  --nav-bg: rgba(255, 255, 255, .7);
+  --popover: rgba(251, 249, 255, .97);
+  --hover: rgba(38, 32, 74, .05);
+  --shadow-c: rgba(74, 47, 184, .14);
+  --backdrop: rgba(38, 32, 74, .35);
+
+  --sky-night: linear-gradient(180deg, #F4F0FF 0%, #EDE6FF 45%, #E7DEFF 100%);
+  --sky-dusk: linear-gradient(180deg, rgba(231, 222, 255, 0) 0%, #EBDDFA 25%, #F5DCEB 55%, #FFDCCB 80%, #FFC9B5 100%);
+  --sky-base: #E7DEFF;
+  --stars-opacity: 0;
+  --hill-1: #CDBDF2; --hill-2: #AA93E0;
+  --mush-cap: #B79CFF; --mush-stem: #FFFFFF; --mush-glow: #D7C8FF;
+  --fly: #FFFFFF; --fly-halo: rgba(183, 156, 255, .45);   /* by day the fireflies are floating pollen */
+  /* IPA by day: "jade" + "prune", both above 4.5:1 on light cards, with a soft halo */
+  --lz-c: #0B7A5E;  --lz-shadow: 0 0 6px rgba(126, 224, 161, .5);
+  --enc-c: #9B2C9E; --enc-shadow: 0 0 6px rgba(214, 140, 224, .45);
+  color-scheme: light;
+}
+
+/* ---------- Day palette trial: « Brume » (blue-grey mist) ----------
+   Overrides the lilac background colours only. Delete this whole block to go back to the lilac. */
+[data-theme="jour"] {
+  --text: #22263A;
+  --soft: #545A70;
+  --card: rgba(255, 255, 255, .78);
+  --surface-2: rgba(34, 38, 58, .05);
+  --edge: rgba(84, 90, 112, .2);
+  --btn: #DFDDF2;
+  --btn-d: #BDB8E0;
+  --btn-grad: linear-gradient(140deg, #E1DFF3 0%, #E3E2F0 55%, #ECE2EA 100%);
+  --pane: rgba(84, 90, 112, .06);
+  --band: rgba(84, 90, 112, .09);
+  --band-t: #3A3F5E;
+  --neutral: rgba(34, 38, 58, .06); --neutral-d: rgba(34, 38, 58, .14);
+  --solid: #F8F9FC;
+  --nav-bg: rgba(255, 255, 255, .74);
+  --popover: rgba(248, 249, 252, .97);
+  --hover: rgba(34, 38, 58, .05);
+  --shadow-c: rgba(34, 38, 58, .12);
+  --sky-night: linear-gradient(180deg, #F4F6F9 0%, #EAEDF3 45%, #E2E6EE 100%);
+  --sky-dusk: linear-gradient(180deg, rgba(226, 230, 238, 0) 0%, #E5E5EF 25%, #EADFE8 55%, #F0DAD3 80%, #EDCFC3 100%);
+  --sky-base: #E2E6EE;
+  --hill-1: #CDD3E0; --hill-2: #A8B0C5;
+  --mush-cap: #9D90D8; --mush-stem: #FFFFFF; --mush-glow: #D6D9EA;
+  --fly-halo: rgba(150, 160, 192, .4);
+}
+
+/* Méli: the night drawing glows, the day drawing is made for light backgrounds
+   (components/Meli.js puts both in the page; only one is shown). */
+.meli.meli-jour { display: none; }
+[data-theme="jour"] .meli.meli-nuit { display: none; }
+[data-theme="jour"] .meli.meli-jour { display: block; }
+/* the round night illustrations (menu, titles, tiles, lists): framed like stickers */
+[data-theme="jour"] :is(.nav-ico, .ico-img, .tile-ico, .tile img) {
+  box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(74, 47, 184, .28);
+}
+
 * { box-sizing: border-box; }
 
 html, body { margin: 0; }
-html { background: var(--sky-night); background-color: #261C58; background-attachment: fixed; }
+html { background: var(--sky-night); background-color: var(--sky-base); background-attachment: fixed; }
 /* body is a column at least one window tall: the page content first, then the horizon.
    margin-top: auto on the horizon pushes it down to the bottom of the window on a short
    page; on a long page it simply comes after the last block of content.              */
@@ -135,13 +275,13 @@ body {
   display: grid; place-items: center;
   border: 1.5px solid rgba(255, 255, 255, .28); border-radius: 50%;
   background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .28), transparent 55%),
-              linear-gradient(140deg, #8E6CF0 0%, #B565D9 55%, #E07BB5 100%);
-  color: #fff; cursor: pointer;
-  box-shadow: 0 0 0 4px rgba(142, 108, 240, .12), 0 0 22px rgba(167, 139, 255, .55), 0 8px 18px rgba(0, 0, 0, .35);
+              var(--btn-grad);
+  color: var(--btn-t); cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(142, 108, 240, .12), 0 0 22px var(--btn-glow), 0 8px 18px var(--shadow-c);
   transition: transform .15s, box-shadow .25s, filter .25s;
 }
 .go svg { width: 28px; height: 28px; overflow: visible; }
-.go .loupe { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.go .loupe { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .go .spark { fill: var(--warm); filter: drop-shadow(0 0 4px var(--warm)); transform-origin: 18px 6px; transition: transform .3s; }
 .go:hover  { transform: translateY(-2px); filter: brightness(1.08);
   box-shadow: 0 0 0 5px rgba(142, 108, 240, .18), 0 0 34px rgba(255, 138, 201, .55), 0 10px 22px rgba(0, 0, 0, .35); }
@@ -202,13 +342,13 @@ body {
 .tag.m { background: var(--tag-m); color: var(--tag-m-t); }
 .tag.f { background: var(--tag-f); color: var(--tag-f-t); }
 /* word type (same colours as Petit Dico): nom keeps the default yellow */
-.tag.t-verbe { background: rgba(167, 139, 255, .2); color: #D9CCFF; }
-.tag.t-adjectif { background: rgba(127, 232, 247, .16); color: #A8F0FB; }
-.tag.t-expression, .tag.t-interjection, .tag.t-locution { background: rgba(255, 138, 201, .16); color: #FFB6DD; }
-.tag.t-nombre { background: rgba(143, 211, 255, .16); color: #B9E3FF; }
-.tag.t-adverbe, .tag.t-preposition, .tag.t-pronom, .tag.t-conjonction { background: rgba(126, 224, 161, .14); color: #B6F0CB; }
+.tag.t-verbe { background: var(--tv); color: var(--tv-t); }
+.tag.t-adjectif { background: var(--ta); color: var(--ta-t); }
+.tag.t-expression, .tag.t-interjection, .tag.t-locution { background: var(--te); color: var(--te-t); }
+.tag.t-nombre { background: var(--tn); color: var(--tn-t); }
+.tag.t-adverbe, .tag.t-preposition, .tag.t-pronom, .tag.t-conjonction { background: var(--to); color: var(--to-t); }
 /* extra info (verb group, auxiliary, source): quiet */
-.tag.info { background: rgba(255, 255, 255, .07); color: var(--soft); }
+.tag.info { background: var(--surface-2); color: var(--soft); }
 
 .tag.reg { background: var(--reg-bg); color: var(--reg-t); }
 
@@ -260,7 +400,7 @@ body {
   box-shadow: 0 2px 0 var(--neutral-d);
 }
 .tog::before { content: "○ "; }
-.tog[aria-pressed="true"] { background: var(--btn); color: #fff; box-shadow: 0 2px 0 var(--btn-d); }
+.tog[aria-pressed="true"] { background: var(--btn); color: var(--btn-t); box-shadow: 0 2px 0 var(--btn-d); }
 .tog[aria-pressed="true"]::before { content: "● "; }
 .tog:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
@@ -294,7 +434,7 @@ body {
 .conj-row.playing .spk { opacity: 1; animation: pulse .6s ease infinite alternate; }
 @keyframes pulse { to { transform: scale(1.25); } }
 
-.lz { color: var(--accent); font-weight: 700; }
+.lz { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
 .el { color: var(--pink); font-weight: 700; }
 .silent { opacity: .35; }
 .agree { color: var(--soft); font-size: .8em; }
@@ -399,7 +539,7 @@ body {
   font-family: var(--font);
   background: var(--card);
 }
-.modal::backdrop { background: rgba(5, 4, 20, .6); backdrop-filter: blur(3px); }
+.modal::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
 .modal[open] { animation: rise .3s cubic-bezier(.2, .9, .3, 1.3); }
 .modal h2 { margin: 8px 0 6px; font-size: 24px; }
 .modal p { margin: 0 0 18px; font-size: 15px; }
@@ -414,7 +554,7 @@ body {
   cursor: pointer;
   box-shadow: 0 4px 0 var(--neutral-d);
 }
-.mbtn.pri { background: var(--btn); color: #fff; box-shadow: 0 4px 0 var(--btn-d); }
+.mbtn.pri { background: var(--btn); color: var(--btn-t); box-shadow: 0 4px 0 var(--btn-d); }
 .mbtn:active { transform: translateY(4px); box-shadow: none; }
 
 /* ---------- Motion ---------- */
@@ -447,7 +587,7 @@ body {
   padding: 4px 12px; cursor: pointer;
 }
 .lang-opt:hover { border-color: var(--btn); }
-.lang-opt[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: #fff; }
+.lang-opt[aria-pressed="true"] { background: var(--btn); border-color: var(--btn); color: var(--btn-t); }
 .lang-opt:focus-visible, .switch:focus-visible, .play-all:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 /* "also a word in the other language" link */
@@ -478,11 +618,11 @@ body {
 .result, .empty, .modal, .conj, .vcard, .gh, .pairs {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.modal { background: #1C1A45; }
+.modal { background: var(--solid); }
 .search input::placeholder { color: var(--soft); }
 
 .amb-stars {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .85;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--stars-opacity);
   background-image:
     radial-gradient(1px 1px at 10% 12%, #fff, transparent), radial-gradient(1px 1px at 25% 30%, #fff, transparent),
     radial-gradient(1.5px 1.5px at 40% 8%, #fff, transparent), radial-gradient(1px 1px at 55% 22%, #fff, transparent),
@@ -497,23 +637,23 @@ body {
 .amb-horizon { order: 1; margin-top: auto; position: relative; z-index: 1; height: 22vh; min-height: 120px; flex: none; pointer-events: none; }
 .amb-horizon::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; background: var(--sky-dusk); z-index: -1; }
 .amb-hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; display: block; }
-.amb-hills .h1 { fill: #1A1438; }
-.amb-hills .h2 { fill: #0E0B22; }
+.amb-hills .h1 { fill: var(--hill-1); }
+.amb-hills .h2 { fill: var(--hill-2); }
 
 .amb-flies { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .amb-fly {
-  position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--warm);
-  box-shadow: 0 0 6px 2px var(--warm), 0 0 18px 6px rgba(255, 194, 122, .35);
+  position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--fly);
+  box-shadow: 0 0 6px 2px var(--fly), 0 0 18px 6px var(--fly-halo);
   animation: amb-drift var(--d) ease-in-out infinite alternate, amb-blink var(--b) ease-in-out infinite;
 }
 @keyframes amb-drift { from { transform: translate(0, 0); } to { transform: translate(var(--x), var(--y)); } }
 @keyframes amb-blink { 0%, 100% { opacity: .12; } 50% { opacity: 1; } }
 
-.amb-mush { position: absolute; bottom: 2.5vh; z-index: 2; pointer-events: none; width: 110px; filter: drop-shadow(0 0 12px var(--glow)); }
+.amb-mush { position: absolute; bottom: 2.5vh; z-index: 2; pointer-events: none; width: 110px; filter: drop-shadow(0 0 12px var(--mush-glow)); }
 .amb-mush.l { left: 2vw; }
 .amb-mush.r { right: 3vw; width: 82px; transform: scaleX(-1); }
-.amb-mush .cap { fill: var(--glow); opacity: .9; }
-.amb-mush .stem { fill: #C9F5FC; }
+.amb-mush .cap { fill: var(--mush-cap); opacity: .9; }
+.amb-mush .stem { fill: var(--mush-stem); }
 .amb-mush .dot { fill: #fff; opacity: .8; }
 
 /* Méli the jellyfish (placeholder drawn in code) */
@@ -534,8 +674,8 @@ body {
 .suggest {
   position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 8px);
   margin: 0; padding: 6px; list-style: none;
-  background: #1C1A45; border: 1.5px solid var(--edge); border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 24px rgba(142, 108, 240, .2);
+  background: var(--solid); border: 1.5px solid var(--edge); border-radius: 18px;
+  box-shadow: 0 18px 40px var(--shadow-c), 0 0 24px rgba(142, 108, 240, .2);
   max-height: 360px; overflow-y: auto;
 }
 .suggest li {
@@ -558,10 +698,10 @@ body {
 /* each section has its own light colour */
 :root { --enc: var(--pink); }
 .c-phon { --c: var(--accent); --bd: var(--accent); }
-.c-voc  { --c: var(--warm);   --bd: var(--warm); }
+.c-voc  { --c: var(--warm-t); --bd: var(--warm); }
 .c-gram { --c: var(--pink);   --bd: var(--pink); }
 .c-dict { --c: var(--glow);   --bd: var(--glow); }
-.c-trad { --c: #B6F0CB;       --bd: #7EE0A1; }
+.c-trad { --c: var(--green);  --bd: var(--green-d); }
 
 /* glowing round icon (emoji for now, illustrations later) */
 .ico {
@@ -578,8 +718,8 @@ body {
    Second row: the pages of the current section, the current one underlined.   */
 .topnav {
   margin-bottom: 28px; border-radius: 22px; border: 1px solid var(--edge);
-  background: rgba(22, 20, 58, .62); backdrop-filter: blur(12px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+  background: var(--nav-bg); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px var(--shadow-c);
 }
 .topnav ul { list-style: none; margin: 0; padding: 0; }
 .topnav-top { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px; }
@@ -589,8 +729,8 @@ body {
   text-decoration: none; font-size: 15px; font-weight: 600; color: var(--soft);
   padding: 7px 12px 7px 7px; border-radius: 16px;
 }
-.topnav-item:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
-.topnav-item[aria-current="page"] { color: #fff; background: var(--btn); box-shadow: 0 0 16px rgba(142, 108, 240, .5); }
+.topnav-item:hover { color: var(--text); background: var(--hover); }
+.topnav-item[aria-current="page"] { color: var(--btn-t); background: var(--btn); box-shadow: 0 0 16px var(--btn-glow); }
 .topnav-item:focus-visible, .topnav-subitem:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 .topnav-sub {
@@ -609,7 +749,7 @@ body {
 .topnav-subitem[aria-current="page"] { color: var(--text); font-weight: 700; }
 .topnav-subitem[aria-current="page"]::after {
   content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
-  background: var(--glow); box-shadow: 0 0 10px var(--glow);
+  background: var(--nav-line); box-shadow: 0 0 10px var(--nav-line);
 }
 
 @media (max-width: 860px) {
@@ -642,7 +782,7 @@ body {
 }
 .bubble::before {
   content: ""; position: absolute; left: -10px; top: 50%; width: 18px; height: 18px;
-  background: #1F1C4A; border-left: 1.5px solid var(--edge); border-bottom: 1.5px solid var(--edge);
+  background: var(--solid); border-left: 1.5px solid var(--edge); border-bottom: 1.5px solid var(--edge);
   transform: translateY(-50%) rotate(45deg);
 }
 
@@ -653,8 +793,8 @@ body {
 .quote-fr::before { content: "« "; color: var(--pink); }
 .quote-fr::after  { content: " »"; color: var(--pink); }
 .quote-ipa { margin: 8px 0 0; font-family: var(--font-ipa); font-size: clamp(15px, 2vw, 17px); color: var(--soft); line-height: 1.5; }
-.quote-ipa .lz  { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
-.quote-ipa .enc { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px var(--pink); }
+.quote-ipa .lz  { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
+.quote-ipa .enc { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }
 /* Both faces sit in the same grid cell, so the bubble keeps the height of the taller one: no jumping */
 .quote { display: grid; cursor: pointer; }
 .quote-face { grid-area: 1 / 1; transition: opacity .25s ease; }
@@ -767,8 +907,8 @@ body {
 
 /* IPA under the date on the home page */
 .date-ipa { display: block; margin-top: 4px; font-family: var(--font-ipa); font-weight: 400; font-size: clamp(14px, 2vw, 16px); color: var(--soft); opacity: .9; }
-.date-ipa .lz  { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
-.date-ipa .enc { color: var(--pink); font-weight: 700; }
+.date-ipa .lz  { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
+.date-ipa .enc { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }
 
 /* Dictionnaire: same width as the other sections, more air above the search bar */
 .dict-main > header { margin-bottom: 56px; position: relative; }
@@ -788,15 +928,28 @@ body {
 .voice-pick:hover, .voice-pick:focus-within { border-color: var(--btn); box-shadow: 0 0 12px rgba(167, 139, 255, .4); }
 .voice-pick .voice-ico { width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }   /* the <select> on top gets the clicks */
 
+/* Day / night button, same size as the voice button */
+.theme-toggle {
+  flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; color: var(--warm-t);
+  background: var(--surface-2); border: 1.5px solid var(--edge);
+}
+.theme-toggle:hover { border-color: var(--btn); box-shadow: 0 0 12px rgba(167, 139, 255, .4); }
+.theme-toggle:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle svg circle { fill: currentColor; }
+[data-theme="jour"] .theme-toggle { color: var(--accent); }
+[data-theme="jour"] .theme-toggle svg path { fill: currentColor; stroke: none; }
+
 /* Tooltip under the voice button: shows on hover / keyboard focus, hidden while the list is open */
 .voice-tip {
   position: absolute; top: calc(100% + 10px); left: 50%; z-index: 30;
   transform: translate(-50%, -4px);
   white-space: nowrap; pointer-events: none;
   font-size: 13px; font-weight: 500; color: var(--text);
-  background: rgba(24, 22, 60, .94); backdrop-filter: blur(10px);
+  background: var(--popover); backdrop-filter: blur(10px);
   border: 1.5px solid var(--edge); border-radius: 12px; padding: 5px 11px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 16px rgba(167, 139, 255, .25);
+  box-shadow: 0 8px 20px var(--shadow-c), 0 0 16px rgba(167, 139, 255, .25);
   opacity: 0; transition: opacity .15s, transform .15s;
 }
 .voice-tip::before {                       /* little arrow pointing up at the button */
@@ -835,9 +988,9 @@ body {
     min-width: 270px; max-height: 340px; overflow-y: auto;
     padding: 6px;
     border: 1.5px solid var(--edge); border-radius: 18px;
-    background: rgba(24, 22, 60, .94);
+    background: var(--popover);
     backdrop-filter: blur(12px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 28px rgba(167, 139, 255, .25);
+    box-shadow: 0 18px 40px var(--shadow-c), 0 0 28px rgba(167, 139, 255, .25);
     color: var(--text);
     font-family: var(--font);
   }
@@ -850,9 +1003,9 @@ body {
   }
   .voice-pick select option:hover,
   .voice-pick select option:focus-visible { background: var(--surface-2); outline: none; }
-  .voice-pick select option:checked { background: var(--band); color: #fff; }
+  .voice-pick select option:checked { background: var(--band); color: var(--text); }
   .voice-pick select option::checkmark { content: "✓"; color: var(--glow); order: 1; margin-left: auto; }
-  .voice-pick select option.natural { color: #EBDFFF; }
+  .voice-pick select option.natural { color: var(--band-t); }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

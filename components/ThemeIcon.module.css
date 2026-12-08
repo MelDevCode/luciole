@@ -1,0 +1,3 @@
+/* Only hide; never set display, so the page's own icon styles stay in charge. */
+:global(html:not([data-theme="jour"])) .jour { display: none; }
+:global(html[data-theme="jour"]) .nuit { display: none; }

@@ -29,12 +29,12 @@
 .oblig { --kc: #9FE6A0; }
 .facult { --kc: var(--warm); }
 .interdite { --kc: #FF8A9A; }
-.enchain { --kc: var(--pink); }
+.enchain { --kc: var(--enc-c, #FF8AC9); }
 
 /* ---------- the IPA line ---------- */
 .ipa { margin: 0; font-family: var(--font-ipa); font-size: 22px; line-height: 1.6; color: var(--soft); overflow-wrap: anywhere; }
-.ipa .lz { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
-.ipa .enc { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px var(--pink); }
+.ipa .lz { color: var(--lz-c, #7FE8F7); font-weight: 700; text-shadow: var(--lz-shadow, 0 0 8px #7FE8F7); }
+.ipa .enc { color: var(--enc-c, #FF8AC9); font-weight: 700; text-shadow: var(--enc-shadow, 0 0 8px #FF8AC9); }
 .ipa .bad { color: #FF8A9A; font-weight: 700; text-decoration: line-through; }
 .ph { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 4px; cursor: pointer; }
 button.ph:hover { color: var(--text); background: var(--band); }
@@ -56,7 +56,7 @@ button.ph:hover { color: var(--text); background: var(--band); }
 .card_oblig { border-left-color: #9FE6A0; }
 .card_facult { border-left-color: var(--warm); }
 .card_interdite { border-left-color: #FF8A9A; }
-.card_enchain { border-left-color: var(--pink); }
+.card_enchain { border-left-color: var(--enc-c, #FF8AC9); }
 .card p { margin: 0; }
 .cardKind { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
 .cardBig { font-family: var(--font-quote); font-style: italic; font-size: var(--fs-lg); }

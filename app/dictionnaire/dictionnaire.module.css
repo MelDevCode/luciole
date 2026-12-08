@@ -29,5 +29,9 @@
   background: var(--card); border: 3px solid var(--edge); border-radius: var(--radius); padding: 18px 22px;
 }
 .numberCard:hover { border-color: var(--warm); }
-.numberDigits { font-size: 34px; font-weight: 700; color: var(--warm); }
+.numberDigits { font-size: 34px; font-weight: 700; color: var(--warm-t); }
 .numberGo { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--glow); }
+
+/* the page fills the screen so the credits line sits at the bottom, just above the horizon */
+.shell { flex: 1 0 auto; display: flex; flex-direction: column; }
+.shell > :global(.foot) { margin-top: auto; padding-top: 40px; padding-bottom: 8px; }

@@ -2,7 +2,7 @@
    A Server Component: it reads "Mes traductions" from the database and the
    DeepL credit (free call) BEFORE sending the page, so they show at once.
    The interactive part (Traduire.js) then talks to /api/traduire.        */
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import { usage } from "@/lib/traduire/deepl";
@@ -24,7 +24,7 @@ export default async function TraduirePage() {
       <div className="page-head">
         <div>
           <h1 className="page-title">
-            <Image className="ico-img" src="/img/icons/app/traduire.png" width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src="/img/icons/app/traduire.png" width={256} height={256} alt="" />
             Traduire
           </h1>
           <p className="page-lede">Un paragraphe entier, traduit avec son contexte, puis aligné phrase par phrase.</p>

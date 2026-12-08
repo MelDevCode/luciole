@@ -4,9 +4,9 @@
 .head :global(.meli) { width: 150px; max-width: 150px; margin: 0; flex: none; }
 .lede { margin: 6px 0 12px; color: var(--soft); font-size: 17px; }
 .print {
-  font: inherit; font-weight: 600; cursor: pointer; color: #fff;
+  font: inherit; font-weight: 600; cursor: pointer; color: var(--btn-t);
   border: 0; border-radius: 14px; padding: 8px 16px;
-  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45);
+  background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow);
 }
 
 .section { margin-top: 26px; }

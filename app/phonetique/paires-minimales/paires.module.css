@@ -28,7 +28,7 @@
 .score { font-weight: 600; color: var(--glow); }
 .listen {
   margin: 4px auto 0; width: 72px; height: 72px; border-radius: 50%; border: 0; cursor: pointer;
-  font-size: 28px; color: #fff; background: linear-gradient(140deg, #8E6CF0, #E07BB5);
+  font-size: 28px; color: #fff; background: linear-gradient(140deg, #8E6CF0 0%, #B565D9 55%, #E07BB5 100%);   /* the night button, in both themes */
   box-shadow: 0 0 24px rgba(167, 139, 255, .55);
 }
 .listen.on { animation: pulse .7s ease infinite alternate; }
@@ -55,8 +55,8 @@
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; min-height: 40px; }
 .hint { font-size: 13px; color: var(--soft); text-align: left; }
 .big {
-  font: inherit; font-weight: 600; color: #fff; cursor: pointer; border: 0; border-radius: 14px; padding: 9px 18px;
-  background: linear-gradient(140deg, #8E6CF0, #E07BB5); box-shadow: 0 0 16px rgba(167, 139, 255, .45);
+  font: inherit; font-weight: 600; color: var(--btn-t); cursor: pointer; border: 0; border-radius: 14px; padding: 9px 18px;
+  background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow);
 }
 .reviewRow { margin-top: 10px; display: flex; justify-content: center; }
 .ghost {
@@ -64,6 +64,16 @@
   border: 1.5px solid var(--edge); border-radius: 14px; padding: 6px 14px;
 }
 .ghost:disabled { opacity: .45; cursor: default; }
+
+/* ---------- day theme: stronger contrast ---------- */
+/* sound pills: dark text on white, the violet border */
+:global([data-theme="jour"]) .chip { color: var(--text); background: #fff; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+:global([data-theme="jour"]) .chip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, #fff); }
+:global([data-theme="jour"]) .chip small { color: var(--lz-c); }
+/* answer cards: clearer frame, and strong green / red when answered */
+:global([data-theme="jour"]) .opt { background: #fff; border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+:global([data-theme="jour"]) .right { border: 2.5px solid #2E9A5A; background: #EEF8F1; box-shadow: 0 0 14px rgba(46, 154, 90, .3); }
+:global([data-theme="jour"]) .wrong { border: 2.5px solid #C8384E; background: #FCEFF1; box-shadow: 0 0 12px rgba(200, 56, 78, .25); }
 
 @media (max-width: 560px) {
   .opts.three { grid-template-columns: 1fr; }

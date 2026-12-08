@@ -1,6 +1,6 @@
 "use client";
 /* The menu at the top of every page: ONE glass bar.
-   Top row: the sections + the voice button.
+   Top row: the sections + the day/night button + the voice button.
    Second row (only in a section that has pages): those pages, the current one
    underlined. It replaces the old "Phonétique › Les voyelles" breadcrumb.
 
@@ -9,12 +9,13 @@
    the query string with useSearchParams() (see VocabPages below).           */
 import { Suspense, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import { usePathname, useSearchParams } from "next/navigation";
 import VoicePicker from "./VoicePicker";
+import ThemeToggle from "./ThemeToggle";
 
 export const SECTIONS = [
-  { href: "/",             label: "Accueil",      icon: "/img/luciole.svg" },   // Luciole's firefly
+  { href: "/",             label: "Accueil",      icon: "/img/icons/luciole.png" },   // Luciole's firefly
   { href: "/phonetique",   label: "Phonétique",   icon: "/img/icons/phonetique.png", pages: [
     { href: "/phonetique/guide",            label: "Mon guide" },
     { href: "/phonetique/alphabet",         label: "L'alphabet" },
@@ -23,6 +24,7 @@ export const SECTIONS = [
     { href: "/phonetique/lettre-au-son",    label: "De la lettre au son" },
     { href: "/phonetique/liaison",          label: "Liaison" },
     { href: "/phonetique/paires-minimales", label: "Paires minimales" },
+    { href: "/phonetique/transcription",    label: "Transcrire" },
   ] },
   { href: "/vocabulaire",  label: "Vocabulaire",  icon: "/img/icons/vocabulaire.png", vocab: true },
   { href: "/grammaire",    label: "Grammaire",    icon: "/img/icons/grammaire.png" },
@@ -62,12 +64,13 @@ export default function TopNav() {
               <Link href={s.href} className="topnav-item" title={s.label}
                     aria-current={isCurrent(pathname, s.href) ? "page" : undefined}>
                 {/* SVGs are already sharp at any size: no need for Next.js to optimise them */}
-                <Image className="nav-ico" src={s.icon} width={24} height={24} alt="" unoptimized={s.icon.endsWith(".svg")} />
+                <ThemeIcon className="nav-ico" src={s.icon} width={48} height={48} alt="" />
                 <span className="topnav-word">{s.label}</span>
               </Link>
             </li>
           ))}
         </ul>
+        <ThemeToggle />
         <VoicePicker />
       </div>
 

@@ -3,11 +3,12 @@
    engine how many words the dictionary has, for the footer, and when the URL
    has ?q=pomme it runs that first search here, on the server.
    The interactive part (Dictionnaire.js) talks to /api/dictionnaire instead. */
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import { entryCount, search } from "@/lib/dictionnaire/engine";
 import Dictionnaire from "./Dictionnaire";
+import styles from "./dictionnaire.module.css";
 
 export const metadata = { title: "Dictionnaire" };
 
@@ -17,11 +18,11 @@ export default async function DictionnairePage({ searchParams }) {
   const initial = query ? { ...search(query), query } : null;
 
   return (
-    <PageShell>
+    <PageShell className={styles.shell}>
       <div className="page-head">
         <div>
           <h1 className="page-title c-dict">
-            <Image className="ico-img" src="/img/icons/dictionnaire.png" width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src="/img/icons/dictionnaire.png" width={256} height={256} alt="" />
             Dictionnaire
           </h1>
           <p className="page-lede">Anglais ou français → le mot en français, son API, sa conjugaison.</p>

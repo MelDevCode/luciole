@@ -24,7 +24,7 @@
 /* ---------- the number ---------- */
 .dida { display: grid; gap: 18px; }
 .didaCard {
-  --c: hsl(var(--hue) 85% 72%);
+  --c: hsl(var(--hue) 85% var(--num-l));   /* lighter at night, deeper by day (globals.css) */
   position: relative;
   padding: 20px 22px; background: var(--card); border: 3px solid var(--edge); border-radius: 26px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
@@ -46,13 +46,13 @@
 .piece b { font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 17px; }
 .piece small { font-family: var(--font-ipa); font-size: 14px; color: var(--soft); }
 .pieceEt { background: rgba(255, 138, 201, .14); border-color: rgba(255, 138, 201, .45); }
-.sum { font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 18px; color: var(--warm); margin-left: 6px; }
+.sum { font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: 18px; color: var(--warm-t); margin-left: 6px; }
 .tips { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--band-t); }
 
 .gridHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
 .tile {
-  --c: hsl(var(--hue) 85% 72%);
+  --c: hsl(var(--hue) 85% var(--num-l));
   aspect-ratio: 1; display: grid; place-items: center;
   font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: clamp(14px, 2.2vw, 20px);
   color: var(--c); cursor: pointer;
@@ -61,7 +61,7 @@
 }
 .tile:hover { transform: translateY(-2px) scale(1.06); background: color-mix(in srgb, var(--c) 22%, var(--surface-2)); }
 .tile:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-.tileOn { color: #1a1640; background: var(--c); border-color: var(--c); transform: scale(1.1); box-shadow: 0 0 18px var(--c); }
+.tileOn { color: var(--num-on); background: var(--c); border-color: var(--c); transform: scale(1.1); box-shadow: 0 0 18px var(--c); }
 .grid .tile:last-child { grid-column: 1 / -1; aspect-ratio: auto; padding: 8px; }   /* 100 gets its own row */
 
 /* ---------- tablet / phone ---------- */

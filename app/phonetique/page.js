@@ -4,6 +4,7 @@
    Icons in public/img/icons/phonetique/.                                    */
 import Link from "next/link";
 import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 
@@ -45,7 +46,7 @@ function TopicContent({ t }) {
   return (
     <>
       {t.thumb ? <Image className="thumb" src={t.thumb} width={240} height={165} alt="" />
-        : t.icon ? <Image className="ico-img" src={t.icon} width={256} height={256} alt="" />
+        : t.icon ? <ThemeIcon className="ico-img" src={t.icon} width={256} height={256} alt="" />
         : t.pose ? <Meli pose={t.pose} className="tile-meli" />
         : <span className="ico" aria-hidden="true">{t.emoji}</span>}
       <span>
@@ -63,7 +64,7 @@ export default function Phonetique() {
       <div className="page-head">
         <div>
           <h1 className="page-title c-phon">
-            <Image className="ico-img" src="/img/icons/phonetique.png" width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src="/img/icons/phonetique.png" width={256} height={256} alt="" />
             Phonétique
           </h1>
           <p className="page-lede">Tout part des sons. Choisis un thème.</p>

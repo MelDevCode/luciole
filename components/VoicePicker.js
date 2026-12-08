@@ -3,7 +3,7 @@
    The list of voices arrives a moment after the page loads
    ("voiceschanged" event), so we keep it in state and refresh it then. */
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import ThemeIcon from "@/components/ThemeIcon";
 import { frenchVoices, frVoice, isNatural, speak, VOICE_KEY } from "@/lib/voice";
 
 const shortName = v =>
@@ -37,7 +37,7 @@ export default function VoicePicker() {
 
   return (
     <label className="voice-pick">
-      <Image className="voice-ico" src="/img/icons/app/voix.png" width={128} height={128} alt="" />
+      <ThemeIcon className="voice-ico" src="/img/icons/app/voix.png" width={128} height={128} alt="" />
       {/* our own tooltip (a native title="" tooltip can't be styled) */}
       <span className="voice-tip" aria-hidden="true">Choisir la voix</span>
       <select aria-label="Voix française" value={current} onChange={choose}>

@@ -27,6 +27,6 @@
 .lgOblig { background: #9FE6A0 }
 .lgFacult { background: var(--warm) }
 .lgBad { background: #FF8A9A }
-.lgEnc { background: var(--pink) }
+.lgEnc { background: var(--enc-c, #FF8AC9) }
 .lgMute { opacity: .4; color: var(--text); }
 .lgSchwa { font-family: var(--font-ipa); opacity: .55; }
