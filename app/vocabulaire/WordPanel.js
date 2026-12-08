@@ -1,7 +1,7 @@
 "use client";
 /* The word's panel (side drawer on desktop, bottom sheet on phones):
    word, IPA, sound, meaning, sentence in context, "Je sais / À revoir",
-   a personal note, add to a list, links to the dictionary and conjugation.
+   a personal note, add to a list. Above the word: Écouter · Conjuguer · Dictionnaire.
    ← → go to the previous / next word, Esc closes.                         */
 import Image from "next/image";
 import Link from "next/link";
@@ -10,9 +10,10 @@ import Ipa from "@/components/Ipa";
 import AddToList from "@/components/AddToList";
 import { GENDER, typeClass } from "@/lib/dictionnaire/format";
 import { playWord } from "@/lib/audio";
-import { sayText, audioUrl, iconSrc, itemKey } from "@/lib/vocab/items";
+import { sayText, audioUrl, iconSrc, itemKey, conjHref } from "@/lib/vocab/items";
 import { useStatus, useNotes } from "@/lib/vocab/useVocab";
 import s from "./vocabulaire.module.css";
+import p from "./panel.module.css";
 
 export default function WordPanel({ item, onClose, onPrev, onNext }) {
   const [status, setStatus] = useStatus();
@@ -43,11 +44,14 @@ export default function WordPanel({ item, onClose, onPrev, onNext }) {
       </div>
 
       {src && <Image className={s.panelPic} src={src} width={150} height={150} alt="" />}
+      <div className={p.actions}>
+        <button type="button" className={`${p.btn} ${p.listen}`} onClick={() => playWord(sayText(item), audioUrl(item))}
+                title={audioUrl(item) ? "Enregistrement d'une voix native" : "Voix du navigateur"}>🔊 Écouter</button>
+        {item.conj && <Link className={`${p.btn} ${p.conj}`} href={conjHref(item)}>📖 Conjuguer</Link>}
+        <Link className={`${p.btn} ${p.dict}`} href={`/dictionnaire?q=${encodeURIComponent(item.base)}`}>🔎 Dictionnaire</Link>
+      </div>
       <h2 className={s.panelWord}>{item.fr}</h2>
-      {item.ipa && <p className={s.panelIpa}><Ipa text={item.ipa} /></p>}
-      <button type="button" className="listen" onClick={() => playWord(sayText(item), audioUrl(item))}>
-        {audioUrl(item) ? "🔊 Écouter (voix native)" : "🔊 Écouter"}
-      </button>
+      {item.ipa && <p className={`${s.panelIpa} ${p.ipa}`}><Ipa text={item.ipa} /></p>}
 
       <div className={`tags ${s.panelTags}`}>
         {item.t && <span className={typeClass(item.t)}>{item.t}</span>}
@@ -61,7 +65,7 @@ export default function WordPanel({ item, onClose, onPrev, onNext }) {
           <button type="button" className={s.sentenceFr} onClick={() => playWord(item.ex.replace(/[‿⁀]/g, ""))} title="Écouter la phrase">
             <Ipa text={item.ex} slashes={false} /> <span className={s.spk} aria-hidden="true">🔊</span>
           </button>
-          {item.exIpa && <p className={s.sentenceIpa}><Ipa text={item.exIpa} /></p>}
+          {item.exIpa && <p className={`${s.sentenceIpa} ${p.ipa}`}><Ipa text={item.exIpa} /></p>}
           <p className={s.sentenceEn}>{item.exEn}</p>
           {item.src && <p className={s.src}>Vu en classe · {item.src}</p>}
         </div>
@@ -80,8 +84,6 @@ export default function WordPanel({ item, onClose, onPrev, onNext }) {
 
       <div className={s.panelActions}>
         <AddToList item={item} />
-        {item.conj && <Link className={s.link} href={`/dictionnaire/conjugaison/${encodeURIComponent(item.base)}`}>📖 Conjugaison</Link>}
-        <Link className={s.link} href={`/dictionnaire?q=${encodeURIComponent(item.base)}`}>Dictionnaire →</Link>
       </div>
     </aside>
   );

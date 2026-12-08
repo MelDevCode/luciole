@@ -1,0 +1,19 @@
+/* Word panel: the three action buttons above the word, and the liaison colours */
+.actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 12px 0 4px; }   /* one row, equal widths */
+.btn {
+  font: inherit; font-size: var(--fs-xs, 14px); font-weight: 600; line-height: 1.2;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; text-decoration: none; cursor: pointer;
+  color: var(--text); border: 1.5px solid var(--c); border-radius: 999px; padding: 7px 8px;
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  transition: background .15s, transform .1s;
+}
+.btn:hover { background: color-mix(in srgb, var(--c) 32%, transparent); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.listen { --c: var(--accent); }   /* violet */
+.conj   { --c: var(--pink); }     /* pink   */
+.dict   { --c: var(--glow); }     /* cyan   */
+
+/* IPA: liaison ‿ in cyan, enchaînement ⁀ in pink, always visible */
+.ipa :global(.lz)  { color: var(--glow); font-weight: 700; text-shadow: 0 0 8px color-mix(in srgb, var(--glow) 55%, transparent); }
+.ipa :global(.enc) { color: var(--pink); font-weight: 700; text-shadow: 0 0 8px color-mix(in srgb, var(--pink) 55%, transparent); }
