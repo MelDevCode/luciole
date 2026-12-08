@@ -82,7 +82,7 @@ export default function Labo() {
 
       <div className={styles.labFoot}>
         <p className={`${styles.msg} ${msg ? styles[msg.kind] : ""}`} aria-live="polite">{msg?.text}</p>
-        <button type="button" className={styles.ghost} onClick={reset}>⟲ Corriger</button>
+        <button type="button" className={styles.ghost} onClick={reset} title="Remettre les liaisons comme un Français les dirait">⟲ Prononciation correcte</button>
         <button type="button" className={styles.play} onClick={listen} disabled={playing}>🔊 Écouter</button>
       </div>
 

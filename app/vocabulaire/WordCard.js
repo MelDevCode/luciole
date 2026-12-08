@@ -5,11 +5,13 @@
    Hover (mouse) shows the IPA and plays the word after a short pause;
    a click opens the word's panel. On touch screens: tap = open the panel. */
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 import Ipa from "@/components/Ipa";
 import { playWord } from "@/lib/audio";
 import { sayText, audioUrl, iconSrc } from "@/lib/vocab/items";
 import s from "./vocabulaire.module.css";
+import extra from "./WordRow.module.css";
 
 const HOVER_DELAY = 350;   // ms: long enough not to fire while the mouse just passes by
 
@@ -58,6 +60,10 @@ export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways 
         <span className={s.rowIpa}><Ipa text={item.ipa} /></span>
         <span className={s.rowEn}>{item.en}</span>
       </button>
+      {item.conj && item.base && (
+        <Link className={extra.conj} href={`/dictionnaire/conjugaison/${encodeURIComponent(item.base)}`}
+              title={`Conjugaison de ${item.base}`}>Conjuguer</Link>
+      )}
       <button type="button" className={s.rowPlay} onClick={() => playWord(sayText(item), audioUrl(item))} aria-label={`Écouter ${item.fr}`}>🔊</button>
       {onRemove && <button type="button" className={s.rowRemove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
     </li>

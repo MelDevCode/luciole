@@ -1,0 +1,6 @@
+/* Result card: the search line on the left, Écouter + Liste in the upper right corner */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 14px; }
+.src { margin-top: 0; }
+.actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn { margin-top: 0; }
+.native { font-weight: 400; opacity: .75; }

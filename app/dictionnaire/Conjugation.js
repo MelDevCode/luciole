@@ -5,7 +5,7 @@
    forms = 6 × [written, ipa] or null (a verb like falloir only has "il").
    The two toggles (Liaisons, Lettres muettes) are remembered.              */
 import { Fragment, useMemo, useRef, useState } from "react";
-import { speak } from "@/lib/voice";
+import { speak, stopSpeech } from "@/lib/voice";
 import { useStored } from "@/lib/useStored";
 
 const PRONOUNS = [
@@ -66,7 +66,7 @@ export default function Conjugation({ forms, title = "présent", children }) {
 
   async function playAll() {
     const id = ++run.current;
-    if (all) { speechSynthesis.cancel(); setAll(false); setPlaying(null); return; }   // second click = stop
+    if (all) { stopSpeech(); setAll(false); setPlaying(null); return; }   // second click = stop
     setAll(true);
     for (let n = 0; n < rows.length; n++) {
       setCurrent(n);

@@ -7,7 +7,7 @@
      shows why, under the grid                                                 */
 import { useRef, useState } from "react";
 import { LETTERS, MARKS, SYMBOLS, spell } from "@/lib/phonetics/alphabet";
-import { speak } from "@/lib/voice";
+import { speak, stopSpeech } from "@/lib/voice";
 import Ipa from "@/components/Ipa";
 import Meli from "@/components/Meli";
 import styles from "./alphabet.module.css";
@@ -42,7 +42,7 @@ export default function Alphabet() {
   async function spellAll() {
     if (spelling) {                              // second click = stop
       run.current++;
-      speechSynthesis.cancel();
+      stopSpeech();
       setSpelling(false);
       setLit([]);
       return;

@@ -120,7 +120,7 @@ export default function IpaText({ data, silent = true, traps = false, compact = 
           <button type="button" className={s.btn} onClick={() => speak(speech, { rate: 0.9 })}>Écouter</button>
           <button type="button" className={s.ghost} onClick={() => speak(speech, { rate: 0.6 })}>Lentement</button>
           <button type="button" className={s.ghost} onClick={copy}>{copied ? "Copié ✓" : "Copier l'API"}</button>
-          {Object.keys(on).length > 0 && <button type="button" className={s.ghost} onClick={() => { setOn({}); setSel(null); }}>⟲ Corriger</button>}
+          {Object.keys(on).length > 0 && <button type="button" className={s.ghost} onClick={() => { setOn({}); setSel(null); }} title="Remettre les liaisons comme un Français les dirait">⟲ Prononciation correcte</button>}
         </div>
       )}
 

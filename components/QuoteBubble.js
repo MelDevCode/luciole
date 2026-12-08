@@ -57,7 +57,7 @@ export default function QuoteBubble() {
       <div className="quote-foot">
         <p className="quote-by">{q && "— " + q.by}</p>
         <span className="quote-hint">🇬🇧 survole la citation</span>
-        <button className="refresh" type="button" onClick={next}>🔄 Une autre</button>
+        <button className="refresh" type="button" onClick={next}>Une autre</button>
       </div>
     </section>
   );

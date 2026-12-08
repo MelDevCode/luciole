@@ -12,6 +12,7 @@ import { playWord } from "@/lib/audio";
 import AddToList from "@/components/AddToList";
 import { itemFromDictionary } from "@/lib/vocab/items";
 import styles from "./dictionnaire.module.css";
+import top from "./top.module.css";
 
 export function Flag({ lang }) {
   return <span className={styles.flag} aria-label={lang === "fr" ? "français" : "anglais"}>{lang === "fr" ? "FR" : "EN"}</span>;
@@ -32,7 +33,16 @@ export default function ResultCard({ res, onSwitch }) {
   return (
     <article className="result">
       <div className="band">{lang === "fr" ? "✨ Mot français" : "✨ Trouvé !"}</div>
-      <div className="src">{term} · {lang === "fr" ? "français" : "anglais →"}</div>
+      <div className={top.head}>
+        <div className={`src ${top.src}`}>{term} · {lang === "fr" ? "français" : "anglais →"}</div>
+        <div className={top.actions}>
+          <button className={`listen ${top.btn}`} type="button" onClick={() => playWord((e.audio ? "" : e.art || "") + e.fr, e.audio)}
+                  title={e.audio ? "Enregistrement d'une voix native" : "Voix du navigateur"}>
+            🔊 Écouter{e.audio && <span className={top.native}> · native</span>}
+          </button>
+          <AddToList item={itemFromDictionary(e)} />
+        </div>
+      </div>
       {other && (
         <button className="switch" type="button" onClick={() => onSwitch?.(other.lang)}>
           <Flag lang={other.lang} /> « {term} » est aussi un mot {other.lang === "en" ? "anglais" : "français"} → {other.word}
@@ -74,13 +84,9 @@ export default function ResultCard({ res, onSwitch }) {
       )}
 
       <div className={styles.actions}>
-        <button className="listen" type="button" onClick={() => playWord((e.audio ? "" : e.art || "") + e.fr, e.audio)}>
-          {e.audio ? "🔊 Écouter (voix native)" : "🔊 Écouter"}
-        </button>
         {e.verb && (
           <Link className={`listen ${styles.conjLink}`} href={conjHref(e.fr)}>📖 Conjugaison →</Link>
         )}
-        <AddToList item={itemFromDictionary(e)} />
       </div>
 
       {others.length > 0 && (
