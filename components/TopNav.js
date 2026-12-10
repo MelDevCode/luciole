@@ -24,6 +24,7 @@ export const SECTIONS = [
     { href: "/phonetique/lettre-au-son",    label: "De la lettre au son" },
     { href: "/phonetique/liaison",          label: "Liaison" },
     { href: "/phonetique/paires-minimales", label: "Paires minimales" },
+    { href: "/phonetique/faux-amis",        label: "Faux amis" },
     { href: "/phonetique/transcription",    label: "Transcrire" },
   ] },
   { href: "/vocabulaire",  label: "Vocabulaire",  icon: "/img/icons/vocabulaire.png", vocab: true },

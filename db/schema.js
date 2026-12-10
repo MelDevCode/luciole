@@ -80,7 +80,7 @@ export const vocabListItems = pgTable("vocab_list_items", {
   listId: uuid("list_id").notNull().references(() => vocabLists.id, { onDelete: "cascade" }),
   itemKey: text("item_key").notNull(),                            // the French text: "la pomme", "Nous avons deux enfants."
   item: jsonb("item").notNull(),                                  // { fr, en, ipa, t, g, audio, from… }
-  source: text("source").notNull().default("a1"),                 // a1 | dictionnaire | traducteur | transcrire
+  source: text("source").notNull().default("a1"),                 // a1 | dictionnaire | traducteur | transcrire | faux-amis
   position: integer("position").notNull().default(0),
   createdAt: createdAt(),
 }, t => [

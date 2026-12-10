@@ -11,6 +11,7 @@ import { GROUP, AUX, PERSONS, TENSES } from "@/lib/dictionnaire/tenses";
 import { playWord } from "@/lib/audio";
 import AddToList from "@/components/AddToList";
 import { itemFromDictionary } from "@/lib/vocab/items";
+import { FAUX_AMIS_WORDS } from "@/lib/phonetics/fauxAmis";
 import styles from "./dictionnaire.module.css";
 import top from "./top.module.css";
 
@@ -69,6 +70,10 @@ export default function ResultCard({ res, onSwitch }) {
         {e.verb && <span className="tag info">{GROUP[e.verb.group]}</span>}
         {e.verb && <span className="tag info">{AUX[e.verb.aux]}</span>}
         {e.senses[0]?.reg && <span className="tag reg">{e.senses[0].reg}</span>}
+        {FAUX_AMIS_WORDS.has(e.fr) && (
+          <Link className={`tag ${top.faux}`} href={`/phonetique/faux-amis?mot=${encodeURIComponent(e.fr)}`}
+                title="Ce mot ressemble à un mot espagnol ou anglais, mais il veut dire autre chose">⚠ faux ami</Link>
+        )}
       </div>
 
       <ol className="senses" aria-label="Sens en anglais">

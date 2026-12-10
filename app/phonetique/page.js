@@ -29,6 +29,8 @@ const TOPICS = [
     title: "Liaison & enchaînement", text: "nous‿avons, il⁀est, l'ami" },
   { step: "5 · Entraînement", href: "/phonetique/paires-minimales", color: "c-gram", icon: ICON("paires-minimales"),
     title: "Paires minimales", text: "tu / tout, peu / peur : entraîne ton oreille" },
+  { step: "6 · Le sens", href: "/phonetique/faux-amis", color: "c-dict", icon: ICON("faux-amis"),
+    title: "Faux amis", text: "embarrassée ≠ embarazada, librairie ≠ library" },
 ];
 
 const TRANSCRIRE = { step: "Outil", href: "/phonetique/transcription", color: "c-dict", icon: ICON("transcription"),

@@ -6,7 +6,7 @@ import PageShell from "@/components/PageShell";
 import Meli from "@/components/Meli";
 import WordChip from "@/components/WordChip";
 import Ipa from "@/components/Ipa";
-import { LIGHTS, CHANGES, ENCHAINEMENT, ELISION } from "@/lib/phonetics/liaison";
+import { LIGHTS, CHANGES, ENCHAINEMENT, ELISION, RYTHME } from "@/lib/phonetics/liaison";
 import Labo from "./Labo";
 import styles from "./liaison.module.css";
 
@@ -62,6 +62,11 @@ export default function Liaison() {
           <h2 className={styles.h3} style={{ marginTop: 12 }}>Élision <span className={styles.apo}>&apos;</span></h2>
           <p className={styles.small}>{ELISION.text}</p>
           <span className={styles.ex}>{ELISION.ex.map(ex => <WordChip key={ex.w} ex={ex} compact />)}</span>
+        </section>
+        <section className={`${styles.extra} ${styles.wide}`} aria-labelledby="h-rythme">
+          <h2 id="h-rythme" className={styles.h3}>Le rythme : l&apos;accent sur la fin</h2>
+          <p className={styles.small}>{RYTHME.text}</p>
+          <span className={styles.ex}>{RYTHME.ex.map(ex => <WordChip key={ex.w} ex={ex} compact />)}</span>
         </section>
       </div>
 

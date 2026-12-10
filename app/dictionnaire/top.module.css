@@ -4,3 +4,5 @@
 .actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .btn { margin-top: 0; }
 .native { font-weight: 400; opacity: .75; }
+.faux { color: var(--pink); border: 1.5px solid currentColor; background: transparent; text-decoration: none; font-weight: 700; }
+.faux:hover { background: color-mix(in srgb, var(--pink) 12%, transparent); }
