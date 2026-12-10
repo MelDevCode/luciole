@@ -6,7 +6,7 @@
    Start: 3 tables. More come with their features (items, collections,
    pages…): see "Base de données" in the Carnet d'idées.                    */
 import { sql } from "drizzle-orm";
-import { pgTable, uuid, text, integer, boolean, jsonb, timestamp, check, index, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, uuid, text, integer, boolean, jsonb, timestamp, check, index, uniqueIndex, primaryKey } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -60,4 +60,42 @@ export const segments = pgTable("segments", {
 }, t => [
   check("segments_aligned_by_check", sql`${t.alignedBy} in ('auto', 'manual')`),
   index("segments_translation").on(t.translationId, t.position),
+]);
+
+/* ---------- vocabulary lists (moved here from the browser's localStorage) ----------
+   A list has many items. An item is stored WHOLE as JSON (the "item" shape of
+   lib/vocab/items.js): a dictionary word, a translated phrase and a phrase from
+   Transcrire don't have the same fields, and JSON keeps them all. item_key (the
+   French text) stops the same word from being in one list twice.            */
+export const vocabLists = pgTable("vocab_lists", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  position: integer("position").notNull().default(0),            // order in the side menu
+  createdAt: createdAt(),
+}, t => [index("vocab_lists_user").on(t.userId, t.position)]);
+
+export const vocabListItems = pgTable("vocab_list_items", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  listId: uuid("list_id").notNull().references(() => vocabLists.id, { onDelete: "cascade" }),
+  itemKey: text("item_key").notNull(),                            // the French text: "la pomme", "Nous avons deux enfants."
+  item: jsonb("item").notNull(),                                  // { fr, en, ipa, t, g, audio, from… }
+  source: text("source").notNull().default("a1"),                 // a1 | dictionnaire | traducteur | transcrire
+  position: integer("position").notNull().default(0),
+  createdAt: createdAt(),
+}, t => [
+  uniqueIndex("vocab_list_items_unique").on(t.listId, t.itemKey),
+  index("vocab_list_items_list").on(t.listId, t.position),
+]);
+
+/* ---------- marks: "Je sais / À revoir" + my note, one row per word ---------- */
+export const vocabMarks = pgTable("vocab_marks", {
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  itemKey: text("item_key").notNull(),
+  status: text("status"),                                         // sais | revoir | null
+  note: text("note"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, t => [
+  primaryKey({ columns: [t.userId, t.itemKey] }),
+  check("vocab_marks_status_check", sql`${t.status} is null or ${t.status} in ('sais', 'revoir')`),
 ]);

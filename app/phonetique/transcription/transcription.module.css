@@ -19,7 +19,8 @@
 .check { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--soft); cursor: pointer; }
 .check input { accent-color: var(--btn); width: 16px; height: 16px; }
 .result { border-top: 1px solid var(--edge); padding-top: 10px; min-height: 120px; }
-.opts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 16px; }   /* display options: top right, under the line */
+.opts { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 6px 16px; }   /* display options: top right, under the line */
+.save { margin-right: auto; }   /* ＋ Liste on the left, the options on the right */
 .error { margin: 0; color: var(--pink); }
 
 .legend { margin: 0; font-size: var(--fs-sm); color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }

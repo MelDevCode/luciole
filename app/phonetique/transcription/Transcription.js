@@ -5,6 +5,7 @@
    type (400 ms after the last key).                                        */
 import { useEffect, useState } from "react";
 import IpaText from "@/components/IpaText";
+import AddToList from "@/components/AddToList";
 import styles from "./transcription.module.css";
 
 const EXAMPLES = [
@@ -46,6 +47,12 @@ export default function Transcription({ initial = "" }) {
 
         <div className={styles.result} aria-live="polite">
           <div className={styles.opts}>
+            {/* save the phrase with its IPA to a vocabulary list (short texts only) */}
+            {!error && data && text.trim() && text.trim().length <= 500 && (
+              <span className={styles.save}>
+                <AddToList item={{ fr: text.trim(), en: "", ipa: data.ipa, t: "phrase", from: "transcrire" }} />
+              </span>
+            )}
             <label className={styles.check}><input type="checkbox" checked={silent} onChange={e => setSilent(e.target.checked)} /> Lettres muettes</label>
             <label className={styles.check} title="The sounds that don't exist in Spanish (y, ø, ʁ, z, nasal vowels…)">
               <input type="checkbox" checked={traps} onChange={e => setTraps(e.target.checked)} /> Sons difficiles

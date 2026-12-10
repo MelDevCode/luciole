@@ -10,7 +10,7 @@
 .menu {
   position: fixed; z-index: 100;                 /* top/left/bottom set by AddToList.js */
   display: grid; gap: 4px; padding: 8px; overflow-y: auto; align-content: start;
-  background: #1c1946; border: 2px solid var(--edge); border-radius: 16px;
+  background: var(--popover, #1c1946); backdrop-filter: blur(14px); border: 2px solid var(--edge); border-radius: 16px;
   box-shadow: 0 12px 30px var(--shadow-c);
 }
 .empty { margin: 4px 6px 6px; font-size: 13px; color: var(--soft); }
@@ -19,7 +19,7 @@
   font: inherit; font-size: 14px; color: var(--text); text-align: left; cursor: pointer;
   background: transparent; border: 0; border-radius: 10px; padding: 7px 8px;
 }
-.opt:hover { background: rgba(255, 255, 255, .06); }
+.opt:hover { background: var(--hover, rgba(255, 255, 255, .06)); }
 .opt:focus-visible { outline: 2px solid var(--text); }
 .check { color: var(--warm-t); font-weight: 700; }
 .count { font-size: 12px; color: var(--soft); }
