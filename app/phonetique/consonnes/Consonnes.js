@@ -29,9 +29,9 @@ function ExampleLine({ examples }) {
   return (
     <div className={styles.exLine}>
       {examples.map(ex => (
-        <button key={ex.w} type="button" onClick={() => play(ex)} aria-label={`Écouter ${plainWord(ex.w)}`}
+        <button key={ex.w} type="button" onClick={() => play(ex)}
                 className={on === ex.w ? styles.on : undefined}>
-          <Highlighted word={ex.w} className={styles.exHl} /> <i>/{ex.ipa}/</i>
+          <Highlighted word={ex.w} className={styles.exHl} /> <i aria-hidden="true">/{ex.ipa}/</i><span className="sr">, écouter</span>
         </button>
       ))}
     </div>
@@ -83,12 +83,15 @@ function CartePaires() {
       {/* on a phone the map keeps a readable size and scrolls sideways */}
       <div className={styles.mapScroll}>
         <div className={`${styles.map} ${styles.mapWide}`} role="table" aria-label="Consonnes par lieu et manière d'articulation">
-          <div />
-          {PLACES.map(p => <div key={p.id} className={styles.mapHead}>{p.label}<small>{p.sub}</small></div>)}
-          {MANNERS.map(m => [
-            <div key={m.id} className={styles.mapRow}>{m.label}<small>{m.sub}</small></div>,
-            ...PLACES.map(pl => (
-              <div key={m.id + pl.id} className={styles.mapCell}>
+          <div role="row" className={styles.rowGroup}>
+            <div role="cell" />
+            {PLACES.map(p => <div key={p.id} role="columnheader" className={styles.mapHead}>{p.label}<small>{p.sub}</small></div>)}
+          </div>
+          {MANNERS.map(m => (
+            <div key={m.id} role="row" className={styles.rowGroup}>
+            <div role="rowheader" className={styles.mapRow}>{m.label}<small>{m.sub}</small></div>
+            {PLACES.map(pl => (
+              <div key={m.id + pl.id} role="cell" className={styles.mapCell}>
                 {MAP.filter(c => c[0] === m.id && c[1] === pl.id).map(c => (
                   <button key={c[2]} type="button" onClick={() => play(c[2])}
                           aria-label={`${c[2]} (${c[3]})${c[4] ? ", sonore" : ", sourde"}`}
@@ -97,8 +100,9 @@ function CartePaires() {
                   </button>
                 ))}
               </div>
-            )),
-          ])}
+            ))}
+            </div>
+          ))}
         </div>
       </div>
       <p className={styles.legend}><span className={styles.dot} /> sonore (vibre) · les sons <b>lumineux</b> sont tes pièges · clique sur un son pour l&apos;entendre</p>
@@ -119,7 +123,7 @@ function CartePaires() {
           {trap ? (
             <>
               <div className={styles.cardTop} style={{ "--lv": LEVELS[trap.level].color }}>
-                <h3 className={styles.cardTitle}>{trap.title} <small>{trap.letters}</small></h3>
+                <h2 className={styles.cardTitle}>{trap.title} <small>{trap.letters}</small></h2>
                 <span className={styles.level}>{LEVELS[trap.level].label}</span>
               </div>
               <p className={styles.how}>{trap.how}</p>

@@ -67,7 +67,7 @@ export default function VowelCard({ d }) {
       <div className={styles.vbadges}>
         <Badge icon="👄">{d.lips}</Badge>
         <Badge icon="👅">{d.tongue}</Badge>
-        {d.open && <span className={styles.vbadge} aria-label={`ouverture ${d.open} sur 4`}><OpeningDots n={d.open} /></span>}
+        {d.open && <span className={styles.vbadge} role="img" aria-label={`ouverture ${d.open} sur 4`}><OpeningDots n={d.open} /></span>}
         {d.nasal && <Badge icon="👃">nasale</Badge>}
         {d.glide && <Badge icon="➰">glissée</Badge>}
       </div>

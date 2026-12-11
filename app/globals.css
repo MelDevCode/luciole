@@ -29,10 +29,10 @@
   --edge: rgba(167, 139, 255, .28);
   --ring: rgba(167, 139, 255, .35);
 
-  --btn: #8E6CF0;
-  --btn-d: #4E36A8;
+  --btn: #7452E0;                       /* white text 5.2:1 (WCAG asks 4.5:1) */
+  --btn-d: #3E2A8C;
   --btn-t: #fff;                        /* text on a --btn background */
-  --btn-grad: linear-gradient(140deg, #8E6CF0 0%, #B565D9 55%, #E07BB5 100%);   /* main action buttons */
+  --btn-grad: linear-gradient(140deg, #7452E0 0%, #9548C8 55%, #AC4592 100%);   /* main action buttons */
   --btn-glow: rgba(167, 139, 255, .45);
   --input-bg: rgba(9, 11, 38, .45);     /* big text boxes */
   --pane: rgba(255, 255, 255, .04);     /* a quiet area inside a card (translation result) */
@@ -603,10 +603,10 @@ body {
 /* ▶ Tout écouter */
 .play-all {
   font: inherit; font-size: var(--fs-xs); font-weight: 600;
-  color: #fff; background: var(--btn-d);
+  color: var(--btn-t); background: var(--btn);
   border: 0; border-radius: 12px;
   padding: 4px 10px; cursor: pointer;
-  box-shadow: 0 2px 0 #4E3670;
+  box-shadow: 0 2px 0 var(--btn-d);
 }
 .play-all[aria-pressed="true"] { background: #C2707A; box-shadow: 0 2px 0 #9A4F59; }
 .play-all:active { transform: translateY(2px); box-shadow: none; }

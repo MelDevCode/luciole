@@ -28,7 +28,7 @@
 .score { font-weight: 600; color: var(--glow); }
 .listen {
   margin: 4px auto 0; width: 72px; height: 72px; border-radius: 50%; border: 0; cursor: pointer;
-  font-size: 28px; color: #fff; background: linear-gradient(140deg, #8E6CF0 0%, #B565D9 55%, #E07BB5 100%);   /* the night button, in both themes */
+  font-size: 28px; color: #fff; background: linear-gradient(140deg, #7452E0 0%, #9548C8 55%, #AC4592 100%);   /* the night button, in both themes */
   box-shadow: 0 0 24px rgba(167, 139, 255, .55);
 }
 .listen.on { animation: pulse .7s ease infinite alternate; }

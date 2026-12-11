@@ -100,3 +100,6 @@
   .mapHead small, .mapRow small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .buzz .wave, .buzz .cords { animation: none; } }
+
+/* table rows for screen readers; display: contents keeps the cells in the CSS grid */
+.rowGroup { display: contents; }

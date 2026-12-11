@@ -12,13 +12,16 @@ import Ipa from "@/components/Ipa";
 import Meli from "@/components/Meli";
 import styles from "./alphabet.module.css";
 
+// The accessible name is the visible letter + its name (said for screen readers),
+// so voice control users can say what they see ("click C").
 function Tile({ id, big, ipa, warn, lit, onClick, label, compact = false }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} data-id={id}
+    <button type="button" onClick={onClick} data-id={id}
             className={`${styles.tile} ${compact ? styles.compact : ""} ${lit ? styles.on : ""}`}>
       <span className={styles.letter}>{big}</span>
-      <Ipa text={ipa} className={styles.ipa} />
-      {warn && <span className={styles.warn} aria-hidden="true">!</span>}
+      <Ipa text={ipa} className={styles.ipa} decorative />
+      {label && <span className="sr">{`, ${label}`}</span>}
+      {warn && <><span className={styles.warn} aria-hidden="true">!</span><span className="sr">, attention</span></>}
     </button>
   );
 }
@@ -80,7 +83,7 @@ export default function Alphabet() {
       <div className={styles.grid}>
         {LETTERS.map(x => (
           <Tile key={x.l} id={x.l} big={x.l} ipa={x.ipa} warn={!!x.tip}
-                lit={lit.includes(x.l)} label={`${x.l} : ${x.name}`}
+                lit={lit.includes(x.l)} label={x.name}
                 onClick={() => sayOne([x.l], x.name, x.tip ? x : null)} />
         ))}
       </div>

@@ -104,11 +104,13 @@ export default function Conjugation({ forms, title = "présent", children }) {
         {rows.map((r, n) => (
           <button key={n} type="button" ref={el => { rowRefs.current[n] = el; }}
                   className={`conj-row ${r.same ? "same" : ""} ${playing === n ? "playing" : ""}`}
-                  aria-current={current === n} aria-label={`${r.say}, écouter`}
+                  aria-current={current === n}
                   onClick={() => sayRow(n)} onKeyDown={e => onKey(e, n)}>
-            <span className="cw">{r.written}</span>
-            <span className="ci">/{r.spoken}/</span>
+            {/* screen readers get r.say ("je vais"): the coloured spans would be read as "jevais" */}
+            <span className="cw" aria-hidden="true">{r.written}</span>
+            <span className="ci" aria-hidden="true">/{r.spoken}/</span>
             <span className="spk" aria-hidden="true">🔊</span>
+            <span className="sr">{`${r.say}, écouter`}</span>
           </button>
         ))}
       </div>

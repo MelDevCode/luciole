@@ -28,11 +28,12 @@ export default function WordChip({ ex, audio = {}, compact = false }) {
   }
 
   return (
-    <button type="button" onClick={play} aria-label={`Écouter ${word}`}
+    <button type="button" onClick={play}
             className={`${styles.chip} ${compact ? styles.compact : ""} ${playing ? styles.playing : ""}`}>
       <span className={styles.w}><Highlighted word={ex.w} /></span>
-      <Ipa text={ex.ipa} className={styles.ipa} />
-      {!compact && ex.en && <span className={styles.en}>{ex.en}</span>}
+      <Ipa text={ex.ipa} className={styles.ipa} decorative />
+      {!compact && ex.en && <><span className="sr">, </span><span className={styles.en} lang="en">{ex.en}</span></>}
+      <span className="sr">, écouter</span>
     </button>
   );
 }
