@@ -58,7 +58,10 @@
   font: inherit; font-weight: 600; color: var(--btn-t); cursor: pointer; border: 0; border-radius: 14px; padding: 9px 18px;
   background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow);
 }
-.reviewRow { margin-top: 10px; display: flex; justify-content: center; }
+.reviewRow { margin-top: 10px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.resetBtn { font: inherit; font-size: var(--fs-xs); color: var(--soft); background: transparent; border: 0; padding: 4px 6px; cursor: pointer; text-decoration: underline; }
+.resetBtn:hover, .resetBtn:focus-visible { color: var(--text); }
+.resetAsk { font-size: var(--fs-xs); color: var(--soft); display: inline-flex; align-items: center; gap: 4px; }
 .ghost {
   font: inherit; color: var(--text); cursor: pointer; background: var(--surface-2);
   border: 1.5px solid var(--edge); border-radius: 14px; padding: 6px 14px;

@@ -2,20 +2,55 @@
 /* The word's panel (side drawer on desktop, bottom sheet on phones):
    word, IPA, sound, meaning, sentence in context, "Je sais / À revoir",
    a personal note, add to a list. Above the word: Écouter · Conjuguer · Dictionnaire.
+   Opened from one of my lists (listId), the translation can be added or changed.
    ← → go to the previous / next word, Esc closes.                         */
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Ipa from "@/components/Ipa";
 import AddToList from "@/components/AddToList";
 import { GENDER, typeClass } from "@/lib/dictionnaire/format";
 import { playWord } from "@/lib/audio";
+import { markHeard } from "@/lib/heard";
 import { sayText, audioUrl, iconSrc, itemKey, conjHref } from "@/lib/vocab/items";
-import { useStatus, useNotes } from "@/lib/vocab/useVocab";
+import { useStatus, useNotes, useLists } from "@/lib/vocab/useVocab";
 import s from "./vocabulaire.module.css";
 import p from "./panel.module.css";
 
-export default function WordPanel({ item, onClose, onPrev, onNext }) {
+/* The translation of an item in one of my lists: shown, added or changed */
+function Translation({ item, listId }) {
+  const { setTranslation } = useLists();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(item.en || "");
+
+  const start = () => { setDraft(item.en || ""); setEditing(true); };
+  const save = () => { setTranslation(listId, itemKey(item), draft); setEditing(false); };
+
+  if (editing) {
+    return (
+      <form className={p.enForm} onSubmit={e => { e.preventDefault(); save(); }}>
+        <label className={s.noteLabel} htmlFor="en">Traduction</label>
+        <input id="en" className={p.enInput} value={draft} maxLength={300} autoFocus
+               placeholder="I don't know." onChange={e => setDraft(e.target.value)}
+               onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); setEditing(false); } }} />
+        <div className={p.enActions}>
+          <button type="submit" className={`${p.btn} ${p.listen}`}>Enregistrer</button>
+          <button type="button" className={p.enCancel} onClick={() => setEditing(false)}>Annuler</button>
+        </div>
+      </form>
+    );
+  }
+  return item.en ? (
+    <p className={`${s.panelEn} ${p.enRow}`}>
+      <span>{item.en}</span>
+      <button type="button" className={p.enEdit} onClick={start} aria-label="Modifier la traduction" title="Modifier la traduction">✎</button>
+    </p>
+  ) : (
+    <button type="button" className={p.enAdd} onClick={start}>＋ Ajouter une traduction</button>
+  );
+}
+
+export default function WordPanel({ item, listId, onClose, onPrev, onNext }) {
   const [status, setStatus] = useStatus();
   const [notes, setNote] = useNotes();
   const key = itemKey(item);
@@ -45,10 +80,10 @@ export default function WordPanel({ item, onClose, onPrev, onNext }) {
 
       {src && <Image className={s.panelPic} src={src} width={150} height={150} alt="" />}
       <div className={p.actions}>
-        <button type="button" className={`${p.btn} ${p.listen}`} onClick={() => playWord(sayText(item), audioUrl(item))}
+        <button type="button" className={`${p.btn} ${p.listen}`} onClick={() => { markHeard(item.fr); playWord(sayText(item), audioUrl(item)); }}
                 title={audioUrl(item) ? "Enregistrement d'une voix native" : "Voix du navigateur"}>🔊 Écouter</button>
         {item.conj && <Link className={`${p.btn} ${p.conj}`} href={conjHref(item)}>📖 Conjuguer</Link>}
-        <Link className={`${p.btn} ${p.dict}`} href={`/dictionnaire?q=${encodeURIComponent(item.base)}`}>🔎 Dictionnaire</Link>
+        <Link className={`${p.btn} ${p.dict}`} href={`/dictionnaire?q=${encodeURIComponent(item.base || item.fr)}`}>🔎 Dictionnaire</Link>
       </div>
       <h2 className={s.panelWord}>{item.fr}</h2>
       {item.ipa && <p className={`${s.panelIpa} ${p.ipa}`}><Ipa text={item.ipa} /></p>}
@@ -58,7 +93,7 @@ export default function WordPanel({ item, onClose, onPrev, onNext }) {
         {item.g && GENDER[item.g] && <span className={`tag ${item.g[0]}`}>{GENDER[item.g]}</span>}
         {item.from === "dictionnaire" && <span className="tag info">du dictionnaire</span>}
       </div>
-      <p className={s.panelEn}>{item.en}</p>
+      {listId ? <Translation item={item} listId={listId} /> : <p className={s.panelEn}>{item.en}</p>}
 
       {item.ex ? (
         <div className={s.sentence}>

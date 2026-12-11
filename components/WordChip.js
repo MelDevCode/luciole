@@ -5,6 +5,8 @@
 import { useState } from "react";
 import { playWord } from "@/lib/audio";
 import Ipa from "./Ipa";
+import HeardMark from "./HeardMark";
+import { markHeard } from "@/lib/heard";
 import styles from "./WordChip.module.css";
 
 export const plainWord = w => w.replace(/\*/g, "");
@@ -22,6 +24,7 @@ export default function WordChip({ ex, audio = {}, compact = false }) {
 
   async function play() {
     setPlaying(true);
+    markHeard(word);
     // "grand · grande" → read both, with a pause
     await playWord(word.replace(/ [·|] /g, ", "), audio[word]);   // "et | un" → a pause, no liaison
     setPlaying(false);
@@ -30,7 +33,7 @@ export default function WordChip({ ex, audio = {}, compact = false }) {
   return (
     <button type="button" onClick={play}
             className={`${styles.chip} ${compact ? styles.compact : ""} ${playing ? styles.playing : ""}`}>
-      <span className={styles.w}><Highlighted word={ex.w} /></span>
+      <span className={styles.w}><Highlighted word={ex.w} /><HeardMark word={word} /></span>
       <Ipa text={ex.ipa} className={styles.ipa} decorative />
       {!compact && ex.en && <><span className="sr">, </span><span className={styles.en} lang="en">{ex.en}</span></>}
       <span className="sr">, écouter</span>

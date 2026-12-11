@@ -834,6 +834,7 @@ body {
 .tile:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 .tile b { display: block; font-size: 21px; font-weight: 700; }
 .tile small { display: block; font-size: var(--fs-sm); color: var(--soft); margin-top: 2px; }
+.heard { display: inline-block; margin-left: 6px; font-size: var(--fs-xs); line-height: 1; color: var(--warm-t, var(--warm)); opacity: .85; }   /* déjà écouté ♪ */
 .tile small .enc { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }   /* .lz is global */
 .soon {
   display: inline-block; font-size: var(--fs-xs); font-weight: 500;

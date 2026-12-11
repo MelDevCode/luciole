@@ -8,6 +8,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import Ipa from "@/components/Ipa";
 import { playWord } from "@/lib/audio";
+import { markHeard } from "@/lib/heard";
+import HeardMark from "@/components/HeardMark";
 import { sayText, audioUrl, iconSrc } from "@/lib/vocab/items";
 import s from "./vocabulaire.module.css";
 import panel from "./panel.module.css";
@@ -36,7 +38,7 @@ export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways
   return (
     <div className={s.cardWrap}>
       <button type="button" className={`${s.card} ${ipaAlways ? s.ipaOn : ""}`} onClick={() => onOpen(item)} {...hover}
-              aria-label={`${item.fr}, ${item.en}`}>
+              aria-label={item.en ? `${item.fr}, ${item.en}` : item.fr}>
         <span className={s.pic}>
           {src ? <Image src={src} width={112} height={112} alt="" loading={eager ? "eager" : "lazy"} />
                : <span className={s.placeholder} title="Image à venir" aria-hidden="true">✦</span>}
@@ -44,6 +46,7 @@ export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways
         <span className={s.cardFr}>{item.fr}</span>
         <span className={`${s.cardIpa} ${panel.ipa}`}><Ipa text={item.ipa} /></span>
         <Status value={status} />
+        <HeardMark word={item.fr} className={s.heardCard} />
       </button>
       {onRemove && <button type="button" className={s.remove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
     </div>
@@ -55,11 +58,11 @@ export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways 
   return (
     <li className={`${s.row} ${ipaAlways ? s.ipaOn : ""}`}>
       <button type="button" className={s.rowMain} onClick={() => onOpen(item)} {...hover}>
-        <span className={s.rowFr}>{item.fr}<Status value={status} /></span>
+        <span className={s.rowFr}>{item.fr}<Status value={status} /><HeardMark word={item.fr} /></span>
         <span className={`${s.rowIpa} ${panel.ipa}`}><Ipa text={item.ipa} /></span>
         <span className={s.rowEn}>{item.en}</span>
       </button>
-      <button type="button" className={s.rowPlay} onClick={() => playWord(sayText(item), audioUrl(item))} aria-label={`Écouter ${item.fr}`}>🔊</button>
+      <button type="button" className={s.rowPlay} onClick={() => { markHeard(item.fr); playWord(sayText(item), audioUrl(item)); }} aria-label={`Écouter ${item.fr}`}>🔊</button>
       {onRemove && <button type="button" className={s.rowRemove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
     </li>
   );

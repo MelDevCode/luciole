@@ -233,7 +233,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
       </section>
 
       {open && (
-        <WordPanel key={itemKey(open)} item={open} onClose={() => setOpenKey(null)}
+        <WordPanel key={itemKey(open)} item={open} listId={list?.id} onClose={() => setOpenKey(null)}
                    onPrev={openIndex > 0 ? () => setOpenKey(itemKey(words[openIndex - 1])) : null}
                    onNext={openIndex < words.length - 1 ? () => setOpenKey(itemKey(words[openIndex + 1])) : null} />
       )}

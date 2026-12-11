@@ -2,8 +2,11 @@
 /* Paires minimales: listen, then pick the word you heard.
    - choose which contrasts to practise (chips)
    - after each answer, both words can be replayed to compare
-   - mistakes are remembered: "Réviser mes erreurs" practises only those      */
-import { useRef, useState } from "react";
+   - mistakes are remembered: "Réviser mes erreurs" practises only those
+   - scores per contrast and the mistakes are saved in this browser
+     (localStorage "luciole.paires"), so they're still there next time       */
+import { useMemo, useRef, useState } from "react";
+import { useStored } from "@/lib/useStored";
 import { CONTRASTS, contrastById } from "@/lib/phonetics/paires";
 import { RULES_AUDIO } from "@/lib/phonetics/audio";
 import { playWord } from "@/lib/audio";
@@ -24,9 +27,14 @@ export default function Quiz() {
   const [chosen, setChosen] = useState(() => CONTRASTS.map(c => c.id));   // contrasts selected
   const [q, setQ] = useState(null);           // { cid, si, answer }
   const [picked, setPicked] = useState(null); // index clicked
-  const [score, setScore] = useState({ ok: 0, total: 0 });
-  const [byContrast, setByContrast] = useState({});   // cid → { ok, total }
-  const [missed, setMissed] = useState([]);   // keys of sets answered wrong
+  const [score, setScore] = useState({ ok: 0, total: 0 });   // this session
+  // saved: { by: { cid: { ok, total } }, missed: ["cid:si", …] }
+  const [savedRaw, setSavedRaw] = useStored("luciole.paires", "{}");
+  const saved = useMemo(() => { try { return JSON.parse(savedRaw); } catch { return {}; } }, [savedRaw]);
+  const byContrast = saved.by ?? {};
+  const missed = useMemo(() => saved.missed ?? [], [saved]);
+  const save = next => setSavedRaw(JSON.stringify({ by: byContrast, missed, ...next }));
+  const [confirmReset, setConfirmReset] = useState(false);
   const [review, setReview] = useState(false);
   const [playing, setPlaying] = useState(null);
   const last = useRef(null);
@@ -57,8 +65,11 @@ export default function Quiz() {
     const ok = i === q.answer;
     const k = key(q.cid, q.si);
     setScore(s => ({ ok: s.ok + ok, total: s.total + 1 }));
-    setByContrast(b => ({ ...b, [q.cid]: { ok: (b[q.cid]?.ok ?? 0) + ok, total: (b[q.cid]?.total ?? 0) + 1 } }));
-    setMissed(m => ok ? (review ? m.filter(x => x !== k) : m) : (m.includes(k) ? m : [...m, k]));
+    const b = byContrast[q.cid];
+    save({
+      by: { ...byContrast, [q.cid]: { ok: (b?.ok ?? 0) + ok, total: (b?.total ?? 0) + 1 } },
+      missed: ok ? (review ? missed.filter(x => x !== k) : missed) : (missed.includes(k) ? missed : [...missed, k]),
+    });
   }
 
   function toggleContrast(id) {
@@ -85,7 +96,7 @@ export default function Quiz() {
             <button key={c.id} type="button" aria-pressed={chosen.includes(c.id)} onClick={() => toggleContrast(c.id)}
                     className={styles.chip} title={c.hint} disabled={review}>
               <span className={styles.chipIpa}>{c.label}</span>
-              {st && <small>{st.ok}/{st.total}</small>}
+              {st && <small title={`Réussi ${st.ok} fois sur ${st.total}`}>{Math.round((st.ok / st.total) * 100)} %</small>}
             </button>
           );
         })}
@@ -145,6 +156,12 @@ export default function Quiz() {
               ↺ Réviser mes erreurs{missed.length ? ` (${missed.length})` : ""}
             </button>
           : <button type="button" className={styles.ghost} onClick={() => startReview(false)}>← Retour à tous les sons</button>}
+        {!review && Object.keys(byContrast).length > 0 && (confirmReset
+          ? <span className={styles.resetAsk}>Effacer tous les scores ?
+              <button type="button" className={styles.resetBtn} onClick={() => { setSavedRaw("{}"); setScore({ ok: 0, total: 0 }); setConfirmReset(false); }}>Oui, effacer</button>
+              <button type="button" className={styles.resetBtn} onClick={() => setConfirmReset(false)}>Non</button>
+            </span>
+          : <button type="button" className={styles.resetBtn} onClick={() => setConfirmReset(true)}>Effacer mes scores</button>)}
       </div>
     </div>
   );

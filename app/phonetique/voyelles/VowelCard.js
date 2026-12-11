@@ -5,6 +5,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { playWord, stopAll } from "@/lib/audio";
+import { markHeard } from "@/lib/heard";
+import HeardMark from "@/components/HeardMark";
 import { VOWEL_AUDIO } from "@/lib/vowels";
 import styles from "./voyelles.module.css";
 
@@ -37,6 +39,7 @@ export default function VowelCard({ d }) {
   async function playOne(i) {
     const id = ++run.current;
     setPlaying(i);
+    markHeard(plain(d.ex[i]));
     await playWord(plain(d.ex[i]), VOWEL_AUDIO[plain(d.ex[i])]);
     if (run.current === id) setPlaying(null);
   }
@@ -46,6 +49,7 @@ export default function VowelCard({ d }) {
     if (allOn) { stopAll(); setPlaying(null); return; }        // second click on 🔊 = stop
     for (let i = 0; i < d.ex.length; i++) {
       setPlaying({ all: true, i });
+      markHeard(plain(d.ex[i]));
       await playWord(plain(d.ex[i]), VOWEL_AUDIO[plain(d.ex[i])]);
       if (run.current !== id) return;                          // something else started: stop here
     }
@@ -81,7 +85,7 @@ export default function VowelCard({ d }) {
           return (
             <button key={w} type="button" className={`${styles.vword} ${on ? styles.playing : ""}`}
                     onClick={() => playOne(i)} aria-label={`Écouter ${plain(w)}`}>
-              <Highlighted word={w} />
+              <Highlighted word={w} /><HeardMark word={plain(w)} />
             </button>
           );
         })}

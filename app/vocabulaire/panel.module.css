@@ -17,3 +17,26 @@
 /* IPA: liaison ‿ in cyan, enchaînement ⁀ in pink, always visible */
 .ipa :global(.lz)  { color: var(--lz-c, #7FE8F7); font-weight: 700; text-shadow: var(--lz-shadow, 0 0 8px #7FE8F7); }
 .ipa :global(.enc) { color: var(--enc-c, #FF8AC9); font-weight: 700; text-shadow: var(--enc-shadow, 0 0 8px #FF8AC9); }
+
+/* Translation of an item in my lists: add / change */
+.enRow { display: flex; align-items: baseline; gap: 8px; }
+.enEdit {
+  font: inherit; font-size: var(--fs-sm); line-height: 1; color: var(--soft); cursor: pointer;
+  background: transparent; border: 1.5px solid var(--edge); border-radius: 10px; padding: 4px 8px;
+}
+.enEdit:hover, .enEdit:focus-visible { color: var(--text); border-color: var(--btn); }
+.enAdd {
+  display: block; margin-top: 10px; font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--accent); cursor: pointer;
+  background: transparent; border: 1.5px dashed var(--edge); border-radius: 12px; padding: 8px 12px;
+}
+.enAdd:hover, .enAdd:focus-visible { border-color: var(--btn); }
+.enForm { margin-top: 6px; }
+.enForm label { margin-top: 6px; }
+.enInput {
+  width: 100%; margin-top: 4px; font: inherit; font-size: var(--fs-base); color: var(--text);
+  background: var(--surface-2); border: 2px solid var(--edge); border-radius: 12px; padding: 8px 10px;
+}
+.enInput:focus { outline: none; border-color: var(--btn); }
+.enActions { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.enActions .btn { padding: 7px 16px; }
+.enCancel { font: inherit; font-size: var(--fs-xs); color: var(--soft); background: transparent; border: 0; cursor: pointer; text-decoration: underline; }
