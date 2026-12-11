@@ -228,7 +228,7 @@ body {
   width: 100%;                /* in body's flex column, keeps the full width up to max-width */
   max-width: 680px;
   margin: 0 auto;
-  padding: clamp(36px, 8vh, 80px) 16px 48px;
+  padding: clamp(20px, 5vh, 64px) 16px 48px;   /* space above the menu: 5% of the window height, 20–64px */
 }
 
 /* Visually hidden but read by screen readers */
