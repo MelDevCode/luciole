@@ -16,7 +16,7 @@
 .side::-webkit-scrollbar-track { background: transparent; }
 .side::-webkit-scrollbar-thumb { background: rgba(167, 139, 255, .35); border-radius: 6px; }
 .side::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 255, .6); }
-.sideTitle { margin: 10px 8px 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
+.sideTitle { margin: 10px 8px 4px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--glow); }
 .sideTitle:first-child { margin-top: 2px; }
 
 /* level selector (A1 … C2): levels without units yet are dimmed ("bientôt") */
@@ -41,11 +41,11 @@
 .sideItem img { flex: none; border-radius: 50%; }
 .sideItem span { display: flex; flex-direction: column; min-width: 0; }
 .sideItem b { font-size: 14px; font-weight: 700; }
-.sideItem small { font-size: 12px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sideItem small { font-size: var(--fs-xs); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* "Les nombres" placeholder icon: a glowing badge in the style of the painted icons */
 .numBadge {
   flex: none; display: grid !important; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-  font-family: var(--font-fredoka), var(--font-zen); font-weight: 700; font-size: 13px; letter-spacing: -.02em;
+  font-family: var(--font-fredoka), var(--font-zen); font-weight: 700; font-size: var(--fs-xs); letter-spacing: -.02em;
   color: #ffd9a8; text-shadow: 0 0 8px rgba(255, 194, 122, .8);
   background: radial-gradient(circle at 50% 40%, #5b3fc4, #2a1f78 70%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 0 12px rgba(142, 108, 240, .45);
@@ -64,7 +64,7 @@
 /* ---------- header and toolbar ---------- */
 .head { display: flex; align-items: center; gap: 16px; }
 .headIcon { flex: none; border-radius: 50%; box-shadow: 0 0 24px rgba(167, 139, 255, .35); }
-.kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warm-t); }
+.kicker { margin: 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warm-t); }
 .title { margin: 2px 0; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; }
 .renameInput { font-size: 22px; font-weight: 700; margin: 4px 0; }
 .count { margin: 0; font-size: 14px; color: var(--soft); }
@@ -147,8 +147,8 @@
 }
 .addSugg button { width: 100%; display: flex; align-items: baseline; gap: 8px; font: inherit; color: var(--text); text-align: left; background: transparent; border: 0; border-radius: 10px; padding: 7px 8px; cursor: pointer; }
 .addSugg button:hover, .addSugg button:focus-visible { background: var(--hover); outline: none; }
-.badge { flex: none; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--edge); }
-.sDetail { font-size: 13px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { flex: none; font-size: var(--fs-xs); font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--edge); }
+.sDetail { font-size: var(--fs-sm); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .addChoices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: var(--soft); }
 .addChoices small { color: var(--soft); }
 
@@ -169,10 +169,10 @@
 .panelEn { margin: 10px 0 0; font-size: 16px; }
 .sentence { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--note-bg); }
 .sentenceFr { display: block; font: inherit; font-size: 17px; font-weight: 600; color: var(--text); text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; }
-.sentenceFr .spk { font-size: 13px; opacity: .7; }
+.sentenceFr .spk { font-size: var(--fs-xs); opacity: .7; }
 .sentenceIpa { margin: 6px 0 0; font-family: var(--font-ipa); font-size: 16px; color: var(--soft); }
 .sentenceEn { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
-.src { margin: 8px 0 0; font-size: 12px; color: var(--warm-t); }
+.src { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--warm-t); }
 .noSentence { margin-top: 16px; font-size: 14px; color: var(--soft); font-style: italic; }
 .statusRow { display: flex; gap: 8px; margin-top: 16px; }
 .stBtn {
@@ -182,7 +182,7 @@
 .stBtn[aria-pressed="true"]:first-child { border-color: var(--green-d); color: var(--green); }
 .stBtn[aria-pressed="true"] { border-color: var(--warm); color: var(--warm-t); }
 .flashActions .stBtn[aria-pressed="true"]:last-of-type, .statusRow .stBtn[aria-pressed="true"]:first-child { border-color: var(--green-d); color: var(--green); }
-.noteLabel { display: block; margin-top: 16px; font-size: 13px; color: var(--soft); }
+.noteLabel { display: block; margin-top: 16px; font-size: var(--fs-sm); color: var(--soft); }
 .note {
   width: 100%; margin-top: 4px; font: inherit; font-size: 14px; color: var(--text); resize: vertical;
   background: var(--surface-2); border: 2px solid var(--edge); border-radius: 12px; padding: 8px 10px;
@@ -234,7 +234,7 @@
 .flashEx { margin-top: 8px; font-size: 15px; color: var(--band-t); font-family: inherit; }
 .flashEx :global(span) { font-family: var(--font-ipa); color: var(--soft); }
 .flashEx .exFr { font-family: inherit; color: var(--band-t); }
-.flipHint { font-size: 12px; color: var(--soft); }
+.flipHint { font-size: var(--fs-sm); color: var(--soft); }
 .flashActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
 
 /* ---------- tablet and phone ---------- */
@@ -257,7 +257,7 @@
   .cardFr { font-size: 14px; }
   .rowMain { grid-template-columns: 1fr; gap: 2px; }
   .rowIpa { visibility: visible; }
-  .cardIpa { visibility: visible; font-size: 13px; }
+  .cardIpa { visibility: visible; font-size: var(--fs-xs); }
   .choicePics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .headIcon { width: 52px; height: 52px; }
 }

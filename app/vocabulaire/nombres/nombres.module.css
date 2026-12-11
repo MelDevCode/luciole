@@ -12,7 +12,7 @@
 .search input:focus { outline: none; border-color: var(--btn); }
 .search button { font: inherit; font-weight: 700; color: var(--text); background: var(--btn); border: 0; border-radius: 18px; padding: 0 20px; box-shadow: 0 4px 0 var(--btn-d); cursor: pointer; }
 .search button:active { transform: translateY(4px); box-shadow: none; }
-.error { position: absolute; top: 100%; left: 8px; margin: 6px 0 0; font-size: 13px; color: var(--pink); }
+.error { position: absolute; top: 100%; left: 8px; margin: 6px 0 0; font-size: var(--fs-sm); color: var(--pink); }
 .contexts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .smallBtn {
   font: inherit; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer;

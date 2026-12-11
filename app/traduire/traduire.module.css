@@ -1,12 +1,12 @@
 /* Traduire. Uses the Heure bleue variables from globals.css. */
 .wrap { display: grid; gap: 18px; }
-.small { font-size: 13px; color: var(--soft); }
+.small { font-size: var(--fs-sm); color: var(--soft); }
 .h2 { margin: 0 0 4px; font-size: 20px; }
 
 
 /* ---------- credit meter ---------- */
 .credit { display: grid; gap: 6px; }
-.creditTop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+.creditTop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--fs-sm); color: var(--soft); }
 .creditTop strong { color: var(--text); }
 .bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .bar span { display: block; height: 100%; border-radius: inherit;
@@ -32,7 +32,7 @@
 /* segmented control (formality, view) */
 .seg { display: inline-flex; padding: 3px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--edge); margin-left: auto; }
 .seg button {
-  font: inherit; font-size: 13px; font-weight: 700; color: var(--soft); cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); font-weight: 700; color: var(--soft); cursor: pointer;
   padding: 6px 14px; border: 0; border-radius: 99px; background: transparent;
 }
 .seg button.on { background: var(--btn); color: var(--btn-t); box-shadow: 0 0 12px var(--btn-glow); }
@@ -47,10 +47,10 @@
 .input:focus { outline: none; border-color: var(--btn); box-shadow: 0 0 0 4px var(--ring); }
 .ctx { font-size: 14px; }
 .ctxToggle {
-  align-self: flex-start; font: inherit; font-size: 13px; color: var(--accent); cursor: pointer;
+  align-self: flex-start; font: inherit; font-size: var(--fs-xs); color: var(--accent); cursor: pointer;
   border: 0; background: none; padding: 2px 0;
 }
-.free { margin-left: 4px; padding: 1px 7px; border-radius: 99px; font-size: 12px; background: rgba(126, 224, 161, .14); color: var(--green); }
+.free { margin-left: 4px; padding: 1px 7px; border-radius: 99px; font-size: var(--fs-xs); background: rgba(126, 224, 161, .14); color: var(--green); }
 
 .cost { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; margin-top: auto; }
 .okHit { color: var(--green); }
@@ -69,11 +69,11 @@
 .result { margin: 0; font-size: 17px; line-height: 1.7; white-space: pre-wrap; }
 .miss { margin: 0; color: var(--reg-t); font-size: 14px; }
 .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
-.badge { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--tag-pos); color: var(--tag-pos-t); }
+.badge { font-size: var(--fs-xs); font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--tag-pos); color: var(--tag-pos-t); }
 .badgeHit { background: rgba(126, 224, 161, .14); color: var(--green); }
 .actions { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ghost {
-  font: inherit; font-size: 13px; color: var(--band-t); cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); color: var(--band-t); cursor: pointer;
   padding: 6px 12px; border-radius: 99px; border: 1px solid var(--edge); background: transparent;
 }
 .ghost:hover { background: var(--surface-2); }
@@ -88,15 +88,15 @@
 .alignHead .seg { margin-left: 0; }
 
 .colHead, .rowsCote .row { display: grid; grid-template-columns: 28px 1fr 1fr 118px; gap: 10px; align-items: start; }
-.colHead { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); padding: 0 8px 6px; }
+.colHead { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); padding: 0 8px 6px; }
 
 .rowsCote, .rowsBi { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .row { padding: 8px; border-radius: 16px; background: var(--hover); border: 1px solid transparent; }
 .row:hover { border-color: var(--edge); }
 .row.lonely { border-color: rgba(255, 138, 201, .35); background: rgba(255, 138, 201, .05); }
-.num { font-size: 12px; font-weight: 700; color: var(--soft); padding-top: 9px; text-align: center; }
+.num { font-size: var(--fs-xs); font-weight: 700; color: var(--soft); padding-top: 9px; text-align: center; }
 .rowEnd { display: flex; justify-content: flex-end; padding-top: 4px; }
-.flag { font-size: 12px; font-weight: 700; color: var(--tag-f-t); padding: 3px 10px; border-radius: 99px; background: var(--tag-f); }
+.flag { font-size: var(--fs-xs); font-weight: 700; color: var(--tag-f-t); padding: 3px 10px; border-radius: 99px; background: var(--tag-f); }
 
 .cell { padding: 6px 10px; border-radius: 12px; min-width: 0; }
 .cell p { margin: 0; line-height: 1.6; }
@@ -106,7 +106,7 @@
 .row:hover .tools, .row:focus-within .tools, .cutting .tools { display: flex; }
 @media (hover: none) { .tools { display: flex; } }
 .tool {
-  font: inherit; font-size: 12px; color: var(--soft); cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); color: var(--soft); cursor: pointer;
   padding: 2px 8px; border-radius: 8px; border: 1px solid transparent; background: var(--surface-2);
 }
 .tool:hover { color: var(--text); border-color: var(--edge); }
@@ -135,7 +135,7 @@
 /* "Retraduire" confirmation, corrected segments */
 .confirm { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   margin-top: 10px; padding: 10px 12px; border-radius: 14px; font-size: 14px; background: var(--note-bg); color: var(--reg-t); }
-.editedTag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--band); color: var(--band-t); }
+.editedTag { font-size: var(--fs-xs); font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--band); color: var(--band-t); }
 .rowEnd { flex-direction: column; align-items: flex-end; gap: 6px; }
 .unsaved { color: var(--warm-t); font-weight: 700; }
 .editBox { font-size: 15px; padding: 8px 10px; border-radius: 12px; }
@@ -149,11 +149,11 @@
   padding: 10px 14px; border-radius: 14px; border: 1px solid var(--edge); background: var(--surface-2);
 }
 .histBtn:hover { border-color: var(--accent); }
-.histPair { font-size: 12px; font-weight: 700; color: var(--glow); }
+.histPair { font-size: var(--fs-xs); font-weight: 700; color: var(--glow); }
 .histText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
-.histMeta { font-size: 12px; color: var(--soft); white-space: nowrap; }
+.histMeta { font-size: var(--fs-xs); color: var(--soft); white-space: nowrap; }
 .histDel {
-  flex: none; min-width: 40px; font: inherit; font-size: 12px; color: var(--soft); cursor: pointer;
+  flex: none; min-width: 40px; font: inherit; font-size: var(--fs-xs); color: var(--soft); cursor: pointer;
   border-radius: 14px; border: 1px solid transparent; background: transparent; padding: 0 10px;
 }
 .histDel:hover, .histDel:focus-visible { color: var(--pink); border-color: rgba(255, 138, 201, .35); }

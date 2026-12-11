@@ -19,7 +19,7 @@
   background: var(--band); color: var(--band-t);
   padding: 6px 18px; border-radius: 999px;
 }
-.vTitle small { font-weight: 500; font-size: 15px; }
+.vTitle small { font-weight: 500; font-size: var(--fs-sm); }
 .vTip {
   margin: 4px 0 16px;
   font-size: 15px;
@@ -41,7 +41,7 @@
   background: var(--surface-2); border: 2px solid var(--edge); border-radius: 14px;
   padding: 8px;
 }
-.gh small { font-weight: 500; color: var(--soft); }
+.gh small { font-weight: 500; font-size: var(--fs-xs); color: var(--soft); }
 .gh.corner { background: none; border: 0; }
 .gh.mid { background: var(--note-bg); border-color: var(--c2d); }
 .rh {
@@ -93,7 +93,7 @@
 .vbadges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .vbadge {
   display: inline-flex; align-items: center;
-  font-size: 12.5px; font-weight: 600;
+  font-size: var(--fs-xs); font-weight: 600;
   background: var(--neutral); color: var(--band-t);
   padding: 3px 9px; border-radius: 10px;
 }
@@ -103,7 +103,7 @@
 .vLegend .dots { vertical-align: middle; margin-right: 4px; }
 
 .vdesc { margin: 0; font-size: 15px; font-weight: 500; }
-.vspell { margin: 0; font-size: 13px; color: var(--soft); }
+.vspell { margin: 0; font-size: var(--fs-sm); color: var(--soft); }
 .vex { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .vword {
   font: inherit; font-size: 17px; font-weight: 500;
@@ -116,7 +116,7 @@
 .vword.playing .hl { color: var(--btn-t); }
 .vnote {
   margin: 4px 0 0;
-  font-size: 13px; line-height: 1.35; text-align: left;
+  font-size: var(--fs-sm); line-height: 1.35; text-align: left;
   background: var(--note-bg); border-radius: 12px;
   padding: 8px 10px;
 }

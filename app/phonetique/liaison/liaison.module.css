@@ -2,7 +2,7 @@
 .lede { margin: 4px 0 0; color: var(--soft); }
 .h2 { margin: 0; font-size: 20px; }
 .h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
-.small { margin: 0 0 6px; font-size: 13.5px; color: var(--soft); line-height: 1.4; }
+.small { margin: 0 0 6px; font-size: var(--fs-sm); color: var(--soft); line-height: 1.4; }
 .ex { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 
 /* ---------- 1. the three lights ---------- */
@@ -13,11 +13,11 @@
   box-shadow: inset 0 3px 0 var(--lt);
 }
 .lightTitle { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 18px; }
-.lightTitle small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--soft); }
+.lightTitle small { margin-left: auto; font-size: var(--fs-xs); font-weight: 500; color: var(--soft); }
 .bulb { width: 14px; height: 14px; border-radius: 50%; background: var(--lt); box-shadow: 0 0 12px var(--lt); flex: none; }
 .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .rules li { display: grid; gap: 4px; }
-.ruleText { font-size: 13.5px; }
+.ruleText { font-size: var(--fs-sm); }
 
 /* ---------- 2. sound changes · enchaînement · élision ---------- */
 .extras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; margin-top: 12px; }
@@ -25,7 +25,7 @@
 .extra { padding: 12px 14px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--edge); backdrop-filter: blur(10px); }
 .changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .changes li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.changes small { color: var(--soft); font-size: 12px; }
+.changes small { color: var(--soft); font-size: var(--fs-xs); }
 .arrow { min-width: 88px; font-size: 15px; }
 .arrow b { font-weight: 700; }
 .to { font-family: var(--font-ipa); color: var(--glow); font-weight: 700; }
@@ -39,7 +39,7 @@
   box-shadow: 0 0 30px rgba(127, 232, 247, .08);
 }
 .labHead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.labHint { margin: 0; font-size: 13.5px; color: var(--soft); }
+.labHint { margin: 0; font-size: var(--fs-sm); color: var(--soft); }
 .nav { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
 .nav button, .ghost {
   font: inherit; color: var(--text); cursor: pointer; background: var(--surface-2);
@@ -85,7 +85,7 @@
   background: var(--btn-grad); box-shadow: 0 0 16px var(--btn-glow);
 }
 .play:disabled { opacity: .6; cursor: default; }
-.legend { margin: 10px 0 0; font-size: 12.5px; color: var(--soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.legend { margin: 10px 0 0; font-size: var(--fs-sm); color: var(--soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .lgOblig { background: #9FE6A0; }
 .lgFacult { background: var(--warm); }

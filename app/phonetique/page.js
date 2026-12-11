@@ -44,6 +44,14 @@ function Tile({ t, featured = false }) {
     : <div className={cls} aria-disabled="true">{inner}</div>;
 }
 
+/* Colours the liaison ‿ and enchaînement ⁀ marks in a tile's subtext */
+function withLinks(text) {
+  return text.split(/([‿⁀])/).map((part, i) =>
+    part === "‿" ? <span key={i} className="lz">‿</span>
+    : part === "⁀" ? <span key={i} className="enc">⁀</span>
+    : part);
+}
+
 function TopicContent({ t }) {
   return (
     <>
@@ -54,7 +62,7 @@ function TopicContent({ t }) {
       <span>
         {t.step && <em className="tile-step">{t.step}</em>}
         <b>{t.title}{!t.href && <span className="soon">bientôt</span>}</b>
-        <small>{t.text}</small>
+        <small>{withLinks(t.text)}</small>
       </span>
     </>
   );

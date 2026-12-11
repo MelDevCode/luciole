@@ -14,7 +14,7 @@
 .ipa { font-family: var(--font-ipa); font-size: 15px; color: var(--soft); }
 .ipa :global(.lz) { color: var(--lz-c); font-weight: 700; text-shadow: var(--lz-shadow); }
 .ipa :global(.enc) { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }
-.en { font-size: 12px; color: var(--soft); opacity: .85; }
+.en { font-size: var(--fs-xs); color: var(--soft); opacity: .85; }
 .playing { background: var(--btn); border-color: var(--btn); box-shadow: 0 0 18px rgba(142, 108, 240, .6); }
 .playing .hl, .playing .ipa, .playing .en { color: var(--btn-t); text-shadow: none; }
 

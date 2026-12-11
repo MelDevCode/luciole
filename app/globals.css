@@ -94,7 +94,7 @@
      Zen Maru Gothic has small lowercase letters (≈8% smaller than Arial),
      so body text is 17px: it reads like 16px in an ordinary font.          */
   --fs-xs:   .875rem;    /* 14px  smallest: badges, small labels, details */
-  --fs-sm:   .9375rem;   /* 15px  secondary text: notes, legends, captions */
+  --fs-sm:   1rem;       /* 16px  secondary text: notes, hints, legends, glosses */
   --fs-base: 1.0625rem;  /* 17px  body text, explanations */
   --fs-md:   1.25rem;    /* 20px  card titles, important words */
   --fs-lg:   1.5rem;     /* 24px  section headings, big symbols */
@@ -356,7 +356,7 @@ body {
 .senses li { margin: 3px 0; }
 .senses li::marker { color: var(--accent); font-weight: 600; }
 .reg-inline {
-  font-size: 12px; font-weight: 600;
+  font-size: var(--fs-xs); font-weight: 600;
   background: var(--reg-bg); color: var(--reg-t);
   padding: 1px 8px; border-radius: 8px;
 }
@@ -392,7 +392,7 @@ body {
 }
 .toggles { display: flex; gap: 6px; flex-wrap: wrap; }
 .tog {
-  font: inherit; font-size: 13px; font-weight: 600;
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
   color: var(--band-t); background: var(--surface-2);
   border: 0; border-radius: 12px;
   padding: 4px 10px;
@@ -411,7 +411,7 @@ body {
 }
 .conj-head {
   margin: 14px 16px 6px; padding: 0 14px;
-  font: 700 11px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  font: 700 var(--fs-xs)/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
   color: var(--soft);
 }
 .conj-rows { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
@@ -449,7 +449,7 @@ body {
 .conj-legend {
   display: flex; flex-wrap: wrap; gap: 14px;
   padding: 14px 16px 16px;
-  font-size: 13px; color: var(--soft);
+  font-size: var(--fs-xs); color: var(--soft);
 }
 .same-sw {
   display: inline-block; width: 14px; height: 14px; border-radius: 5px; vertical-align: -2px; margin-right: 4px;
@@ -526,7 +526,7 @@ body {
 }
 .clear:hover { opacity: 1; }
 
-.foot { margin-top: 40px; text-align: center; font-size: 13px; color: var(--soft); }
+.foot { margin-top: 40px; text-align: center; font-size: var(--fs-sm); color: var(--soft); }
 
 /* ---------- Modal ---------- */
 .modal {
@@ -602,7 +602,7 @@ body {
 
 /* ▶ Tout écouter */
 .play-all {
-  font: inherit; font-size: 13px; font-weight: 600;
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
   color: #fff; background: var(--btn-d);
   border: 0; border-radius: 12px;
   padding: 4px 10px; cursor: pointer;
@@ -808,10 +808,10 @@ body {
 .quote.show-en .q-fr-face { opacity: 0; }
 .quote.show-en .q-en-face { opacity: 1; }
 .quote-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-.quote-by { margin: 0; font-size: 13px; color: var(--soft); }
-.quote-hint { font-size: 12px; color: var(--soft); opacity: .8; }
+.quote-by { margin: 0; font-size: var(--fs-sm); color: var(--soft); }
+.quote-hint { font-size: var(--fs-xs); color: var(--soft); opacity: .8; }
 .refresh {
-  font: inherit; font-size: 13px; font-weight: 600;
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
   border: 0; border-radius: 12px; padding: 5px 12px; cursor: pointer;
   background: var(--band); color: var(--band-t); box-shadow: 0 0 0 1px var(--edge);
 }
@@ -833,9 +833,10 @@ body {
 .tile:active { transform: translateY(1px); }
 .tile:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 .tile b { display: block; font-size: 21px; font-weight: 700; }
-.tile small { display: block; font-size: 14px; color: var(--soft); margin-top: 2px; }
+.tile small { display: block; font-size: var(--fs-sm); color: var(--soft); margin-top: 2px; }
+.tile small .enc { color: var(--enc-c); font-weight: 700; text-shadow: var(--enc-shadow); }   /* .lz is global */
 .soon {
-  display: inline-block; font-size: 11px; font-weight: 500;
+  display: inline-block; font-size: var(--fs-xs); font-weight: 500;
   background: var(--surface-2); color: var(--soft);
   border-radius: 8px; padding: 1px 7px; margin-left: 6px; vertical-align: 3px;
 }
@@ -946,7 +947,7 @@ body {
   position: absolute; top: calc(100% + 10px); left: 50%; z-index: 30;
   transform: translate(-50%, -4px);
   white-space: nowrap; pointer-events: none;
-  font-size: 13px; font-weight: 500; color: var(--text);
+  font-size: var(--fs-xs); font-weight: 500; color: var(--text);
   background: var(--popover); backdrop-filter: blur(10px);
   border: 1.5px solid var(--edge); border-radius: 12px; padding: 5px 11px;
   box-shadow: 0 8px 20px var(--shadow-c), 0 0 16px rgba(167, 139, 255, .25);
@@ -1026,5 +1027,5 @@ body {
 
 /* Phonétique hub */
 .tile.featured { grid-column: 1 / -1; }
-.tile .tile-step { display: block; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+.tile .tile-step { display: block; font-style: normal; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
 .tile .tile-meli { width: 72px; max-width: 72px; height: auto; margin: 0; flex: none; }

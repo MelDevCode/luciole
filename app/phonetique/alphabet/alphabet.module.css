@@ -39,11 +39,11 @@
 }
 
 /* ---------- accents & symbols: 2 rows of 6, symbol and IPA side by side ---------- */
-.refTitle { margin: 10px 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+.refTitle { margin: 10px 0 6px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
 .refGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .compact { height: auto; min-height: 42px; border-radius: 14px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 4px 12px; }
 .compact .letter { font-size: 21px; min-width: 18px; text-align: center; }
-.compact .ipa { font-size: 13.5px; line-height: 1.15; text-align: left; }
+.compact .ipa { font-size: var(--fs-xs); line-height: 1.15; text-align: left; }
 
 /* ---------- tip line ---------- */
 .tip { margin: 10px 0 0; font-size: 14px; color: var(--soft); min-height: 21px; }   /* between the letters and the accents */
