@@ -26,6 +26,7 @@ export const SONS = [
   { href: "/phonetique/consonnes",        label: "Les consonnes" },
   { href: "/phonetique/lettre-au-son",    label: "De la lettre au son" },
   { href: "/phonetique/liaison",          label: "Liaison" },
+  { href: "/phonetique/ecrit-oral",       label: "Écrit et oral" },
   { href: "/phonetique/paires-minimales", label: "Paires minimales" },
 ];
 // Les mots: ?c=… views of /vocabulaire, plus Faux amis (its own page)

@@ -26,7 +26,9 @@ const TOPICS = [
     title: "De la lettre au son", text: "Groupes de lettres, accents, lettres muettes, consonnes finales" },
   { href: "/phonetique/liaison", color: "c-voc", icon: ICON("liaison"),
     title: "Liaison & enchaînement", text: "nous‿avons, il⁀est, l'ami" },
-  { href: "/phonetique/paires-minimales", color: "c-gram wide", icon: ICON("paires-minimales"),
+  { href: "/phonetique/ecrit-oral", color: "c-dict", icon: "/img/icons/app/voix.png",   // placeholder icon until the next Gemini sheet
+    title: "Ce qu'on écrit, ce qu'on dit", text: "je ne sais pas → chais pas : le français de tous les jours" },
+  { href: "/phonetique/paires-minimales", color: "c-gram", icon: ICON("paires-minimales"),
     title: "Paires minimales", text: "tu / tout, peu / peur : entraîne ton oreille" },
 ];
 

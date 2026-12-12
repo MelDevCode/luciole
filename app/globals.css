@@ -737,6 +737,8 @@ body {
   display: flex; gap: 4px; padding: 2px 12px 0 !important;
   border-top: 1px solid var(--edge); overflow-x: auto; scrollbar-width: none;
 }
+/* wide screens: a long row (Les sons has 8 pages) wraps onto a second line instead of hiding pages */
+@media (min-width: 761px) { .topnav-sub { flex-wrap: wrap; overflow-x: visible; } }
 /* phone: the row scrolls sideways; fade the right edge so it's clear there's more */
 @media (max-width: 760px) {
   .topnav-sub { mask-image: linear-gradient(to right, #000 85%, transparent); }

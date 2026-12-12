@@ -92,7 +92,7 @@ Icon 9 (the open book under a paper lantern) must also lose its brown wooden tab
 | 11 | Consonnes finales (redo) | phonetique/consonnes-finales.png |
 | 12 | Groupes (redo) | phonetique/groupes.png |
 
-**Waiting for the next sheet (bundle them, never alone):** the new Dictionnaire (night + dawn, ideas in G1b), Lire (night + dawn), the day/night switch's sun and moon in dawn style (icons/jour/app/soleil.png, lune.png; then ThemeToggle uses ThemeIcon), Mon guide's own icon if Mon carnet keeps the moon book.
+**Waiting for the next sheet (bundle them, never alone):** the new Dictionnaire (night + dawn, ideas in G1b), Lire (night + dawn), the day/night switch's sun and moon in dawn style (icons/jour/app/soleil.png, lune.png; then ThemeToggle uses ThemeIcon), Mon guide's own icon if Mon carnet keeps the moon book, « Ce qu'on écrit, ce qu'on dit » (uses the lips icon app/voix.png for now).
 
 ## Sheet 1 · Gemini
 
