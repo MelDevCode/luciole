@@ -71,7 +71,7 @@ export default function ResultCard({ res, onSwitch }) {
         {e.verb && <span className="tag info">{AUX[e.verb.aux]}</span>}
         {e.senses[0]?.reg && <span className="tag reg">{e.senses[0].reg}</span>}
         {FAUX_AMIS_WORDS.has(e.fr) && (
-          <Link className={`tag ${top.faux}`} href={`/phonetique/faux-amis?mot=${encodeURIComponent(e.fr)}`}
+          <Link className={`tag ${top.faux}`} href={`/vocabulaire/faux-amis?mot=${encodeURIComponent(e.fr)}`}
                 title="Ce mot ressemble à un mot espagnol ou anglais, mais il veut dire autre chose">⚠ faux ami</Link>
         )}
       </div>

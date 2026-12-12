@@ -1,7 +1,7 @@
 /* "De la lettre au son": hub + topic pages */
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 8px; }
-.head :global(.meli) { width: 150px; max-width: 150px; margin: 0; flex: none; }
+.head :global(.meli) { --meli-h: 145px; margin: 0; }
 .lede { margin: 6px 0 0; color: var(--soft); font-size: var(--fs-base); }
 
 /* ---------- hub tiles ---------- */
@@ -46,5 +46,5 @@
 
 @media (max-width: 700px) {
   .tiles { grid-template-columns: 1fr; }
-  .head :global(.meli) { width: 96px; max-width: 96px; }
+  .head :global(.meli) { --meli-h: 92px; }
 }

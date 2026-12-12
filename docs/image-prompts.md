@@ -1,12 +1,98 @@
 # Luciole: image prompts
 
-**Style decision (30 Nov):** the ChatGPT painterly style is the house style. Sheets R1–R3 below redraw the 72 neon icons in it.
+**Style decision (7 Dec, replaces 30 Nov):** the **Gemini** style is the house style for every icon and for Méli: a glowing neon-pastel subject in a slate-indigo circle (night), redrawn on a violet circle for the day theme ("dawn"). The ChatGPT sheets further down are history.
+**Reference images (Dec 11):** `docs/style-reference-gemini-nuit.png` (8 finished night icons + la mère / le père), `docs/style-reference-gemini-aube.png` (the same 8, dawn), `docs/aube-a-refaire.png` (4 dawn icons to redo: night on top, current dawn below).
 
 One request = one sheet of **24 icons** (6 × 4). More than ~24 and both free tools start skipping or repeating objects.
 **Always attach a reference image**: `docs/style-reference.png` (8 finished icons, no text) for icons, two Méli PNGs for Méli.
 Send the results back and Claude cuts them into files with the names below.
 
 Regenerate the list of missing icons with `node scripts/vocab-icons-todo.mjs`.
+
+## Sheet G1 · Gemini · night (Dec 11: new menu, fixes)
+
+Attach: `docs/style-reference-gemini-nuit.png` (8 icons + la mère and le père, the last icon of each row)
+
+```
+Create ONE image, landscape 4:3, with exactly 12 round app icons in a grid of 4 columns × 3 rows, evenly spaced, on a flat near-black navy background (#0b0b1e).
+Match the attached reference sheet exactly. Each icon is ONE subject centred in its own circle filled with a muted slate-indigo (#2d2b5a, a little lighter in the centre), with a few soft out-of-focus bokeh dots and 2 or 3 tiny sparkles. The subject is a glowing neon-pastel illustration: soft luminous outlines, gentle gradient fills in lavender, cyan, rose pink, mint and warm firefly gold, a soft glow around it. Every circle has the same slate colour and NO border or ring. Elegant, calm twilight mood, not childish, no faces. Same size, line weight and lighting for all 12. Circles must not touch.
+Only the text written in quotes below may appear; no other text, letters or labels. Keep the exact order: left to right, top row first.
+
+1. an open spiral-bound notebook with lined pages, a glowing gold star on a ribbon bookmark and a small pencil resting across it
+2. a closed soft journal held shut by an elastic band, a tiny glowing firefly charm hanging from the band, three pastel sticky tabs peeking out of the pages
+3. an open zip pencil pouch with a magnifying glass, a fountain pen and a small flashcard sticking out
+4. a thick dictionary standing upright, seen at three-quarters, with a column of thumb-index notches on its page edge showing "A", "B", "C", and a glowing ribbon bookmark
+5. in the same neon-card style as the "EN" and "FR" cards of the reference: a glowing sound wave on the left flowing into a neon card that shows "/ʒ/", with a small cyan arc under it
+6. a small fan of three neon flashcards with a glowing circular "repeat" arrow looping around them
+7. three glossy balloon-shaped digits "1", "2", "3" in pastel colours, floating, each tied to a thin glowing string
+8. two look-alike speech bubbles side by side, a cyan one and a pink one; the pink one hides a small masquerade mask behind it
+9. a grandmother drawn EXACTLY like the woman in the last icon of the reference's top row (same soft painterly figure, faceless, from the chest up, holding a small glowing heart in her hands), but older: grey-white hair in a soft bun, round glasses, a cosy shawl
+10. a grandfather drawn EXACTLY like the man in the last icon of the reference's bottom row (same soft painterly figure, faceless, from the chest up, holding a small glowing heart in his hands), but older: white hair, a short white beard, a cardigan
+11. a simple, bold glowing sun with soft rounded rays, readable at a small size
+12. a simple, bold crescent moon with two tiny stars, readable at a small size
+```
+
+| # | for | file |
+|---|---|---|
+| 1 | Apprendre (the notebook idea from the old Mon carnet) | icons/app/apprendre.png |
+| 2 | Mon carnet | icons/app/mon-carnet.png |
+| 3 | Outils | icons/app/outils.png |
+| 4 | Dictionnaire | icons/app/dictionnaire.png |
+| 5 | Transcrire | icons/app/transcrire.png |
+| 6 | À revoir | icons/app/a-revoir.png |
+| 7 | Les nombres | icons/app/nombres.png |
+| 8 | Faux amis | icons/phonetique/faux-amis.png |
+| 9 | une grand-mère | vocab/a1/grand-mere.png |
+| 10 | un grand-père | vocab/a1/grand-pere.png |
+| 11 | day/night switch: day | icons/app/soleil.png |
+| 12 | day/night switch: night | icons/app/lune.png |
+
+## Sheet G1b · ideas, not sent alone (Dec 11: Dictionnaire options + Lire): fold into the next sheet
+
+Attach: `docs/style-reference-gemini-nuit.png`. Mel picks one of the three dictionaries.
+
+```
+Create ONE image, landscape 2:1, with exactly 4 round app icons in one row, evenly spaced, on a flat near-black navy background (#0b0b1e).
+Match the attached reference sheet exactly: each icon is ONE subject centred in its own circle filled with a muted slate-indigo (#2d2b5a, a little lighter in the centre), a few soft bokeh dots and 2 or 3 tiny sparkles; the subject is a glowing neon-pastel illustration (soft luminous outlines, gentle gradient fills in lavender, cyan, rose pink, mint and warm firefly gold). Same slate colour for every circle, NO border or ring. Elegant, calm, not childish. Same size and lighting for all 4. Circles must not touch.
+Only the text written in quotes below may appear; no other text or letters. Keep the order, left to right.
+
+1. two glowing books standing side by side and leaning on each other, one cyan with "EN" on its spine and one lavender with "FR" on its spine, a small glowing two-way arrow between their tops
+2. a thick dictionary lying open, pages gently fanning, a tiny glowing firefly hovering above the pages and lighting one word that shows "é"
+3. a thick dictionary seen from the front with a glowing gold "A–Z" on its cover and a soft sound wave rising from its top edge (a dictionary you can listen to)
+4. an open storybook with a soft crescent moon and three tiny stars rising out of the pages like a story coming alive
+```
+
+| # | for | file |
+|---|---|---|
+| 1, 2 or 3 | Dictionnaire (Mel's pick) | icons/app/dictionnaire.png |
+| 4 | Lire | icons/app/lire.png |
+
+## Sheet G2 · Gemini · dawn (Dec 11: every icon still missing its day version)
+
+Attach: `docs/aube-a-dessiner.png` (the 12 night icons, in order) and `docs/style-reference-gemini-aube.png` (how dawn looks)
+
+```
+Create ONE image, landscape 4:3, with exactly 12 round app icons in a grid of 4 columns × 3 rows, evenly spaced, on a flat very light lavender background (#f4f2fa).
+This is the DAWN (day theme) version of the 12 night icons in the first attached image, in the SAME order and the SAME positions: redraw each one with the same subject, composition and any text exactly as it is. Match the second attached image (the dawn reference) for the look: every circle is filled with a medium violet (#5B45B0, a little lighter in the centre), with soft bokeh dots and tiny sparkles; the drawings use brighter pastel colours (cream, peach, aqua, rose, lavender, warm gold) and soft glows so each one stands out clearly on the violet. Every circle has the same violet and NO border or ring. Same size, line weight and lighting for all 12. Circles must not touch. Add no new text.
+Icon 9 (the open book under a paper lantern) must also lose its brown wooden table and warm background: put the book and the lantern on the violet circle like the others.
+```
+
+| # | for | file (in icons/jour/…) |
+|---|---|---|
+| 1 | Mes listes | app/mon-carnet.png |
+| 2 | Transcrire | app/transcrire.png |
+| 3 | Les nombres | app/nombres.png |
+| 4 | Outils | app/outils.png |
+| 5 | Apprendre | app/apprendre.png |
+| 6 | Dictionnaire (the current book; the new one comes with a later sheet) | app/dictionnaire.png |
+| 7 | À revoir | app/a-revoir.png |
+| 8 | Faux amis | phonetique/faux-amis.png |
+| 9 | Grammaire (redo) | grammaire.png |
+| 10 | Mon guide and Mon carnet (redo) | phonetique/guide.png |
+| 11 | Consonnes finales (redo) | phonetique/consonnes-finales.png |
+| 12 | Groupes (redo) | phonetique/groupes.png |
+
+**Waiting for the next sheet (bundle them, never alone):** the new Dictionnaire (night + dawn, ideas in G1b), Lire (night + dawn), the day/night switch's sun and moon in dawn style (icons/jour/app/soleil.png, lune.png; then ThemeToggle uses ThemeIcon), Mon guide's own icon if Mon carnet keeps the moon book.
 
 ## Sheet 1 · Gemini
 

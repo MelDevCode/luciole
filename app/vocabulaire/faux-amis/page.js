@@ -1,4 +1,4 @@
-/* Faux amis → /phonetique/faux-amis  (?mot=nombre opens the right track on that word)
+/* Les mots → Faux amis → /vocabulaire/faux-amis  (?mot=nombre opens the right track on that word)
    Server Component: it adds the IPA to every word and sentence with
    Luciole's engine, then hands everything to FauxAmis.js.               */
 import PageShell from "@/components/PageShell";

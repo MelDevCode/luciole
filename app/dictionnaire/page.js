@@ -22,7 +22,7 @@ export default async function DictionnairePage({ searchParams }) {
       <div className="page-head">
         <div>
           <h1 className="page-title c-dict">
-            <ThemeIcon className="ico-img" src="/img/icons/dictionnaire.png" width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src="/img/icons/app/dictionnaire.png" width={256} height={256} alt="" />
             Dictionnaire
           </h1>
           <p className="page-lede">Anglais ou français → le mot en français, son API, sa conjugaison.</p>
