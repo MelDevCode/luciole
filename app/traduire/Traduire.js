@@ -32,7 +32,9 @@ const historyItem = (t, segments) => ({
   last: t.lastRequestedAt, segments,
 });
 
-export default function Traduire({ initialHistory, credit }) {
+const RECENT = 5;   // the full history is in Mon carnet › Mes traductions
+
+export default function Traduire({ initialHistory, credit, openId = null }) {
   // ---- the request ----
   const [source, setSource] = useState("en");
   const [target, setTarget] = useState("fr");
@@ -76,6 +78,12 @@ export default function Traduire({ initialHistory, credit }) {
     }, 400);
     return () => { clearTimeout(timer); ctrl.abort(); };
   }, [key]);
+
+  /* Opened from Mon carnet (?t=<id>): show that translation once */
+  useEffect(() => {
+    if (openId) openFromHistory(openId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on arrival, not on every render
+  }, [openId]);
 
   function rememberInHistory(t, segments) {
     setItems(list => [historyItem(t, segments), ...list.filter(h => h.id !== t.id)]);
@@ -327,7 +335,7 @@ export default function Traduire({ initialHistory, credit }) {
         <section className={ipaStyles.box} aria-label="Prononciation">
           <div className={ipaStyles.head}>
             <h2 className={ipaStyles.title}>Prononciation <span>{result.ipa.side === "result" ? "de la traduction" : "du texte"}</span></h2>
-            <Link className={ipaStyles.more} href={`/phonetique/transcription?text=${encodeURIComponent(result.ipa.text.slice(0, 1500))}`}>
+            <Link className={ipaStyles.more} href={`/transcrire?text=${encodeURIComponent(result.ipa.text.slice(0, 1500))}`}>
               Ouvrir dans Transcrire →
             </Link>
           </div>
@@ -406,12 +414,13 @@ export default function Traduire({ initialHistory, credit }) {
       )}
 
       {/* ---------- history = the cache ---------- */}
-      <section className={styles.history} aria-label="Mes traductions">
-        <h2 className={styles.h2}>Mes traductions</h2>
-        <p className={styles.small}>Tout ce qui a déjà été traduit est gardé : le rouvrir ne coûte rien.</p>
+      <section className={styles.history} aria-label="Récentes">
+        <h2 className={styles.h2}>Récentes</h2>
+        <p className={styles.small}>Tout ce qui a déjà été traduit est gardé : le rouvrir ne coûte rien.
+          {" "}<Link href="/carnet/traductions">Toutes mes traductions →</Link></p>
         {!items.length && <p className={styles.small}>Rien pour l&apos;instant.</p>}
         <ul>
-          {items.map(h => (
+          {items.slice(0, RECENT).map(h => (
             <li key={h.id} className={styles.histLine}>
               <button type="button" className={styles.histBtn} onClick={() => openFromHistory(h.id)}>
                 <span className={styles.histPair}>

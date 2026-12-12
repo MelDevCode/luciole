@@ -1,0 +1,32 @@
+/* Mon carnet › Mes traductions */
+.count { margin: 0 0 10px; font-size: var(--fs-sm); color: var(--soft); }
+.empty { font-size: var(--fs-base); color: var(--soft); }
+.empty a, .error { color: var(--accent); }
+.error { color: var(--pink); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.item { position: relative; }
+.open {
+  display: grid; gap: 4px; text-decoration: none; color: var(--text);
+  padding: 12px 120px 12px 16px; border-radius: 18px; border: 1.5px solid var(--edge); background: var(--card);
+  backdrop-filter: blur(10px); transition: border-color .2s, box-shadow .2s;
+}
+.open:hover { border-color: var(--green); box-shadow: 0 0 18px color-mix(in srgb, var(--green) 30%, transparent); }
+.open:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.meta { font-size: var(--fs-xs); color: var(--soft); }
+.meta b { color: var(--glow); }
+.src, .res { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-clamp: 2; }
+.src { font-size: var(--fs-base); }
+.res { font-size: var(--fs-sm); color: var(--soft); }
+/* top-right corner of the card */
+.actions { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; align-items: center; }
+.del, .listen {
+  height: 34px; min-width: 34px; font: inherit; cursor: pointer; border-radius: 12px; padding: 0 8px;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.del { font-size: var(--fs-xs); color: var(--soft); border: 1px solid transparent; background: transparent; }
+.del:hover, .del:focus-visible { color: var(--pink); border-color: rgba(255, 138, 201, .35); }
+.listen { font-size: var(--fs-base); color: var(--text); border: 0; background: transparent; }
+.listen:hover, .listen:focus-visible { background: var(--surface-2); }
+.listen.on { color: var(--btn-t); background: var(--btn); }
+@media (max-width: 520px) { .open { padding-right: 16px; padding-top: 50px; } }   /* phone: the buttons above the text */
+.del:focus-visible, .listen:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }

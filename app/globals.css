@@ -614,7 +614,7 @@ body {
 /* =========================================================
    Heure bleue: glass panels + ambient layers (js/ambiance.js)
    ========================================================= */
-.app { position: relative; z-index: 3; }
+.app { position: relative; z-index: 3; overflow-x: clip; }   /* Méli's glow may spill out of her box: never past the page edge (clip, unlike hidden, keeps position: sticky working) */
 .result, .empty, .modal, .conj, .vcard, .gh, .pairs {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
@@ -730,7 +730,7 @@ body {
   padding: 7px 12px 7px 7px; border-radius: 16px;
 }
 .topnav-item:hover { color: var(--text); background: var(--hover); }
-.topnav-item[aria-current="page"] { color: var(--btn-t); background: var(--btn); box-shadow: 0 0 16px var(--btn-glow); }
+.topnav-item[aria-current] { color: var(--btn-t); background: var(--btn); box-shadow: 0 0 16px var(--btn-glow); }   /* the area we are in */
 .topnav-item:focus-visible, .topnav-subitem:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 .topnav-sub {
@@ -752,9 +752,13 @@ body {
   background: var(--nav-line); box-shadow: 0 0 10px var(--nav-line);
 }
 
-@media (max-width: 860px) {
-  .topnav-item:not([aria-current="page"]) .topnav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .topnav-item:not([aria-current="page"]) { padding: 7px; }
+/* the room before its pages ("Les sons" | Mon guide · L'alphabet…) */
+.topnav-room { display: flex; align-items: center; }
+.topnav-room::after { content: ""; width: 1px; height: 18px; margin: 0 6px; background: var(--edge); }
+
+@media (max-width: 600px) {
+  .topnav-item:not([aria-current]) .topnav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .topnav-item:not([aria-current]) { padding: 7px; }
 }
 @media (max-width: 480px) {
   .topnav-item .topnav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -773,7 +777,7 @@ body {
 
 /* ---------- Home: greeting + speech bubble ---------- */
 .home-main { max-width: 860px; }
-.scene { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; margin: 22px 0 34px; }
+.scene { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin: 22px 0 34px; }
 .bubble {
   position: relative;
   background: var(--card); border: 1.5px solid var(--edge); border-radius: 26px;
@@ -807,6 +811,35 @@ body {
 }
 .quote.show-en .q-fr-face { opacity: 0; }
 .quote.show-en .q-en-face { opacity: 1; }
+/* Méli's wish of the moment + the date; hover / focus / tap shows the date's IPA (Greeting.js) */
+.wish-fr { margin: 0; font-family: var(--font-quote); font-style: italic; font-weight: 600; font-size: clamp(28px, 4.4vw, 38px); line-height: 1.2; }
+.wish-date {
+  display: block; width: 100%; margin-top: 10px; padding: 0; text-align: left; cursor: help;
+  font: inherit; color: var(--soft); background: transparent; border: 0; border-radius: 10px;
+}
+.wish-date:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.wish-date-text { display: block; font-size: var(--fs-md); }
+.wish-date-ipa {
+  display: block; min-height: 1.5em; margin-top: 4px; font-family: var(--font-ipa); font-size: var(--fs-sm);
+  opacity: 0; transition: opacity .25s ease;          /* the space is kept: nothing jumps when it appears */
+}
+.wish-date:hover .wish-date-ipa, .wish-date:focus-visible .wish-date-ipa, .wish-date.show .wish-date-ipa { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wish-date-ipa { transition: none; } }
+
+/* Accueil: the four shortcuts */
+.shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.shortcut {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px 12px;
+  text-decoration: none; color: var(--text); font-weight: 600; font-size: var(--fs-sm); text-align: center;
+  background: var(--card); border: 1.5px solid var(--edge); border-radius: 20px; backdrop-filter: blur(10px);
+  transition: transform .2s, border-color .25s, box-shadow .25s;
+}
+.shortcut:hover { transform: translateY(-2px); border-color: var(--btn); box-shadow: 0 0 20px var(--btn-glow); }
+.shortcut:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.shortcut-ico { width: 56px; height: 56px; }
+@media (max-width: 520px) { .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .shortcut { transition: none; } }
+
 .quote-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 .quote-by { margin: 0; font-size: var(--fs-sm); color: var(--soft); }
 .quote-hint { font-size: var(--fs-xs); color: var(--soft); opacity: .8; }
@@ -875,13 +908,18 @@ body {
 .page-title .ico-img { width: 60px; height: 60px; }
 .topnav .nav-ico { width: 24px; height: 24px; border-radius: 50%; flex: none; }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.page-head .meli { width: 150px; max-width: 150px; margin: 0; flex: none; }   /* pinned to the right edge, like De la lettre au son */
+.page-head .meli { --meli-h: 145px; margin: 0; }   /* pinned to the right edge; same size as Mon carnet's */
 
 /* ---------- Méli ---------- */
-.meli { display: block; width: 100%; max-width: 180px; height: auto; margin: 0 auto;
+/* Méli's box is the jellyfish itself (components/Meli.js): its height is --meli-h,
+   the same in both themes and for every pose. The image inside is scaled and
+   shifted to fit, and its glow spills outside the box. */
+.meli { --meli-h: 140px; position: relative; display: block; flex: none; height: var(--meli-h); margin: 0 auto;
   animation: jelly-float 5s ease-in-out infinite; }
-.meli.small { max-width: 96px; }
-.construction .meli { max-width: 170px; }
+.meli img { position: absolute; width: auto; max-width: none; pointer-events: none; }
+.meli.small { --meli-h: 90px; }
+.construction .meli { --meli-h: 170px; }
+.scene .meli { --meli-h: 190px; }
 
 /* ---------- Home banner ---------- */
 .hero {
@@ -902,8 +940,8 @@ body {
   .hero { aspect-ratio: 4 / 3; border-radius: 22px; }
   .hero-img { object-position: 28% center; }
   .hero-text { left: 18px; top: 16px; font-size: 30px; }
-  .page-head .meli { width: 96px; max-width: 96px; }
-  .scene .meli { max-width: 120px; }
+  .page-head .meli { --meli-h: 92px; }
+  .scene .meli { --meli-h: 130px; }
 }
 @media (prefers-reduced-motion: reduce) { .meli { animation: none; } }
 
@@ -916,10 +954,11 @@ body {
 .dict-main > header { margin-bottom: 56px; position: relative; }
 /* Méli floats on the right of the header, out of the flow so nothing moves */
 .dict-main .dict-jelly { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 130px; pointer-events: none; }
-.dict-main .dict-jelly .meli { width: 130px; }
+.dict-main .dict-jelly .meli { --meli-h: 125px; }
 @media (max-width: 720px) {
   /* phones: the menu is icons only, so Méli sits in the free space beside it */
-  .dict-main .dict-jelly, .dict-main .dict-jelly .meli { width: 72px; }
+  .dict-main .dict-jelly { width: 72px; }
+  .dict-main .dict-jelly .meli { --meli-h: 72px; }
   .dict-main .dict-jelly { top: -84px; transform: none; }
 }
 
@@ -938,15 +977,13 @@ body {
 }
 .theme-toggle:hover { border-color: var(--btn); box-shadow: 0 0 12px rgba(167, 139, 255, .4); }
 .theme-toggle:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.theme-toggle svg circle { fill: currentColor; }
-[data-theme="jour"] .theme-toggle { color: var(--accent); }
-[data-theme="jour"] .theme-toggle svg path { fill: currentColor; stroke: none; }
+.theme-toggle { overflow: hidden; }
+.theme-toggle .theme-ico { width: 100%; height: 100%; border-radius: 50%; pointer-events: none; }
 
 /* Tooltip under the voice button: shows on hover / keyboard focus, hidden while the list is open */
-.voice-tip {
-  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 30;
-  transform: translate(-50%, -4px);
+.voice-tip {                              /* right-aligned with the button: it's the last one in the bar, so a centred tip would stick out of the page */
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 30;
+  transform: translateY(-4px);
   white-space: nowrap; pointer-events: none;
   font-size: var(--fs-xs); font-weight: 500; color: var(--text);
   background: var(--popover); backdrop-filter: blur(10px);
@@ -955,12 +992,12 @@ body {
   opacity: 0; transition: opacity .15s, transform .15s;
 }
 .voice-tip::before {                       /* little arrow pointing up at the button */
-  content: ""; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px;
-  transform: translateX(-50%) rotate(45deg);
+  content: ""; position: absolute; top: -6px; right: 14px; width: 10px; height: 10px;   /* under the button's centre (38px wide) */
+  transform: rotate(45deg);
   background: inherit; border-left: 1.5px solid var(--edge); border-top: 1.5px solid var(--edge);
 }
 .voice-pick:hover .voice-tip,
-.voice-pick:has(select:focus-visible) .voice-tip { opacity: 1; transform: translate(-50%, 0); transition-delay: .25s; }
+.voice-pick:has(select:focus-visible) .voice-tip { opacity: 1; transform: translateY(0); transition-delay: .25s; }
 .voice-pick:has(select:open) .voice-tip { opacity: 0; transition-delay: 0s; }
 .voice-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 14px; }
 .voice-pick select option { color: #1C1840; background: #F4F0FF; }
@@ -1029,4 +1066,4 @@ body {
 /* Phonétique hub */
 .tile.featured { grid-column: 1 / -1; }
 .tile .tile-step { display: block; font-style: normal; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
-.tile .tile-meli { width: 72px; max-width: 72px; height: auto; margin: 0; flex: none; }
+.tile .tile-meli { --meli-h: 72px; margin: 0; }

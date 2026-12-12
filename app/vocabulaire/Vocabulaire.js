@@ -1,6 +1,7 @@
 "use client";
 /* Vocabulaire (browser side)
-   The menu bar above has three views: Niveaux · Thèmes · Mes listes (?c=…).
+   Two areas share this page (?c=…): Les mots (Niveaux · Thèmes · Les nombres,
+   in Apprendre) and Mes listes (in Mon carnet). The menu bar above switches them.
    Left: the collections of that view (a level selector + its units, the
    themes, or MY lists).
    Right: the words of the selected collection, in three modes:
@@ -11,9 +12,10 @@
    "Les nombres" is a special theme: no word list, a number tool (nombres/).  */
 import Image from "next/image";
 import Meli from "@/components/Meli";
+import ThemeIcon from "@/components/ThemeIcon";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { vocabGroup } from "@/components/TopNav";
+import { vocabGroup } from "@/lib/vocab/views";
 import { COLLECTIONS } from "@/lib/vocab/data";
 import { itemKey } from "@/lib/vocab/items";
 import { useLists, useStatus } from "@/lib/vocab/useVocab";
@@ -39,9 +41,9 @@ const A1_WORDS = (() => {
 const MODES = [["voir", "Voir"], ["ecoute", "Écoute"], ["cartes", "Cartes"]];
 const NUMBERS = { id: "nombres", title: "Les nombres", sub: "Compter jusqu'à 100 et lire n'importe quel nombre" };
 
-// Placeholder icon for "Les nombres" until a painted one exists
+// "Les nombres" isn't a word collection, so its icon lives with the app icons
 const NumberBadge = ({ big = false }) => (
-  <span className={`${s.numBadge} ${big ? s.numBadgeBig : ""}`} aria-hidden="true">123</span>
+  <ThemeIcon className={big ? s.headIcon : s.numIcon} src="/img/icons/app/nombres.png" width={big ? 72 : 40} height={big ? 72 : 40} alt="" />
 );
 const countWords = c => c.sections.reduce((n, sec) => n + sec.words.length, 0);
 const mots = n => `${n} mot${n > 1 ? "s" : ""}`;

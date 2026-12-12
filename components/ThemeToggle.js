@@ -5,6 +5,7 @@
    app/layout.js sets it BEFORE the page is drawn (your saved choice, otherwise
    your computer's light/dark setting), so there's no dark → light flash.
    useSyncExternalStore reads that attribute and re-renders when it changes. */
+import Image from "next/image";
 import { useSyncExternalStore } from "react";
 
 export const THEME_KEY = "luciole-theme";
@@ -28,15 +29,9 @@ export default function ThemeToggle() {
 
   return (
     <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
-      {theme === "jour" && (       /* by day, show the moon (= go to night) */
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
-      )}
-      {theme === "nuit" && (       /* at night, show the sun (= go to day) */
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2" />
-          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
-        </svg>
-      )}
+      {/* Gemini icons: by day the moon (= go to night), at night the sun (= go to day) */}
+      {theme && <Image className="theme-ico" src={theme === "jour" ? "/img/icons/app/lune.png" : "/img/icons/app/soleil.png"}
+                       width={76} height={76} alt="" />}
     </button>
   );
 }

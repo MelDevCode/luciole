@@ -1,5 +1,6 @@
 /* Traduire → /traduire
-   A Server Component: it reads "Mes traductions" from the database and the
+   ?t=<id> opens one of my translations (the links in Mon carnet › Mes traductions).
+   A Server Component: it reads the recent translations from the database and the
    DeepL credit (free call) BEFORE sending the page, so they show at once.
    The interactive part (Traduire.js) then talks to /api/traduire.        */
 import ThemeIcon from "@/components/ThemeIcon";
@@ -12,7 +13,8 @@ import Traduire from "./Traduire";
 export const metadata = { title: "Traduire" };
 export const dynamic = "force-dynamic";   // always fresh: the history changes with every translation
 
-export default async function TraduirePage() {
+export default async function TraduirePage({ searchParams }) {
+  const { t } = await searchParams;                 // ?t=<id>: open that translation (from Mon carnet)
   const user = await currentUser();
   const [items, credit] = await Promise.all([
     history(user.id),
@@ -32,7 +34,8 @@ export default async function TraduirePage() {
         <Meli pose="traduction" priority />
       </div>
 
-      <Traduire initialHistory={items.map(h => ({ ...h, last: h.last.toISOString() }))} credit={credit} />
+      <Traduire initialHistory={items.map(h => ({ ...h, last: h.last.toISOString() }))} credit={credit}
+                openId={typeof t === "string" ? t : null} />
     </PageShell>
   );
 }

@@ -1,4 +1,4 @@
-/* Phonétique → Transcrire (/phonetique/transcription)
+/* Outils → Transcrire (/transcrire)
    Type any French text: Luciole writes it in IPA, with the liaisons,
    enchaînements and silent letters, and explains each one.               */
 import PageShell from "@/components/PageShell";

@@ -1,0 +1,16 @@
+/* Mon carnet › À revoir */
+.wrap { display: grid; gap: 30px; }
+.h2 { margin: 0 0 4px; font-size: var(--fs-lg); display: flex; align-items: center; gap: 10px; }
+.n { font-size: var(--fs-xs); font-weight: 700; color: var(--soft); background: var(--surface-2); border: 1px solid var(--edge); border-radius: 99px; padding: 2px 10px; }
+.empty { margin: 8px 0 0; font-size: var(--fs-base); color: var(--soft); }
+.empty a, .go { color: var(--accent); font-weight: 600; }
+.sons { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.son { padding: 14px 18px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--edge); backdrop-filter: blur(10px); }
+.sonHead { margin: 0 0 6px; }
+.label { font-family: var(--font-ipa); font-size: var(--fs-md); color: var(--glow); }
+.hint { font-size: var(--fs-sm); color: var(--soft); }
+.sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-base); }
+.ipa { font-family: var(--font-ipa); color: var(--soft); }
+.slash { color: var(--soft); }
+.go { display: inline-block; margin-top: 12px; text-decoration: none; }
+.go:hover { text-decoration: underline; }
