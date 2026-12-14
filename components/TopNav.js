@@ -51,7 +51,7 @@ export const AREAS = [
   { id: "accueil",   href: "/",          label: "Accueil",    icon: "/img/icons/luciole.png" },
   { id: "apprendre", href: "/apprendre", label: "Apprendre",  icon: "/img/icons/app/apprendre.png" },
   { id: "outils",    href: "/outils",    label: "Outils",     icon: "/img/icons/app/outils.png" },
-  { id: "carnet",    href: "/carnet",    label: "Mon carnet", icon: "/img/icons/phonetique/guide.png" },   // the book with the moon (also Mon guide's)
+  { id: "carnet",    href: "/carnet",    label: "Mon carnet", icon: "/img/icons/app/carnet.png" },
 ];
 
 

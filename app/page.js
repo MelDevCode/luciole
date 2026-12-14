@@ -22,7 +22,7 @@ const DOORS = [
     title: "Apprendre", text: "Les sons, les mots, bientôt la grammaire et des histoires" },
   { href: "/outils", color: "c-dict", icon: "/img/icons/app/outils.png",
     title: "Outils", text: "Dictionnaire, Traduire, Transcrire en API" },
-  { href: "/carnet", color: "c-voc wide", icon: "/img/icons/phonetique/guide.png",
+  { href: "/carnet", color: "c-voc wide", icon: "/img/icons/app/carnet.png",
     title: "Mon carnet", text: "Mes listes, mes traductions et ce que je dois revoir" },
 ];
 

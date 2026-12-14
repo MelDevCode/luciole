@@ -22,7 +22,7 @@ export default function Carnet() {
       <div className="page-head">
         <div>
           <h1 className="page-title c-voc">
-            <ThemeIcon className="ico-img" src="/img/icons/phonetique/guide.png" width={256} height={256} alt="" />
+            <ThemeIcon className="ico-img" src="/img/icons/app/carnet.png" width={256} height={256} alt="" />
             Mon carnet
           </h1>
           <p className="page-lede">Ce qui est à moi : mes listes, mes traductions, ce que je dois revoir.</p>

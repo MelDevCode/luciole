@@ -8,6 +8,212 @@ One request = one sheet of **24 icons** (6 × 4). More than ~24 and both free to
 Send the results back and Claude cuts them into files with the names below.
 
 Regenerate the list of missing icons with `node scripts/vocab-icons-todo.mjs`.
+**Next to send: sheets G7, G8 and G9 (G3 to G6 done Dec 13).** New night reference: `docs/style-reference-gemini-nuit-2.jpg` (brighter than the first one).
+
+## Sheets G3 to G9 · Gemini · Dec 13 (Grammaire, Lire, Mon carnet, sun + moon, the 4 grammar tools, the 118 missing vocabulary icons)
+
+**Why 7 sheets:** 136 drawings in all (9 app icons × night + dawn, and 118 vocabulary icons). Past ~24 per sheet both free tools skip or repeat objects, and the reference sheet has exactly 24, so 24 is the ceiling. The app icons get a sheet of 9 on their own so they come out bigger and more detailed.
+**Colour:** the last batch came out a little muted, so every prompt asks for the saturation of the new reference and names the mistake to avoid.
+**Order:** G3 first (night), then G4 (dawn) with G3's result attached, so the two versions match. G5 to G9 can be done in any order, on different days if the free quota runs out.
+**Vocabulary icons are night only**, like the 600 already in the app (the night drawings show in both themes).
+**Attach** `docs/style-reference-gemini-nuit-2.jpg` (Mel's 24-icon sheet, Dec 13) to every night sheet.
+
+### Sheet G3 · night · the 9 app icons · ✅ done Dec 13
+
+```
+Create ONE image, square 1:1, with exactly 9 round app icons in a grid of 3 columns × 3 rows, evenly spaced, on a flat near-black navy background (#0b0b1e).
+Match the attached reference sheet exactly: each icon is ONE subject centred in its own circle filled with a rich slate-violet (about #3a3578, a little lighter in the centre), a few soft bokeh dots and 2 or 3 tiny gold sparkles; the subject is a glowing neon-pastel illustration with soft luminous outlines and gentle gradient fills.
+COLOUR: as vivid and saturated as the reference: clear lavender, aqua, mint, rose pink, peach and warm firefly gold, every subject glowing brightly against its circle. Do NOT make the colours grey, dusty, washed-out or muted.
+Same circle colour for every icon, NO border or ring. Same size, line weight and lighting for all 9. Circles must not touch. Elegant and calm, not childish. NO text, letters or numbers anywhere.
+Draw exactly these 9 subjects, in this order, left to right, top to bottom:
+1. a sentence made of five small glowing rounded blocks in different pastel colours (mint, rose, lavender, gold, aqua), floating slightly apart in a gentle arc as if being taken apart, thin light threads linking them
+2. a small wooden craftsman's workbench seen at an angle, with three glowing pastel word blocks on it, a pair of tweezers and a round magnifying lens
+3. a stack of three closed books with a glowing ribbon bookmark hanging out, a small paper lantern with a firefly glow sitting on top
+4. a small round hologram projector disc giving off a cone of soft aqua light, with three translucent glowing blocks floating in mid-air inside the cone
+5. three small glowing round nodes (rose, aqua, gold) linked by bright circuit-board lines with right-angle turns, a tiny spark travelling along one line
+6. an open storybook with a soft crescent moon and three tiny stars rising out of the pages like a story coming alive
+7. a closed personal notebook with a soft leather cover, an elastic band around it, a glowing ribbon bookmark and a small pencil lying beside it
+8. a simple, bold glowing sun with soft rounded rays, readable at a small size
+9. a simple, bold crescent moon with two tiny stars, readable at a small size
+```
+
+| # | for | file |
+|---|---|---|
+| 1 | Grammaire (section) | icons/grammaire.png |
+| 2 | L'Atelier | icons/grammaire/atelier.png |
+| 3 | Les leçons | icons/grammaire/lecons.png |
+| 4 | L'Hologramme | icons/grammaire/hologramme.png |
+| 5 | Le Circuit des accords | icons/grammaire/circuit.png |
+| 6 | Lire | icons/app/lire.png |
+| 7 | Mon carnet | icons/app/carnet.png (mon-carnet.png stays the Mes listes icon) |
+| 8 | sun (day/night switch) | icons/app/soleil.png |
+| 9 | moon (day/night switch) | icons/app/lune.png |
+
+### Sheet G4 · dawn · the same 9 · ✅ done Dec 13
+
+Attach: the G3 result (first) and `docs/style-reference-gemini-aube.png` (how dawn looks).
+
+```
+Create ONE image, square 1:1, with exactly 9 round app icons in a grid of 3 columns × 3 rows, evenly spaced, on a flat very light lavender background (#f4f2fa).
+This is the DAWN (day theme) version of the 9 night icons in the first attached image, in the SAME order and the SAME positions: redraw each one with the same subject and composition. Match the second attached image (the dawn reference) for the look: every circle is filled with a medium violet (#5B45B0, a little lighter in the centre), with soft bokeh dots and tiny sparkles; the drawings use bright pastel colours (cream, peach, aqua, rose, lavender, warm gold) and soft glows so each one stands out clearly on the violet.
+COLOUR: bright and saturated. Do NOT make the colours grey, dusty, washed-out or muted.
+Every circle has the same violet and NO border or ring. Same size, line weight and lighting for all 9. Circles must not touch. NO text, letters or numbers anywhere.
+```
+
+Files: the same names as G3, in `icons/jour/…` (e.g. icons/jour/app/lire.png).
+
+### Sheets G5 to G9 · night · the 118 vocabulary icons
+
+Every one of these five sheets uses the same opening; only the list changes. Paste the block, then the list of that sheet.
+
+```
+Create ONE image, landscape 3:2, with exactly 24 round app icons in a grid of 6 columns × 4 rows, evenly spaced, on a flat near-black navy background (#0b0b1e).
+Match the attached reference sheet exactly: each icon is ONE subject centred in its own circle filled with a rich slate-violet (about #3a3578, a little lighter in the centre), a few soft bokeh dots and 2 or 3 tiny gold sparkles; the subject is a glowing neon-pastel illustration with soft luminous outlines and gentle gradient fills.
+COLOUR: as vivid and saturated as the reference: clear lavender, aqua, mint, rose pink, peach and warm firefly gold, every subject glowing brightly against its circle. Do NOT make the colours grey, dusty, washed-out or muted.
+Same circle colour for every icon, NO border or ring. Same size, line weight and lighting for all 24. Circles must not touch. Elegant and calm, not childish. NO text, letters or numbers anywhere (signs, labels, receipts and screens stay blank or use simple lines).
+Draw exactly these 24 subjects, in this order, left to right, top to bottom:
+```
+(G9 has 22: change "24" to "22" in the three places and add: "The last row has 4 icons, centred.")
+
+**G5 · sport, sorties, shopping · ✅ done Dec 13**
+```
+1. a round sports stadium seen at an angle from above, green pitch, glowing floodlights
+2. a swimming pool with a metal ladder and rippling aqua water
+3. a football (soccer ball)
+4. a small fuzzy tennis ball
+5. a tennis racket
+6. a bicycle helmet
+7. a pair of casual high-top canvas sneakers
+8. a pair of sleek running shoes seen from the side, with a small stopwatch next to them
+9. a pair of sports shorts
+10. a one-piece swimsuit
+11. a silicone swim cap with swimming goggles
+12. a video game controller
+13. a sparkling disco ball
+14. a stage microphone with music notes and two stage spotlights
+15. a small shop front with a striped awning and a display window
+16. a large glass shopping mall building with several floors
+17. a glowing green pharmacy cross sign
+18. a small shop window with a necklace and earrings on velvet stands
+19. a bakery shop front with a baguette and a croissant in the window
+20. a bank card being tapped on a card terminal, with contactless waves
+21. a single gold credit card with a chip, slightly tilted
+22. a gold coin
+23. a leather wallet with a card peeking out
+24. a long curled paper till receipt (only lines, no text)
+```
+
+**G6 · shopping, vêtements, la maison · ✅ done Dec 13**
+```
+1. an envelope with a folded bill and a small round stamp seal (only lines, no text)
+2. sunglasses resting on a small handbag
+3. a knitted sweater
+4. a plain T-shirt
+5. a pleated skirt
+6. a short zip-up bomber jacket
+7. a long winter coat with buttons
+8. a knitted scarf with fringes
+9. a belt bag (fanny pack) with a zip
+10. a ring with one sparkling gem
+11. a gold chain necklace
+12. a bow tie
+13. a single old-fashioned key
+14. a sharpened pencil
+15. a lit candle
+16. a vase with a few flowers
+17. a framed landscape painting hanging on a wall
+18. a bed with a smooth sheet folded back
+19. a stack of two rolled bath towels
+20. a bar of soap with bubbles
+21. a shampoo bottle with bubbles
+22. a toothbrush standing in a cup
+23. a tube of toothpaste squeezing out a swirl
+24. a hairbrush
+```
+
+**G7 · la salle de bains, la cuisine**
+```
+1. a blister pack of pills and a small medicine bottle
+2. three strawberries
+3. a baguette
+4. a croissant
+5. a cereal box with flakes falling out (no text on the box)
+6. a block of butter on a dish with a butter knife
+7. a jar of strawberry jam with a checked cloth lid
+8. a honey jar with a wooden dipper and a golden drip
+9. a maple syrup bottle with a red maple leaf
+10. a raw steak
+11. a golden roast chicken
+12. slices of pink ham
+13. strips of bacon
+14. a sausage
+15. two kebab skewers with meat and vegetables
+16. a fish
+17. a shrimp, a mussel and a crab claw together
+18. a bowl of rice with chopsticks
+19. a plate of spaghetti with a fork
+20. a few potatoes
+21. an onion
+22. a garlic bulb
+23. fresh spinach leaves
+24. green olives on a small branch
+```
+
+**G8 · la cuisine, à table**
+```
+1. walnuts, one cracked open
+2. a bunch of grapes
+3. a steaming bowl of soup
+4. a slice of quiche
+5. a thin folded crêpe on a plate
+6. a glass of chocolate mousse
+7. a broken chocolate bar
+8. green soybean pods
+9. a few cubes of tofu
+10. a sack of flour with a wooden scoop
+11. a few sugar cubes
+12. a glass salt shaker
+13. a wooden pepper mill with peppercorns
+14. a bottle of olive oil
+15. a ginger root
+16. a red chili pepper
+17. a mug of beer with foam
+18. a wine bottle and a glass of red wine
+19. a sealed paper snack packet (no text)
+20. a tin can (no label text)
+21. an empty plate
+22. an empty bowl
+23. an empty drinking glass
+24. a large salad bowl full of salad
+```
+
+**G9 · à table, voyage, la nature (22 icons)**
+```
+1. a fork, a knife and a spoon crossed together
+2. a fork
+3. a knife
+4. a spoon
+5. a folded cloth napkin with a napkin ring
+6. a rolling suitcase
+7. a phone power bank with glowing charge bars
+8. a phone charger plug with its cable
+9. a wall socket
+10. wireless earbuds in their open case
+11. a ticket window with a small arched opening and a ticket
+12. an airport control tower with a plane taking off
+13. a small carry-on trolley bag
+14. a large suitcase on a luggage conveyor belt
+15. an airport boarding gate doorway with a plane seen through the window
+16. snowy mountains
+17. a pine forest
+18. a calm sea with gentle waves under the moon
+19. sand dunes with a cactus
+20. a blue glacier ice wall with floating ice
+21. a dark cloud with a lightning bolt and rain
+22. swirling wind lines blowing a few leaves
+```
+
+Send each result back: Claude cuts it into files with the names the app expects (the vocabulary file names come from `node scripts/vocab-icons-todo.mjs`).
 
 ## Sheet G1 · Gemini · night (Dec 11: new menu, fixes)
 
