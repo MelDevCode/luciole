@@ -258,3 +258,6 @@
   .panelPic { width: 96px; height: 96px; }
   .panelWord { font-size: 26px; }
 }
+
+/* the form a grammar lesson is about, inside a sentence */
+.mark { background: color-mix(in srgb, var(--pink, #FF8AC9) 28%, transparent); color: inherit; border-radius: 6px; padding: 0 3px; box-shadow: inset 0 -2px 0 var(--pink, #FF8AC9); }

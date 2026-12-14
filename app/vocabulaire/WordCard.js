@@ -53,12 +53,18 @@ export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways
   );
 }
 
+/* "Je {suis} canadienne." → the part a grammar lesson is about glows (item.mark) */
+function Marked({ text }) {
+  return text.split(/(\{[^}]*\})/).filter(Boolean).map((p, k) =>
+    p.startsWith("{") ? <mark key={k} className={s.mark}>{p.slice(1, -1)}</mark> : <span key={k}>{p}</span>);
+}
+
 export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
   const hover = useHoverSound(item, hoverSound);
   return (
     <li className={`${s.row} ${ipaAlways ? s.ipaOn : ""}`}>
       <button type="button" className={s.rowMain} onClick={() => onOpen(item)} {...hover}>
-        <span className={s.rowFr}>{item.fr}<Status value={status} /><HeardMark word={item.fr} /></span>
+        <span className={s.rowFr}>{item.mark ? <Marked text={item.mark} /> : item.fr}<Status value={status} /><HeardMark word={item.fr} /></span>
         <span className={`${s.rowIpa} ${panel.ipa}`}><Ipa text={item.ipa} /></span>
         <span className={s.rowEn}>{item.en}</span>
       </button>

@@ -104,7 +104,7 @@ export default function WordPanel({ item, listId, onClose, onPrev, onNext }) {
           <p className={s.sentenceEn}>{item.exEn}</p>
           {item.src && <p className={s.src}>Vu en classe · {item.src}</p>}
         </div>
-      ) : (
+      ) : item.t !== "phrase" && (
         <p className={s.noSentence}>Pas encore de phrase pour ce mot.</p>
       )}
 
