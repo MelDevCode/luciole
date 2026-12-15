@@ -1,0 +1,86 @@
+/* ConjStrip: the six forms on one glowing band */
+.strip {
+  --r: var(--room, var(--accent));
+  position: relative; margin: 14px 0 6px; padding: 14px 16px 12px; border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--r) 22%, transparent), transparent 60%),
+    radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--warm) 14%, transparent), transparent 60%),
+    var(--card);
+  border: 1px solid color-mix(in srgb, var(--r) 45%, transparent);
+  box-shadow: 0 10px 30px -14px color-mix(in srgb, var(--r) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.name { margin: 0; display: flex; align-items: baseline; gap: 10px; }
+.verb { font-size: calc(var(--fs-lg) + 2px); font-weight: 800; letter-spacing: .01em; }
+.tense { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--r);
+  padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--r) 16%, transparent); }
+.playAll { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; font-size: 14px;
+  color: var(--btn-t, #fff); background: var(--btn); box-shadow: 0 2px 0 var(--btn-d), 0 0 18px -4px var(--btn); transition: transform .15s; }
+.playAll:hover { transform: scale(1.07); }
+
+.forms { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.form {
+  --tw: color-mix(in srgb, var(--border, #b79cff) 60%, transparent);
+  width: 100%; height: 100%; display: grid; justify-items: center; align-content: center; gap: 2px;
+  padding: 10px 6px 9px; border-radius: 16px; cursor: pointer; font: inherit; color: inherit;
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border, #b79cff) 60%, transparent);
+  border-bottom: 3px solid var(--tw);
+  transition: transform .18s, box-shadow .25s, border-color .25s, background .25s;
+}
+.form:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--r) 70%, transparent); }
+.form:focus-visible, .playAll:focus-visible, .more:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pro { font-size: var(--fs-sm); color: var(--soft); line-height: 1.2; }
+.word { font-size: 24px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+.ipa { font-family: var(--font-ipa); font-size: 15px; color: var(--soft); white-space: nowrap; }
+
+/* same sound, same colour */
+.twinA { --tw: #7FE8F7; }
+.twinB { --tw: var(--pink); }
+.twinC { --tw: #9BE88A; }
+.twinA .word, .twinB .word, .twinC .word { text-decoration: underline 2px var(--tw); text-underline-offset: 5px; }
+:global([data-theme="jour"]) .twinA { --tw: #1BA3BC; }
+:global([data-theme="jour"]) .twinC { --tw: #3FA34D; }
+
+/* the firefly: the form being heard lights up */
+.lit { transform: translateY(-3px);
+  background: color-mix(in srgb, var(--warm) 22%, var(--card));
+  border-color: var(--warm);
+  box-shadow: 0 0 0 1px var(--warm), 0 0 26px -2px var(--fly-halo, rgba(255,194,122,.5));
+  animation: glow 1.1s ease-in-out infinite alternate; }
+@keyframes glow { to { box-shadow: 0 0 0 1px var(--warm), 0 0 38px 2px var(--fly-halo, rgba(255,194,122,.5)); } }
+@media (prefers-reduced-motion: reduce) { .lit { animation: none; } .form, .playAll { transition: none; } }
+
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: var(--fs-sm); }
+.legend { color: var(--soft); display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #7FE8F7, var(--pink)); }
+.more { color: var(--accent); margin-left: auto; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .word { font-size: 21px; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .more { margin-left: 0; }
+}
+/* long forms (passé composé) wrap on two lines, a bit smaller */
+.long .word { font-size: 19px; white-space: normal; text-wrap: balance; text-align: center; }
+/* falloir: one form, keep the chip chip-sized */
+.few { grid-template-columns: repeat(auto-fill, minmax(140px, 170px)); }
+/* several verbs: a pill selector in place of the name */
+.name { flex-wrap: wrap; align-items: center; }
+.pick { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--r) 40%, transparent); }
+.pickBtn { min-height: 36px; padding: 4px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: var(--fs-md); font-weight: 800; color: var(--soft); background: transparent;
+  transition: background .2s, color .2s, box-shadow .2s; }
+.pickBtn:hover { color: inherit; background: color-mix(in srgb, var(--r) 14%, transparent); }
+.picked, .picked:hover { color: var(--btn-t, #fff); background: var(--btn); box-shadow: 0 2px 0 var(--btn-d), 0 0 16px -4px var(--btn); }
+.pickBtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* the new verb's forms fade in */
+.forms li { animation: rise .35s ease both; }
+.forms li:nth-child(2) { animation-delay: .03s; } .forms li:nth-child(3) { animation-delay: .06s; }
+.forms li:nth-child(4) { animation-delay: .09s; } .forms li:nth-child(5) { animation-delay: .12s; }
+.forms li:nth-child(6) { animation-delay: .15s; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .forms li { animation: none; } }

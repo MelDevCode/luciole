@@ -12,7 +12,6 @@ const nextConfig = {
     return [
       { source: "/phonetique/transcription", destination: "/transcrire", permanent: true },
       { source: "/phonetique/faux-amis", destination: "/vocabulaire/faux-amis", permanent: true },
-      { source: "/grammaire", destination: "/apprendre", permanent: false },   // temporary: until Grammaire exists
     ];
   },
   experimental: {

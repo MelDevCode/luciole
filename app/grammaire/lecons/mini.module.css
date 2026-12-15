@@ -1,0 +1,29 @@
+/* « À toi »: a small workbench inside the lesson, in the page's theme */
+.mini { display: grid; gap: 12px; margin: 28px 0 8px; padding: 16px 18px 18px; border-radius: 22px; background: var(--card); border: 2px solid var(--edge); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.title { margin: 0; font-size: var(--fs-lg); }
+.hint { margin: 0; color: var(--soft); font-size: var(--fs-sm); }
+.controls { display: grid; gap: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.label { min-width: 72px; font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.group + .group { margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--edge); }
+.cat { font-size: var(--fs-xs); font-weight: 700; color: var(--soft); }
+.genre { display: inline-flex; gap: 6px; margin-left: 8px; padding-left: 10px; border-left: 1px solid var(--edge); }
+.chip { min-height: 36px; padding: 4px 12px; border-radius: 999px; font: inherit; font-size: var(--fs-sm); cursor: pointer; color: var(--text);
+  background: transparent; border: 1.5px solid color-mix(in srgb, var(--cc, var(--accent)) 55%, transparent); }
+.chip:hover { background: color-mix(in srgb, var(--cc, var(--accent)) 10%, transparent); }
+.chip[aria-pressed="true"] { font-weight: 800; background: color-mix(in srgb, var(--cc, var(--accent)) 20%, transparent); border-color: var(--cc, var(--accent)); }
+.chip:focus-visible, .icon:focus-visible, .decoBtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cSubj { --cc: #4fb8c9; } .cAttr { --cc: #c75fa0; }
+:global([data-theme="nuit"]) .cSubj { --cc: #7FE8F7; } :global([data-theme="nuit"]) .cAttr { --cc: #ff9ad5; }
+.bench { display: grid; gap: 2px; border-radius: 16px; overflow: hidden; border: 1px solid var(--edge); background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.sentence { display: flex; align-items: center; gap: 8px; padding: 12px 14px 0; }
+.fr { flex: 1; margin: 0; font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; }
+.icon { min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: transparent; font-size: 1.25rem; cursor: pointer; }
+.icon:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.decoBtn { padding: 8px 14px; border-radius: 999px; font: inherit; font-size: var(--fs-sm); font-weight: 700; cursor: pointer; color: var(--accent);
+  background: transparent; border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent); }
+.decoBtn[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ipa { margin: 0; padding: 0 14px; color: var(--soft); }
+.en { margin: 0; padding: 0 14px 12px; color: var(--soft); font-size: var(--fs-sm); }

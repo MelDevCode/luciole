@@ -1,6 +1,6 @@
 /* Apprendre → /apprendre
    The learning path: the rooms you work through, in order.
-   Grammaire and Lire are coming: their tiles show « bientôt » (no link).     */
+   Lire is coming: its tile shows « bientôt » (no link).                      */
 import ThemeIcon from "@/components/ThemeIcon";
 import HubTile from "@/components/HubTile";
 import PageShell from "@/components/PageShell";
@@ -13,7 +13,7 @@ const ROOMS = [
     title: "Les sons", text: "L'alphabet, les voyelles, les consonnes, la liaison, les paires minimales" },
   { href: "/vocabulaire", color: "c-voc", icon: "/img/icons/vocabulaire.png",
     title: "Les mots", text: "Les unités d'Odyssée, les thèmes, les nombres et les faux amis" },
-  { color: "c-gram", icon: "/img/icons/grammaire.png",
+  { href: "/grammaire", color: "c-gram", icon: "/img/icons/grammaire.png",
     title: "Grammaire", text: "Les verbes, les articles, les questions" },
   // a book for now (the vocabulary's « un livre »): Lire gets its own icon in a next Gemini sheet
   { color: "c-dict", icon: "/img/vocab/a1/livre.png",
