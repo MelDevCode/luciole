@@ -2,7 +2,7 @@
 
 Sheets already sent, newest first. The current ones are in [image-prompts.md](image-prompts.md).
 
-## Dec 13 · Gemini · Grammaire, Lire, Mon carnet, sun + moon, the 4 grammar tools, 48 vocabulary icons
+## Dec 13–14 · Gemini · Grammaire, Lire, Mon carnet, sun + moon, the 4 grammar tools, all 118 vocabulary icons
 
 **Why 7 sheets:** 136 drawings in all (9 app icons × night + dawn, and 118 vocabulary icons). Past ~24 per sheet both free tools skip or repeat objects, and the reference sheet has exactly 24, so 24 is the ceiling. The app icons get a sheet of 9 on their own so they come out bigger and more detailed.
 **Colour:** the last batch came out a little muted, so every prompt asks for the saturation of the new reference and names the mistake to avoid.
@@ -54,7 +54,7 @@ Every circle has the same violet and NO border or ring. Same size, line weight a
 
 Files: the same names as G3, in `icons/jour/…` (e.g. icons/jour/app/lire.png).
 
-### The opening used for G5 and G6
+### The opening used for G5 to G9
 
 G5 to G9 all use this opening; only the list changes.
 
@@ -122,6 +122,92 @@ Draw exactly these 24 subjects, in this order, left to right, top to bottom:
 23. a tube of toothpaste squeezing out a swirl
 24. a hairbrush
 ```
+
+### ✅ G7 · night · la salle de bains, la cuisine · Dec 13
+```
+1. a blister pack of pills and a small medicine bottle
+2. three strawberries
+3. a baguette
+4. a croissant
+5. a cereal box with flakes falling out (no text on the box)
+6. a block of butter on a dish with a butter knife
+7. a jar of strawberry jam with a checked cloth lid
+8. a honey jar with a wooden dipper and a golden drip
+9. a maple syrup bottle with a red maple leaf
+10. a raw steak
+11. a golden roast chicken
+12. slices of pink ham
+13. strips of bacon
+14. a sausage
+15. two kebab skewers with meat and vegetables
+16. a fish
+17. a shrimp, a mussel and a crab claw together
+18. a bowl of rice with chopsticks
+19. a plate of spaghetti with a fork
+20. a few potatoes
+21. an onion
+22. a garlic bulb
+23. fresh spinach leaves
+24. green olives on a small branch
+```
+
+### ✅ G8 · night · la cuisine, à table · Dec 13
+```
+1. walnuts, one cracked open
+2. a bunch of grapes
+3. a steaming bowl of soup
+4. a slice of quiche
+5. a thin folded crêpe on a plate
+6. a glass of chocolate mousse
+7. a broken chocolate bar
+8. green soybean pods
+9. a few cubes of tofu
+10. a sack of flour with a wooden scoop
+11. a few sugar cubes
+12. a glass salt shaker
+13. a wooden pepper mill with peppercorns
+14. a bottle of olive oil
+15. a ginger root
+16. a red chili pepper
+17. a mug of beer with foam
+18. a wine bottle and a glass of red wine
+19. a sealed paper snack packet (no text)
+20. a tin can (no label text)
+21. an empty plate
+22. an empty bowl
+23. an empty drinking glass
+24. a large salad bowl full of salad
+```
+
+### ✅ G9 · night · à table, voyage, la nature (22 icons) · Dec 13
+
+Gemini added two extras (a crescent moon and a rainbow, kept aside, not used).
+```
+1. a fork, a knife and a spoon crossed together
+2. a fork
+3. a knife
+4. a spoon
+5. a folded cloth napkin with a napkin ring
+6. a rolling suitcase
+7. a phone power bank with glowing charge bars
+8. a phone charger plug with its cable
+9. a wall socket
+10. wireless earbuds in their open case
+11. a ticket window with a small arched opening and a ticket
+12. an airport control tower with a plane taking off
+13. a small carry-on trolley bag
+14. a large suitcase on a luggage conveyor belt
+15. an airport boarding gate doorway with a plane seen through the window
+16. snowy mountains
+17. a pine forest
+18. a calm sea with gentle waves under the moon
+19. sand dunes with a cactus
+20. a blue glacier ice wall with floating ice
+21. a dark cloud with a lightning bolt and rain
+22. swirling wind lines blowing a few leaves
+```
+
+Send each result back: Claude cuts it into files with the names the app expects (the vocabulary file names come from `node scripts/vocab-icons-todo.mjs`).
 
 ## Dec 11 · Gemini · new menu, dawn icons
 
