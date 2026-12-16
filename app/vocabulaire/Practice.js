@@ -3,12 +3,12 @@
    - Écoute: hear a word, pick it (picture or text). "À revoir" words come up more.
    - Cartes: flashcards. Front = French (or English), back = IPA, meaning, sentence.
      "Je sais / À revoir" marks the word and moves on.                       */
-import Image from "next/image";
 import { useState } from "react";
 import Ipa from "@/components/Ipa";
 import Meli from "@/components/Meli";
 import { playWord } from "@/lib/audio";
-import { sayText, audioUrl, iconSrc, itemKey } from "@/lib/vocab/items";
+import { sayText, audioUrl, iconSrc, dayIconSrc, itemKey } from "@/lib/vocab/items";
+import ThemeIcon from "@/components/ThemeIcon";
 import { useStatus } from "@/lib/vocab/useVocab";
 import s from "./vocabulaire.module.css";
 
@@ -79,7 +79,7 @@ export function Ecoute({ words }) {
           const state = !picked ? "" : isTarget ? s.good : itemKey(w) === itemKey(picked) ? s.bad : s.dim;
           return (
             <button key={itemKey(w)} type="button" className={`${s.choice} ${state}`} onClick={() => choose(w)}>
-              {pictures ? <Image src={iconSrc(w)} width={110} height={110} alt={picked ? w.fr : "image"} /> : w.fr}
+              {pictures ? <ThemeIcon src={iconSrc(w)} day={dayIconSrc(w)} width={110} height={110} alt={picked ? w.fr : "image"} /> : w.fr}
               {pictures && picked && <span className={s.choiceLabel}>{w.fr}</span>}
             </button>
           );
@@ -121,7 +121,7 @@ export function Cartes({ words }) {
 
       <button type="button" className={`${s.flash} ${flipped ? s.flipped : ""}`} onClick={() => setFlipped(f => !f)}
               aria-label={flipped ? "Voir le recto" : "Retourner la carte"}>
-        {src && <Image src={src} width={130} height={130} alt="" />}
+        {src && <ThemeIcon src={src} day={dayIconSrc(w)} width={130} height={130} alt="" />}
         {!flipped ? (
           <span className={s.flashFront}>{front === "fr" ? w.fr : w.en}</span>
         ) : (

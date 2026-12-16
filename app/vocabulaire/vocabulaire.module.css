@@ -56,6 +56,7 @@
 /* ---------- header and toolbar ---------- */
 .head { display: flex; align-items: center; gap: 16px; }
 .headIcon { flex: none; border-radius: 50%; box-shadow: 0 0 24px rgba(167, 139, 255, .35); }
+:global(html[data-theme="jour"]) :is(.headIcon, .numIcon, .sideItem img) { border-radius: 0; box-shadow: none; scale: .84; }   /* day icons have no circle (same as globals.css) */
 .kicker { margin: 0; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warm-t); }
 .title { margin: 2px 0; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; }
 .renameInput { font-size: 22px; font-weight: 700; margin: 4px 0; }

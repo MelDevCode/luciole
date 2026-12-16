@@ -204,10 +204,15 @@
 .meli.meli-jour { display: none; }
 [data-theme="jour"] .meli.meli-nuit { display: none; }
 [data-theme="jour"] .meli.meli-jour { display: block; }
-/* the round night illustrations (menu, titles, tiles, lists): framed like stickers */
-[data-theme="jour"] :is(.nav-ico, .ico-img, .tile-ico, .tile img) {
-  box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(74, 47, 184, .28);
+/* Day icons are drawn without their circle (transparent cut-outs), so by day they get
+   no ring, no glow and no round clipping, and a little padding so the drawing reads at
+   about the size of the night one inside its circle. The menu's voice and day/night
+   buttons lose their round frame too. Photo thumbnails keep the white sticker frame. */
+html[data-theme="jour"] :is(.nav-ico, .ico-img, .tile-ico, .theme-ico, .voice-ico) {
+  border-radius: 0; box-shadow: none; scale: .84;
 }
+html[data-theme="jour"] :is(.voice-pick, .theme-toggle) { background: transparent; border-color: transparent; }
+[data-theme="jour"] .tile img.thumb { box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(74, 47, 184, .28); }
 
 * { box-sizing: border-box; }
 
