@@ -4,7 +4,6 @@
    a personal note, add to a list. Above the word: Écouter · Conjuguer · Dictionnaire.
    Opened from one of my lists (listId), the translation can be added or changed.
    ← → go to the previous / next word, Esc closes.                         */
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Ipa from "@/components/Ipa";
@@ -12,7 +11,8 @@ import AddToList from "@/components/AddToList";
 import { GENDER, typeClass } from "@/lib/dictionnaire/format";
 import { playWord } from "@/lib/audio";
 import { markHeard } from "@/lib/heard";
-import { sayText, audioUrl, iconSrc, itemKey, conjHref } from "@/lib/vocab/items";
+import { sayText, audioUrl, iconSrc, dayIconSrc, itemKey, conjHref } from "@/lib/vocab/items";
+import ThemeIcon from "@/components/ThemeIcon";
 import { useStatus, useNotes, useLists } from "@/lib/vocab/useVocab";
 import s from "./vocabulaire.module.css";
 import p from "./panel.module.css";
@@ -78,7 +78,7 @@ export default function WordPanel({ item, listId, onClose, onPrev, onNext }) {
         <button type="button" className={s.navBtn} onClick={onClose} aria-label="Fermer">×</button>
       </div>
 
-      {src && <Image className={s.panelPic} src={src} width={150} height={150} alt="" />}
+      {src && <ThemeIcon className={s.panelPic} src={src} day={dayIconSrc(item)} width={150} height={150} alt="" />}
       <div className={p.actions}>
         <button type="button" className={`${p.btn} ${p.listen}`} onClick={() => { markHeard(item.fr); playWord(sayText(item), audioUrl(item)); }}
                 title={audioUrl(item) ? "Enregistrement d'une voix native" : "Voix du navigateur"}>🔊 Écouter</button>
