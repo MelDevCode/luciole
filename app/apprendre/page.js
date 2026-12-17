@@ -15,8 +15,7 @@ const ROOMS = [
     title: "Les mots", text: "Les unités d'Odyssée, les thèmes, les nombres et les faux amis" },
   { href: "/grammaire", color: "c-gram", icon: "/img/icons/grammaire.png",
     title: "Grammaire", text: "Les verbes, les articles, les questions" },
-  // a book for now (the vocabulary's « un livre »): Lire gets its own icon in a next Gemini sheet
-  { color: "c-dict", icon: "/img/vocab/a1/livre.png",
+  { color: "c-dict", icon: "/img/icons/app/lire.png",
     title: "Lire", text: "De courtes histoires, phrase par phrase, avec l'API et le son" },
 ];
 

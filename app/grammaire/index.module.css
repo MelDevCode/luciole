@@ -18,3 +18,17 @@
 .go { font-weight: 800; color: #7FE8F7; }
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 .icon { position: absolute; right: 14px; top: 14px; width: 64px; height: 64px; }
+
+/* Jour: the two room cards go light (lavender wash, like the day tiles), text switches to day tokens */
+:global(html[data-theme="jour"]) .card {
+  color: var(--text);
+  background: linear-gradient(160deg, #FFFFFF, #ECE8FA 85%);
+  border-color: rgba(99, 64, 216, .22);
+  box-shadow: 0 3px 14px var(--shadow-c);
+}
+:global(html[data-theme="jour"]) .card:hover { box-shadow: 0 10px 28px rgba(99, 64, 216, .18); }
+:global(html[data-theme="jour"]) .n { color: rgba(99, 64, 216, .10); }
+:global(html[data-theme="jour"]) .tag { color: var(--warm-t); }
+:global(html[data-theme="jour"]) .pitch { color: var(--soft); }
+:global(html[data-theme="jour"]) .covers { color: var(--soft); }
+:global(html[data-theme="jour"]) .go { color: var(--accent); }
