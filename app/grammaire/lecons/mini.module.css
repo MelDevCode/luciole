@@ -15,8 +15,9 @@
 .chip:hover { background: color-mix(in srgb, var(--cc, var(--accent)) 10%, transparent); }
 .chip[aria-pressed="true"] { font-weight: 800; background: color-mix(in srgb, var(--cc, var(--accent)) 20%, transparent); border-color: var(--cc, var(--accent)); }
 .chip:focus-visible, .icon:focus-visible, .decoBtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cSubj { --cc: #4fb8c9; } .cAttr { --cc: #c75fa0; }
+.cSubj { --cc: #4fb8c9; } .cAttr { --cc: #c75fa0; } .cVerb { --cc: #e3963e; } .cNeg { --cc: #8a6ee0; }
 :global([data-theme="nuit"]) .cSubj { --cc: #7FE8F7; } :global([data-theme="nuit"]) .cAttr { --cc: #ff9ad5; }
+:global([data-theme="nuit"]) .cVerb { --cc: #FFC27A; } :global([data-theme="nuit"]) .cNeg { --cc: #B79CFF; }
 .bench { display: grid; gap: 2px; border-radius: 16px; overflow: hidden; border: 1px solid var(--edge); background: color-mix(in srgb, var(--accent) 4%, transparent); }
 .sentence { display: flex; align-items: center; gap: 8px; padding: 12px 14px 0; }
 .fr { flex: 1; margin: 0; font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; }

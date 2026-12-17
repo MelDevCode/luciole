@@ -11,6 +11,8 @@ import { useStatus } from "@/lib/vocab/useVocab";
 import { useStored } from "@/lib/useStored";
 import Rappel from "./Lecon";
 import MiniEtre from "./MiniEtre";
+import MiniVerbe from "./MiniVerbe";
+import { A_TOI } from "./atoi";
 import ConjStrip from "./ConjStrip";
 import v from "@/app/vocabulaire/vocabulaire.module.css";
 import s from "./lecons.module.css";
@@ -57,7 +59,7 @@ export default function LeconView({ lesson, room, rules, tables, recall, nav }) 
 
         {/* the verb's six forms on one band (several verbs: a selector); the full table is one click away */}
         {tables.length > 0 && (
-          <ConjStrip tables={tables.map(t => ({ verb: t.verb, tense: t.title.split(" · ")[1] || "présent", forms: t.forms }))} />
+          <ConjStrip tables={tables.map(t => ({ verb: t.verb, dict: t.dict, tense: t.title.split(" · ")[1] || "présent", forms: t.forms }))} />
         )}
         {!tables.length && lesson.table && (
           <div className={s.tableWrap}>
@@ -70,7 +72,7 @@ export default function LeconView({ lesson, room, rules, tables, recall, nav }) 
         <h2 className={s.h2Plain}>Les règles</h2>
         {rules.map(ruleBlock)}
 
-        {lesson.id === "etre" && <MiniEtre />}
+        {lesson.id === "etre" ? <MiniEtre /> : A_TOI[lesson.id] && <MiniVerbe key={lesson.id} id={lesson.id} />}
 
         {(lesson.sound || lesson.trap) && (
           <div className={s.notes}>

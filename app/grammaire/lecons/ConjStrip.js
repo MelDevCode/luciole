@@ -29,7 +29,7 @@ export default function ConjStrip({ tables }) {
   const [playing, setPlaying] = useState(null);
   const [all, setAll] = useState(false);
   const run = useRef(0);
-  const { verb, tense, forms } = tables[pick] || tables[0];
+  const { verb, dict, tense, forms } = tables[pick] || tables[0];
 
   function choose(n) {
     if (n === pick) return;
@@ -101,7 +101,7 @@ export default function ConjStrip({ tables }) {
       </ul>
       <div className={s.foot}>
         {shared.length > 0 && <span className={s.legend}><i className={s.dot} /> même couleur = même son</span>}
-        <Link className={s.more} href={`/dictionnaire/conjugaison/${encodeURIComponent(verb)}`}>Tous les temps de {verb} →</Link>
+        <Link className={s.more} href={`/dictionnaire/conjugaison/${encodeURIComponent(dict || verb)}`}>Tous les temps de {dict || verb} →</Link>
       </div>
     </section>
   );
