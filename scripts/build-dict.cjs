@@ -165,7 +165,9 @@ function findForm(forms, need) {
   });
 }
 
-function conjugate(forms, ipaOf) {
+const AUX_FIX = { partir: "e" };
+
+function conjugate(word, forms, ipaOf) {
   const ipaFor = f => stripSlashes(f.ipa || (ipaOf.get(f.form) || [])[0]);
   const tenses = [];
   for (const tense of TENSES) {
@@ -181,9 +183,10 @@ function conjugate(forms, ipaOf) {
   const ppIpa = pp && ipaFor(pp);
   if (!ppIpa) return null;
 
+  // the source gets a few auxiliaries wrong (partir has no être rule there: « j'ai parti »)
   // "present indicative of être + past participle" (sometimes "avoir or être")
   const rule = (forms.find(x => ["indicative", "perfect", "present", "multiword-construction"].every(w => (x.tags || []).includes(w))) || {}).form || "";
-  const aux = (/avoir/.test(rule) ? "a" : "") + (/être/.test(rule) ? "e" : "");
+  const aux = AUX_FIX[word] || (/avoir/.test(rule) ? "a" : "") + (/être/.test(rule) ? "e" : "");
   return [aux || "a", [markSilent(pp.form, ppIpa, 0), ppIpa], ...tenses];
 }
 
@@ -271,7 +274,7 @@ async function main() {
   let skipped = 0;
   for (const [v, forms] of verbTables) {
     if (!headVerbs.has(v)) continue;
-    const c = conjugate(forms, ipaOf);
+    const c = conjugate(v, forms, ipaOf);
     if (c) conj[v] = c; else skipped++;
   }
 
