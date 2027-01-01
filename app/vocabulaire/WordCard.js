@@ -4,13 +4,13 @@
    - WordRow:  a line in a list (expressions, verbs, abstract words…).
    Hover (mouse) shows the IPA and plays the word after a short pause;
    a click opens the word's panel. On touch screens: tap = open the panel. */
-import Image from "next/image";
 import { useRef } from "react";
 import Ipa from "@/components/Ipa";
 import { playWord } from "@/lib/audio";
 import { markHeard } from "@/lib/heard";
 import HeardMark from "@/components/HeardMark";
-import { sayText, audioUrl, iconSrc } from "@/lib/vocab/items";
+import { sayText, audioUrl, iconSrc, dayIconSrc } from "@/lib/vocab/items";
+import ThemeIcon from "@/components/ThemeIcon";
 import s from "./vocabulaire.module.css";
 import panel from "./panel.module.css";
 
@@ -40,7 +40,7 @@ export function WordCard({ item, status, onOpen, onRemove, hoverSound, ipaAlways
       <button type="button" className={`${s.card} ${ipaAlways ? s.ipaOn : ""}`} onClick={() => onOpen(item)} {...hover}
               aria-label={item.en ? `${item.fr}, ${item.en}` : item.fr}>
         <span className={s.pic}>
-          {src ? <Image src={src} width={112} height={112} alt="" loading={eager ? "eager" : "lazy"} />
+          {src ? <ThemeIcon src={src} day={dayIconSrc(item)} width={112} height={112} alt="" loading={eager ? "eager" : "lazy"} />
                : <span className={s.placeholder} title="Image à venir" aria-hidden="true">✦</span>}
         </span>
         <span className={s.cardFr}>{item.fr}</span>
@@ -59,7 +59,8 @@ function Marked({ text }) {
     p.startsWith("{") ? <mark key={k} className={s.mark}>{p.slice(1, -1)}</mark> : <span key={k}>{p}</span>);
 }
 
-export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
+/* action: an extra button at the end of the row (the grammar lessons put « ＋ Liste » there) */
+export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways, action }) {
   const hover = useHoverSound(item, hoverSound);
   return (
     <li className={`${s.row} ${ipaAlways ? s.ipaOn : ""}`}>
@@ -69,6 +70,7 @@ export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways 
         <span className={s.rowEn}>{item.en}</span>
       </button>
       <button type="button" className={s.rowPlay} onClick={() => { markHeard(item.fr); playWord(sayText(item), audioUrl(item)); }} aria-label={`Écouter ${item.fr}`}>🔊</button>
+      {action && <span className={s.rowAction}>{action}</span>}
       {onRemove && <button type="button" className={s.rowRemove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
     </li>
   );

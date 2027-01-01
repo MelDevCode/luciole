@@ -10,14 +10,13 @@
    A theme is just a ready-made list: your own lists use the same cards.
    Clicking a word opens its panel (WordPanel.js).
    "Les nombres" is a special theme: no word list, a number tool (nombres/).  */
-import Image from "next/image";
 import Meli from "@/components/Meli";
 import ThemeIcon from "@/components/ThemeIcon";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { vocabGroup } from "@/lib/vocab/views";
 import { COLLECTIONS } from "@/lib/vocab/data";
-import { itemKey } from "@/lib/vocab/items";
+import { itemKey, dayIconOf } from "@/lib/vocab/items";
 import { useLists, useStatus } from "@/lib/vocab/useVocab";
 import { useStored } from "@/lib/useStored";
 import { WordCard, WordRow } from "./WordCard";
@@ -119,7 +118,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
           <p className={s.sideTitle}>Unités · {level}</p>
           {UNITS.filter(u => levelOf(u) === level).map(c => (
             <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
-              <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
+              <ThemeIcon src={`/img/vocab/${c.icon}.png`} day={dayIconOf(c.icon)} width={40} height={40} alt="" />
               <span><b>{c.label}</b><small>{c.title}</small></span>
             </button>
           ))}
@@ -129,7 +128,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
           <p className={s.sideTitle}>Thèmes</p>
           {THEMES.map(c => (
             <button key={c.id} type="button" className={s.sideItem} aria-current={sel === c.id} onClick={() => choose(c.id)}>
-              <Image src={`/img/vocab/${c.icon}.png`} width={40} height={40} alt="" />
+              <ThemeIcon src={`/img/vocab/${c.icon}.png`} day={dayIconOf(c.icon)} width={40} height={40} alt="" />
               <span><b>{c.title}</b><small>{mots(countWords(c))}</small></span>
             </button>
           ))}
@@ -162,7 +161,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
         ) : <>
         <header className={s.head}>
           {numbers ? <NumberBadge big />
-            : collection && <Image className={s.headIcon} src={`/img/vocab/${collection.icon}.png`} width={72} height={72} alt="" />}
+            : collection && <ThemeIcon className={s.headIcon} src={`/img/vocab/${collection.icon}.png`} day={dayIconOf(collection.icon)} width={72} height={72} alt="" />}
           <div className={s.grow}>
             <p className={s.kicker}>{list ? "Ma liste" : collection.label}</p>
             {list && renaming ? (

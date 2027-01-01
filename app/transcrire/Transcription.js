@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import IpaText from "@/components/IpaText";
 import AddToList from "@/components/AddToList";
+import { MAX_ITEM_CHARS } from "@/lib/vocab/items";
 import styles from "./transcription.module.css";
 
 const EXAMPLES = [
@@ -13,12 +14,18 @@ const EXAMPLES = [
   "Il était une fois une méduse qui ne dormait jamais.",
 ];
 
+const listItem = ({ fr, ipa }) => ({ fr, en: "", ipa, t: "phrase", from: "transcrire" });
+// a text of several lines (or a very long one): a button at the end of each phrase
+const addPhrase = phrase => <AddToList item={listItem(phrase)} />;
+
 export default function Transcription({ initial = "" }) {
   const [text, setText] = useState(initial || EXAMPLES[0]);
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [silent, setSilent] = useState(true);
   const [traps, setTraps] = useState(false);
+
+  const whole = text.trim().length > MAX_ITEM_CHARS || text.trim().includes("\n");
 
   useEffect(() => {
     const value = text.trim();
@@ -47,10 +54,11 @@ export default function Transcription({ initial = "" }) {
 
         <div className={styles.result} aria-live="polite">
           <div className={styles.opts}>
-            {/* save the phrase with its IPA to a vocabulary list (short texts only) */}
-            {!error && data && text.trim() && text.trim().length <= 500 && (
+            {/* a list keeps phrases, not whole texts: one button for a phrase, or one per line (<IpaText action>) */}
+            {!error && data && text.trim() && (
               <span className={styles.save}>
-                <AddToList item={{ fr: text.trim(), en: "", ipa: data.ipa, t: "phrase", from: "transcrire" }} />
+                {whole ? <span className={styles.small}>Chaque phrase a son bouton ＋ Liste.</span>
+                  : <AddToList item={listItem({ fr: text.trim(), ipa: data.ipa })} />}
               </span>
             )}
             <label className={styles.check}><input type="checkbox" checked={silent} onChange={e => setSilent(e.target.checked)} /> Lettres muettes</label>
@@ -59,7 +67,7 @@ export default function Transcription({ initial = "" }) {
             </label>
           </div>
           {error && <p className={styles.error} role="alert">{error}</p>}
-          {!error && data && text.trim() && <IpaText data={data} silent={silent} traps={traps} />}
+          {!error && data && text.trim() && <IpaText data={data} silent={silent} traps={traps} action={addPhrase} />}
         </div>
 
         <p className={styles.legend}>

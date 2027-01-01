@@ -5,6 +5,10 @@
 
 /* ---------- the sentence ---------- */
 .sentence { margin: 4px 0 0; font-family: var(--font-quote); font-style: italic; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.4; }
+/* a text keeps its lines, with a space between its paragraphs */
+.line { display: block; }
+.para { margin-top: .9em; }
+.action { font-family: var(--font); font-style: normal; font-size: var(--fs-sm); line-height: 1.4; margin-left: 10px; vertical-align: middle; }
 .wordWrap { display: inline-flex; align-items: baseline; }
 .word {
   font: inherit; color: var(--text); white-space: nowrap; cursor: pointer;
