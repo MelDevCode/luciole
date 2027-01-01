@@ -131,6 +131,9 @@
 .rowPlay { font-size: 15px; background: transparent; border: 0; cursor: pointer; padding: 10px; opacity: .7; }
 .rowPlay:hover { opacity: 1; }
 .rowRemove { padding: 10px 14px 10px 4px; }
+.rowAction { flex: none; padding: 6px 12px 6px 2px; white-space: nowrap; }
+/* rows of whole sentences (grammar examples): the French stays on one line, its column grows if it has to */
+.phrases .rowMain { grid-template-columns: minmax(max-content, 35%) minmax(0, 1fr) minmax(0, 1.15fr); }
 
 /* ---------- add a word to a list ---------- */
 .addWord { position: relative; margin: 6px 0 4px; }
@@ -244,7 +247,17 @@
   .panel { top: auto; left: 0; width: auto; max-height: 82vh; border-left: 0; border-top: 2px solid var(--edge); border-radius: 24px 24px 0 0; animation-name: slideUp; }
   @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } }
 }
+@media (max-width: 860px) {
+  /* sentences: the French gets the whole width, the buttons sit beside the IPA and the English */
+  .phrases .row { position: relative; }
+  .phrases .rowMain { grid-template-columns: 1fr; gap: 2px; padding: 10px 12px; }
+  .phrases .rowIpa { visibility: visible; }
+  .phrases .rowIpa, .phrases .rowEn { padding-right: 78px; }
+  .phrases .rowPlay { position: absolute; right: 48px; bottom: 8px; padding: 8px; }
+  .phrases .rowAction { position: absolute; right: 8px; bottom: 8px; padding: 0; }
+}
 @media (max-width: 600px) {
+  .phrases .rowFr { font-size: 15px; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
   .pic, .pic img { width: 72px; height: 72px; }
   .placeholder { width: 64px; height: 64px; }

@@ -2,7 +2,7 @@
 import { transcribe } from "@/lib/ipa/transcribe";
 
 export const plain = fr => fr.replace(/[{}]/g, "");
-export const ipaOf = fr => { try { return transcribe(plain(fr).replace(/ ?↗$/, "")).ipa; } catch { return ""; } };
+export const ipaOf = fr => { try { return transcribe(plain(fr)).ipa; } catch { return ""; } };
 
 export function exampleItem(e, key, { title, verb } = {}) {
   return {

@@ -40,7 +40,8 @@ The 13–14 Dec commits on `main`:
 | `app/grammaire/page.js` | The hub. Two doors for now: Les leçons, L'Atelier |
 | `app/grammaire/lecons/` | 49 lessons in 6 rooms (Les verbes, Les accords, La phrase, Les pronoms, Où et quand, Expressions), in Odyssée order, never locked. Data in `data.js` |
 | `lecons/rappels.js` | Spaced recall after 1, 3, 7, 21 and 60 days. localStorage key `luciole.grammaire.rappels`. `ARevoir.js` lists the due lessons |
-| `lecons/LeconView.js` | The lesson page: gist, **ConjStrip** (the verb's six forms on one band), the règles with examples, « À toi » (être only), sound and trap notes, Rappel |
+| `lecons/LeconView.js` | The lesson page: gist, **ConjStrip** (the verb's six forms on one band), the règles with examples (each with its ＋ button, a bookmark once saved), « À toi » (être only), sound and trap notes, Rappel |
+| `lecons/Lecon.js` + `reponse.js` | The Rappel: write the missing words, then « Vérifier » (juste / presque = accents or hyphens / pas tout à fait) or « Voir la réponse ». You still choose « Je m'en souvenais / À revoir » yourself |
 | `lecons/ConjStrip.js` | Replaces the conjugation table. Tap a form to hear it; ▶ plays all six, each one lit like a firefly; forms that sound the same share a colour; a verb selector when the lesson has several verbs |
 | `lecons/MiniEtre.js` + `Decomposer.js` | The mini-Atelier on the être lesson. The Décomposer is **off by default** (« ✦ Décomposer / ◎ Recomposer ») |
 | `app/grammaire/atelier/` | L'Atelier: sentence bench, 8 défis, fusion lab. `model.js` (verbs, complements, agreement, English), `phrase.js` (the sentence builder from the retired Hologramme) |
@@ -52,7 +53,7 @@ The 13–14 Dec commits on `main`:
 **Lesson links:** 37 lessons link to L'Atelier. The 10 marked `seeIn: "circuit"` show no link yet: they will get the switch.
 
 **Decided, not built yet (in order):**
-1. **« Trouve l'erreur »**: 3 sentences per lesson, built from the Circuit's Mode Panne. First on the être lesson, then the other 48. *Default proposed, not objected:* a lesson counts as « done » when its Trouve l'erreur is finished (saved in localStorage).
+1. **« Trouve l'erreur »**: built on 17 Dec for all 49 lessons, 3 sentences each, between the trap and the Rappel. You fix each sentence with one gesture: drag a piece onto the wrong block, slide a block in, drag the intruder to the tray, or move a block (mouse, touch, or keyboard/tap). Files: `lecons/TrouveErreur.js`, `trouve.js` (logic), `erreurs.js` (sentences), `faites.js` + `Faite.js` (« ✓ faite » on the lesson tiles). *Default, to confirm with Mel:* a lesson counts as « faite » once its three sentences are fixed (localStorage `luciole.grammaire.faites`). Mel still has to proofread the 147 sentences.
 2. **The Circuit switch** inside the three agreement lessons (articles indéfinis, féminin/pluriel des adjectifs, place de l'adjectif).
 3. **The Grammaire entrance:** Continuer · L'Atelier · À revoir, plus a small « Toutes les leçons » link.
 4. **Défis tied to progress:** drawn from finished lessons, mixed, each naming its lessons, missed ones back after 1, 3, 7, 21, 60 days; the 8 existing défis get tagged and join the pool. Then the Décomposer button on the Atelier bench, as a test.
@@ -86,7 +87,7 @@ The 13–14 Dec commits on `main`:
 
 ## Immediate next steps
 
-1. **Grammaire:** « Trouve l'erreur » on the être lesson, on branch `grammaire`.
+1. **Grammaire:** Mel tries « Trouve l'erreur » (all 49 lessons, branch `grammaire`) and proofreads the sentences.
 2. Mel reviews the day-theme deck and picks an option and an icon treatment (A or B). Then publish the 2 missing slides or drop them.
 3. Small fixes: the Lire icon on Apprendre; clean up local `feature/vocabulaire`.
 4. Update the README and the Carnet (see Recommendations).

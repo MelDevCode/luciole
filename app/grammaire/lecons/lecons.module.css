@@ -33,13 +33,19 @@
 .exIpa { margin: 2px 0; font-family: var(--font-ipa); color: var(--soft); font-size: var(--fs-base); }
 .exEn { margin: 0; color: var(--soft); font-size: var(--fs-base); }
 .target { background: color-mix(in srgb, var(--pink, #FF8AC9) 30%, transparent); color: inherit; border-radius: 6px; padding: 0 3px; box-shadow: inset 0 -2px 0 var(--pink, #FF8AC9); }
-.blank { display: inline-block; min-width: 2.5em; border-bottom: 2px dashed var(--accent); margin: 0 2px; }
+.blank { font: inherit; color: inherit; max-width: 100%; margin: 0 2px; padding: 2px 4px; background: transparent; border: 0; border-bottom: 2px dashed var(--accent); border-radius: 6px 6px 0 0; }
+.blank:focus { outline: none; border-bottom-style: solid; background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .listen { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--border, rgba(183,156,255,.4)); background: transparent; font-size: 18px; cursor: pointer; color: inherit; }
 .listen:focus-visible, .reveal:focus-visible, .btn:focus-visible, .ghost:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .recall .ex { justify-content: space-between; align-items: center; }
 .recallHow { margin: -4px 0 12px; color: var(--soft); font-size: calc(1em + 1px); }
-.recallRow { display: grid; gap: 2px; }
+.recallRow { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.recallForm { display: flex; flex-wrap: wrap; flex: 1; gap: 8px 12px; align-items: center; min-width: 0; }
+.recallForm .recallRow { flex: 1 1 280px; }
+.recallBtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback { margin: 4px 0 0; font-size: var(--fs-base); font-weight: 700; }
+.feedback del { font-weight: 400; color: var(--soft); }
 .reveal, .btn, .ghost { min-height: 44px; padding: 8px 16px; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .reveal, .btn { background: var(--btn); color: var(--btn-t, #fff); border: 0; box-shadow: 0 2px 0 var(--btn-d); }
 .ghost { background: transparent; color: inherit; border: 1.5px solid var(--border, rgba(183,156,255,.5)); }
@@ -63,6 +69,7 @@
 .tileUnit { font-size: var(--fs-xs); font-weight: 800; color: var(--room); }
 .tileTitle { font-weight: 800; font-size: var(--fs-base); }
 .tileGist { font-size: var(--fs-sm); color: var(--soft); }
+.tileDone { position: absolute; top: 12px; right: 14px; font-size: var(--fs-xs); font-weight: 800; color: var(--room); }
 .due, .dueNone { border-radius: 16px; padding: 12px 16px; background: var(--card); border: 1.5px dashed var(--accent); margin-bottom: 8px; }
 .dueNone { color: var(--soft); font-size: var(--fs-base); }
 .due p { margin: 0; }

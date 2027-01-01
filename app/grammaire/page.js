@@ -11,7 +11,7 @@ export const metadata = { title: "Grammaire" };
 const DOORS = [
   {
     href: "/grammaire/lecons", icon: "/img/icons/grammaire/lecons.png", name: "Les leçons", tag: `${LESSONS.length} leçons · ${ROOMS.length} salles`,
-    pitch: "The lessons of Odyssée A1, units 1–8, in order: the rules with examples, what you hear, the trap for Spanish and English speakers, and a recall that comes back after 1, 3, 7, 21 days.",
+    pitch: "The A1 lessons, in order: the rules with examples, what you hear, the trap for Spanish and English speakers, and a written recall that comes back after 1, 3, 7, 21 days.",
     covers: ROOMS.map(r => r.title).join(" · "),
   },
   {

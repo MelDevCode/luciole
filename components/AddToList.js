@@ -2,6 +2,7 @@
 /* "＋ Liste" button: add an item (word or phrase) to one of your lists, or
    create a new list with it. Used in Vocabulaire and in the Dictionnaire.
    A list that already has the item shows ✓ (click again to remove it).
+   compact: just a ＋, then a filled bookmark once saved (the grammar example rows).
 
    The menu is rendered in a PORTAL (directly in <body>, with position: fixed)
    so a parent with overflow: hidden (like the dictionary's result card) can't
@@ -26,7 +27,13 @@ function placeMenu(button) {
   };
 }
 
-export default function AddToList({ item, label = "＋ Liste", className = "" }) {
+const Bookmark = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z" fill="currentColor" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+  </svg>
+);
+
+export default function AddToList({ item, label = "＋ Liste", className = "", compact = false }) {
   const { lists, has, add, removeItem, create } = useLists();
   const [pos, setPos] = useState(null);           // null = closed
   const [name, setName] = useState("");
@@ -52,7 +59,10 @@ export default function AddToList({ item, label = "＋ Liste", className = "" })
     };
   }, [open]);
 
-  const inLists = lists.filter(l => has(l.id, item)).length;
+  const saved = lists.filter(l => has(l.id, item));
+  const inLists = saved.length;
+  // compact has no text: the name says what the icon shows
+  const hint = inLists ? `Dans ${inLists > 1 ? "les listes" : "la liste"} : ${saved.map(l => l.name).join(", ")}` : "Ajouter à une liste";
 
   function onCreate(e) {
     e.preventDefault();
@@ -63,10 +73,11 @@ export default function AddToList({ item, label = "＋ Liste", className = "" })
 
   return (
     <span className={`${styles.wrap} ${className}`}>
-      <button ref={button} type="button" className={`${styles.btn} ${inLists ? styles.saved : ""}`}
+      <button ref={button} type="button" className={`${styles.btn} ${compact ? styles.compact : ""} ${inLists ? styles.saved : ""}`}
+              {...(compact ? { "aria-label": `${hint} (${item.fr})`, title: hint } : {})}
               aria-expanded={open} aria-haspopup="true"
               onClick={() => setPos(open ? null : placeMenu(button.current))}>
-        {inLists ? `✓ ${inLists > 1 ? inLists + " listes" : "Dans une liste"}` : label}
+        {compact ? (inLists ? <Bookmark /> : "＋") : inLists ? `✓ ${inLists > 1 ? inLists + " listes" : "Dans une liste"}` : label}
       </button>
       {open && createPortal(
         <div ref={menu} className={styles.menu} role="group" aria-label="Mes listes" style={{ ...pos, width: MENU_WIDTH }}>

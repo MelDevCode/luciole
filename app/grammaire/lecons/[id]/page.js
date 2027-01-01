@@ -1,13 +1,14 @@
 /* /grammaire/lecons/[id] · one grammar lesson, in the Les mots layout:
    the lessons in the side menu, each rule followed by its examples as word rows
    (French + IPA + English + 🔊; a click opens the word panel: Je sais / À revoir,
-   a note, + Liste), the verb's conjugation table from the Dictionnaire, then the
-   recall. Server: the IPA and the conjugation tables are computed here.        */
+   a note, + Liste), the verb's conjugation table from the Dictionnaire, « Trouve
+   l'erreur », then the recall. Server: the IPA and the conjugation tables are computed here.        */
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import { conjugation } from "@/lib/dictionnaire/engine";
 import { allTenses, futurProche } from "@/lib/dictionnaire/tenses";
 import { LESSONS, RULES, RECALL, lessonById, roomById } from "../data";
+import { ERREURS } from "../erreurs";
 import LeconView from "../LeconView";
 import { exampleItem, plain } from "../items";
 
@@ -56,7 +57,7 @@ export default async function Page({ params }) {
   return (
     <PageShell wide>
       <LeconView lesson={{ id: l.id, title: l.title, gist: l.gist, unit: l.unit, sound: l.sound, trap: l.trap, seeIn: l.seeIn, table: l.table }}
-                 room={roomById(l.room)} rules={rules} tables={tables} recall={recall} nav={nav} />
+                 room={roomById(l.room)} rules={rules} tables={tables} recall={recall} erreurs={ERREURS[id] || []} nav={nav} />
     </PageShell>
   );
 }

@@ -1,12 +1,14 @@
 "use client";
 /* A grammar lesson in the Les mots layout (same components as Vocabulaire):
-   the verb's forms on one band (ConjStrip) · rule → examples (WordRow) · what you
-   hear · the trap · the recall · previous / next lesson.
-   A click on an example opens the word panel (Je sais / À revoir, note, + Liste). */
+   the verb's forms on one band (ConjStrip) · rule → examples (WordRow) · À toi · what you
+   hear · the trap · Trouve l'erreur · the recall · previous / next lesson.
+   Each example has its ＋ button (add to a list); a click on it opens the word panel
+   (Je sais / À revoir, note, + Liste). */
 import Link from "next/link";
 import { useState } from "react";
 import { WordRow } from "@/app/vocabulaire/WordCard";
 import WordPanel from "@/app/vocabulaire/WordPanel";
+import AddToList from "@/components/AddToList";
 import { useStatus } from "@/lib/vocab/useVocab";
 import { useStored } from "@/lib/useStored";
 import Rappel from "./Lecon";
@@ -14,13 +16,14 @@ import MiniEtre from "./MiniEtre";
 import MiniVerbe from "./MiniVerbe";
 import { A_TOI } from "./atoi";
 import ConjStrip from "./ConjStrip";
+import TrouveErreur from "./TrouveErreur";
 import v from "@/app/vocabulaire/vocabulaire.module.css";
 import s from "./lecons.module.css";
 
 // only L'Atelier has a door; the Circuit comes back as a switch inside the agreement lessons
 const PLAY = { atelier: "L'Atelier" };
 
-export default function LeconView({ lesson, room, rules, tables, recall, nav }) {
+export default function LeconView({ lesson, room, rules, tables, recall, erreurs, nav }) {
   const [openKey, setOpenKey] = useState(null);
 
   const [status] = useStatus();
@@ -38,8 +41,8 @@ export default function LeconView({ lesson, room, rules, tables, recall, nav }) 
         <span className={s.ruleEn}>{r.en}</span>
       </h3>
       {r.ex.length > 0 && (
-        <ul className={v.rows}>
-          {r.ex.map(w => <WordRow key={w.key} item={w} status={status[w.fr]} {...props} />)}
+        <ul className={`${v.rows} ${v.phrases}`}>
+          {r.ex.map(w => <WordRow key={w.key} item={w} status={status[w.fr]} {...props} action={<AddToList item={w} compact />} />)}
         </ul>
       )}
     </div>
@@ -81,7 +84,9 @@ export default function LeconView({ lesson, room, rules, tables, recall, nav }) 
           </div>
         )}
 
-        <Rappel lesson={{ id: lesson.id, title: lesson.title }} recall={recall} />
+        {erreurs?.length > 0 && <TrouveErreur key={`erreur:${lesson.id}`} id={lesson.id} items={erreurs} />}
+
+        <Rappel key={`rappel:${lesson.id}`} lesson={{ id: lesson.id, title: lesson.title }} recall={recall} />
 
         <footer className={s.foot}>
           {PLAY[lesson.seeIn] && <Link className={s.play} href={`/grammaire/${lesson.seeIn}`}>Manipuler dans {PLAY[lesson.seeIn]} →</Link>}

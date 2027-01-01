@@ -277,7 +277,7 @@ export const LESSONS = [
             { fr: "est-ce que → est-ce qu' devant une voyelle", en: "Est-ce qu'il vient ?" },
             { fr: "intonation montante ↗", en: "In speech, just raise your voice: C'est ton ami ? ↗" }],
     examples: [{ fr: "{Est-ce que} c'est ton passeport ?", en: "Is it your passport?" }, { fr: "{Est-ce qu'}elle est française ?", en: "Is she French?" },
-               { fr: "Tu viens ? ↗", en: "Are you coming?" }],
+               { fr: "Tu viens ?", en: "Are you coming?" }],
     trap: "Don't translate it word by word (is it that…): it's just a question marker.",
     sound: "est-ce que [ɛs.kə], one block, two syllables.",
     seeIn: "atelier" },
@@ -1478,7 +1478,7 @@ export const RULES = {
    "en": "In speech, just raise your voice: C'est ton ami ? ↗",
    "ex": [
     {
-     "fr": "Tu viens ? ↗",
+     "fr": "Tu viens ?",
      "en": "Are you coming?"
     }
    ]

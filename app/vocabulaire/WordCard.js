@@ -59,7 +59,8 @@ function Marked({ text }) {
     p.startsWith("{") ? <mark key={k} className={s.mark}>{p.slice(1, -1)}</mark> : <span key={k}>{p}</span>);
 }
 
-export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways }) {
+/* action: an extra button at the end of the row (the grammar lessons put « ＋ Liste » there) */
+export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways, action }) {
   const hover = useHoverSound(item, hoverSound);
   return (
     <li className={`${s.row} ${ipaAlways ? s.ipaOn : ""}`}>
@@ -69,6 +70,7 @@ export function WordRow({ item, status, onOpen, onRemove, hoverSound, ipaAlways 
         <span className={s.rowEn}>{item.en}</span>
       </button>
       <button type="button" className={s.rowPlay} onClick={() => { markHeard(item.fr); playWord(sayText(item), audioUrl(item)); }} aria-label={`Écouter ${item.fr}`}>🔊</button>
+      {action && <span className={s.rowAction}>{action}</span>}
       {onRemove && <button type="button" className={s.rowRemove} onClick={() => onRemove(item)} aria-label={`Retirer ${item.fr} de la liste`}>×</button>}
     </li>
   );
