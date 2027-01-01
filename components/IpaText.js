@@ -10,11 +10,17 @@
 
    data = what /api/ipa (lib/ipa/transcribe.js) returns. Use it anywhere.
    Props: silent (fade silent letters), traps (sounds Spanish speakers find
-   hard), compact (smaller, no explanation card: for the translator).         */
-import { useMemo, useState } from "react";
+   hard), compact (smaller, no explanation card: for the translator),
+   action (what to put at the end of each phrase, for a text of several lines
+   or a very long one: action({ fr, ipa }) → a button, or nothing).
+
+   The text keeps its lines and paragraphs, in French and in IPA.             */
+import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { speak } from "@/lib/voice";
 import { PHONEMES, LINKS, splitPhonemes } from "@/lib/ipa/phonemes";
+import { ipaLine } from "@/lib/ipa/liaison";
+import { MAX_ITEM_CHARS } from "@/lib/vocab/items";
 import s from "./IpaText.module.css";
 
 const SRC = { dict: "Dictionnaire", forme: "Forme d'un mot du dictionnaire", expr: "Expression", nombre: "Nombre", regles: "Règles d'orthographe (mot inconnu du dictionnaire)" };
@@ -22,6 +28,39 @@ const SRC = { dict: "Dictionnaire", forme: "Forme d'un mot du dictionnaire", exp
 const SAY = { z: "z", t: "t", n: "n", ʁ: "r", p: "p", v: "v", k: "k" };
 
 const defaultOn = link => (link?.type === "facult" ? link.on : !!link?.type && link.type !== "interdite");
+
+/** The words, line by line: [{ from, to, gap }] (gap: a new paragraph starts here) */
+function linesOf(words) {
+  const lines = [];
+  let from = 0;
+  words.forEach((w, i) => {
+    if (!w.br && i < words.length - 1) return;
+    lines.push({ from, to: i, gap: from > 0 && words[from - 1].br === 2 });
+    from = i + 1;
+  });
+  return lines;
+}
+
+const written = words => words.map(w => (w.lead ?? "") + w.t + (w.sep ?? "")).join("").trim();
+
+/** The phrases you can save, by the index of their last word: one per line, or
+    one per sentence when a line is too long for a list card.
+    None for a short text on one line, or for a heading like [Refrain].        */
+function phrasesOf(words, lines) {
+  const out = {};
+  if (lines.length === 1 && written(words).length <= MAX_ITEM_CHARS) return out;
+  const add = (from, to) => {
+    const part = words.slice(from, to + 1);
+    const fr = written(part);
+    if (fr.length <= MAX_ITEM_CHARS && !/^\[[^\]]*\]$/.test(fr)) out[to] = { fr, ipa: ipaLine(part) };
+  };
+  for (const { from, to } of lines) {
+    if (written(words.slice(from, to + 1)).length <= MAX_ITEM_CHARS) { add(from, to); continue; }
+    let start = from;
+    for (let i = from; i <= to; i++) if (i === to || words[i].pause === "‖") { add(start, i); start = i + 1; }
+  }
+  return out;
+}
 
 /** IPA text → one span per sound (schwa faded, Spanish traps marked; clickable if onSound) */
 function Sounds({ ipa, traps, onSound, selected }) {
@@ -35,8 +74,10 @@ function Sounds({ ipa, traps, onSound, selected }) {
   });
 }
 
-export default function IpaText({ data, silent = true, traps = false, compact = false }) {
+export default function IpaText({ data, silent = true, traps = false, compact = false, action = null }) {
   const words = useMemo(() => (data?.words ?? []).filter(w => !w.hidden), [data]);
+  const lines = useMemo(() => linesOf(words), [words]);
+  const phrases = useMemo(() => (action ? phrasesOf(words, lines) : {}), [action, words, lines]);
   const [on, setOn] = useState({});                 // links switched by hand: { index: true/false }
   const [sel, setSel] = useState(null);             // { kind: "word" | "link" | "sound", i, p }
   const [copied, setCopied] = useState(false);
@@ -53,17 +94,18 @@ export default function IpaText({ data, silent = true, traps = false, compact = 
     if (!compact) setSel({ kind: "link", i });
   }
 
-  // the IPA line, as pieces: words' sounds and the glowing links between them
-  const pieces = [];
-  words.forEach((w, i) => {
+  // one IPA line, as pieces: words' sounds and the glowing links between them
+  const piecesOf = ({ from, to }) => words.slice(from, to + 1).flatMap((w, k) => {
+    const i = from + k;
     const link = w.link;
     const linked = isOn(i) && link?.type;
-    pieces.push({ ipa: linked ? link.prevLinked : (link?.prevAlone ?? w.ipa), i });
-    if (i === last) return;
-    if (linked) pieces.push({ join: `.${link.c}${link.type === "enchain" ? "⁀" : "‿"}`, kind: link.type === "enchain" ? "enc" : link.type === "interdite" ? "bad" : "lz" });
-    else pieces.push({ join: w.pause ? ` ${w.pause} ` : " " });
+    const sound = { ipa: linked ? link.prevLinked : (link?.prevAlone ?? w.ipa) };
+    if (i === to) return [sound];
+    if (linked) return [sound, { join: `.${link.c}${link.type === "enchain" ? "⁀" : "‿"}`, kind: link.type === "enchain" ? "enc" : link.type === "interdite" ? "bad" : "lz" }];
+    return [sound, { join: w.pause ? ` ${w.pause} ` : " " }];
   });
-  const ipaText = pieces.map(p => p.ipa ?? p.join).join("").replace(/\.\./g, ".");
+  const ipaLines = lines.map(l => ({ ...l, pieces: piecesOf(l) }));
+  const ipaText = ipaLines.map(l => `${l.gap ? "\n" : ""}/${l.pieces.map(p => p.ipa ?? p.join).join("").replace(/\.\./g, ".")}/`).join("\n");
 
   // what the voice reads: a liaison on → its consonant goes onto the next word ("nous zavons");
   // a compulsory one switched off → a short pause, so you hear the difference
@@ -72,47 +114,63 @@ export default function IpaText({ data, silent = true, traps = false, compact = 
     const lk = prev?.link;
     const linkedFromPrev = i > 0 && isOn(i - 1) && lk && lk.type !== "enchain" && SAY[lk.c];
     const t = w.spelled || w.t;
-    return (i > 0 && !isOn(i - 1) && lk?.type === "oblig" ? ", " : i > 0 ? " " : "") + (linkedFromPrev ? SAY[lk.c] + t.replace(/^[hH]/, "") : t) + (w.pause === "‖" ? "." : w.pause ? "," : "");
+    return (i > 0 && !isOn(i - 1) && lk?.type === "oblig" ? ", " : i > 0 ? " " : "") + (linkedFromPrev ? SAY[lk.c] + t.replace(/^[hH]/, "") : t) + (w.pause === "‖" ? "." : w.pause || w.br ? "," : "");
   }).join("");
 
   function copy() {
-    navigator.clipboard?.writeText(`/${ipaText}/`);
+    navigator.clipboard?.writeText(ipaText);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
 
+  // one word of the sentence, with the link to the next one (and the phrase's button after its last word)
+  const wordAt = (w, i) => {
+    const link = w.link;
+    const extra = phrases[i] && action(phrases[i]);
+    return (
+      <Fragment key={i}>
+        <span className={s.wordWrap}>
+          {w.lead && <span className={s.punct}>{w.lead.trim()}</span>}
+          <button type="button" className={`${s.word} ${sel?.kind === "word" && sel.i === i ? s.on : ""}`}
+                  onClick={() => (compact ? speak(w.spelled || w.t) : pick({ kind: "word", i }))} aria-label={`${w.t} : ${w.ipa}`}>
+            {silent && w.parts
+              ? <>{w.elided && w.elided.t}{w.parts.map((part, k) => <span key={k} className={part.p === "" ? s.mute : undefined}>{casing(w, part.g, k)}</span>)}</>
+              : w.t}
+          </button>
+          {w.sep && w.sep !== "-" && w.sep.trim() && <span className={s.punct}>{w.sep.trim()}</span>}
+          {i < last && !w.br && (link?.type
+            ? (
+              <button type="button" onClick={() => clickLink(i)}
+                      className={`${s.link} ${s[link.type]} ${isOn(i) ? s.linkOn : ""}`}
+                      aria-pressed={isOn(i)} aria-label={`${LINKS[link.type].label} entre « ${w.t} » et « ${words[i + 1].t} »`}>
+                {isOn(i) ? (link.type === "enchain" ? "⁀" : "‿") : "·"}
+              </button>
+            )
+            : <span className={w.sep === "-" ? s.hyphen : s.gap}>{w.sep === "-" ? "-" : ""}</span>)}
+        </span>
+        {extra && <span className={s.action}>{extra}</span>}
+      </Fragment>
+    );
+  };
+
   return (
     <div className={`${s.wrap} ${compact ? s.compact : ""}`}>
       <p className={s.sentence} lang="fr">
-        {words.map((w, i) => {
-          const link = w.link;
-          return (
-            <span key={i} className={s.wordWrap}>
-              <button type="button" className={`${s.word} ${sel?.kind === "word" && sel.i === i ? s.on : ""}`}
-                      onClick={() => (compact ? speak(w.spelled || w.t) : pick({ kind: "word", i }))} aria-label={`${w.t} : ${w.ipa}`}>
-                {silent && w.parts
-                  ? <>{w.elided && w.elided.t}{w.parts.map((part, k) => <span key={k} className={part.p === "" ? s.mute : undefined}>{casing(w, part.g, k)}</span>)}</>
-                  : w.t}
-              </button>
-              {w.sep && w.sep !== "-" && w.sep.trim() && <span className={s.punct}>{w.sep.trim()}</span>}
-              {i < last && (link?.type
-                ? (
-                  <button type="button" onClick={() => clickLink(i)}
-                          className={`${s.link} ${s[link.type]} ${isOn(i) ? s.linkOn : ""}`}
-                          aria-pressed={isOn(i)} aria-label={`${LINKS[link.type].label} entre « ${w.t} » et « ${words[i + 1].t} »`}>
-                    {isOn(i) ? (link.type === "enchain" ? "⁀" : "‿") : "·"}
-                  </button>
-                )
-                : <span className={w.sep === "-" ? s.hyphen : s.gap}>{w.sep === "-" ? "-" : ""}</span>)}
-            </span>
-          );
-        })}
+        {lines.map(l => (
+          <span key={l.from} className={`${s.line} ${l.gap ? s.para : ""}`}>
+            {words.slice(l.from, l.to + 1).map((w, k) => wordAt(w, l.from + k))}
+          </span>
+        ))}
       </p>
 
       <p className={s.ipa} aria-live="polite">
-        /{pieces.map((p, k) => (p.ipa !== undefined
-          ? <span key={k}><Sounds ipa={p.ipa} traps={traps} onSound={compact ? null : ph => pick({ kind: "sound", p: ph })} selected={sel?.kind === "sound" ? sel.p : null} /></span>
-          : <span key={k} className={p.kind ? s[p.kind] : undefined}>{p.join}</span>))}/
+        {ipaLines.map(l => (
+          <span key={l.from} className={`${s.line} ${l.gap ? s.para : ""}`}>
+            /{l.pieces.map((p, k) => (p.ipa !== undefined
+              ? <span key={k}><Sounds ipa={p.ipa} traps={traps} onSound={compact ? null : ph => pick({ kind: "sound", p: ph })} selected={sel?.kind === "sound" ? sel.p : null} /></span>
+              : <span key={k} className={p.kind ? s[p.kind] : undefined}>{p.join}</span>))}/
+          </span>
+        ))}
       </p>
 
       {!compact && (
