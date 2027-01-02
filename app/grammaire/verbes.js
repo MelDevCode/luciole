@@ -1,4 +1,4 @@
-/* Grammaire · verbs of Odyssée A1, conjugated by hand.
+/* Grammaire · the A1 verbs, conjugated by hand.
    Each form: [written, IPA of the verb alone]. The pronoun's IPA and the
    liaison / enchaînement / élision are added by withPronoun(), so every
    table stays short and the rules live in one place.

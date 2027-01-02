@@ -12,7 +12,7 @@ const ROOMS = [
   { href: "/phonetique", color: "c-phon", icon: "/img/icons/phonetique.png",
     title: "Les sons", text: "L'alphabet, les voyelles, les consonnes, la liaison, les paires minimales" },
   { href: "/vocabulaire", color: "c-voc", icon: "/img/icons/vocabulaire.png",
-    title: "Les mots", text: "Les unités d'Odyssée, les thèmes, les nombres et les faux amis" },
+    title: "Les mots", text: "Les unités A1, les thèmes, les nombres et les faux amis" },
   { href: "/grammaire", color: "c-gram", icon: "/img/icons/grammaire.png",
     title: "Grammaire", text: "Les verbes, les articles, les questions" },
   { color: "c-dict", icon: "/img/icons/app/lire.png",

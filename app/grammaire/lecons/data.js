@@ -1,7 +1,7 @@
-/* Les leçons de grammaire · Odyssée A1, units 1–8 (from Mel's book: the rules follow
+/* Les leçons de grammaire · A1, units 1–8 (from Mel's class book: the rules follow
    its grammar boxes; the explanations, examples and traps are written for Luciole).
    Every lesson:
-     id, unit (Odyssée unit), room (see ROOMS), title (FR), gist (EN, one or two lines)
+     id, unit (class unit), room (see ROOMS), title (FR), gist (EN, one or two lines)
      rules     [{ fr, en }]           the rule as a pattern + what it means
      table     { head, rows }         optional
      examples  [{ fr, en }]           {…} marks the form the lesson is about (it glows)
