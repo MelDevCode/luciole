@@ -16,6 +16,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { vocabGroup } from "@/lib/vocab/views";
 import { COLLECTIONS } from "@/lib/vocab/data";
+import { THEMES } from "@/lib/vocab/themes";
 import { itemKey, dayIconOf } from "@/lib/vocab/items";
 import { useLists, useStatus } from "@/lib/vocab/useVocab";
 import { useStored } from "@/lib/useStored";
@@ -31,7 +32,6 @@ const UNITS = COLLECTIONS.filter(c => c.kind === "unit");
    A level with no units yet shows as "bientôt" in the selector.          */
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const levelOf = c => c.level ?? "A1";
-const THEMES = COLLECTIONS.filter(c => c.kind === "theme");
 const A1_WORDS = (() => {
   const seen = new Map();
   for (const c of COLLECTIONS) for (const sec of c.sections) for (const w of sec.words) if (!seen.has(w.fr)) seen.set(w.fr, w);
@@ -69,7 +69,7 @@ export default function Vocabulaire({ initial, initialNumber }) {
   const noList = group === "listes" && !list;
   const collection = useMemo(() => (list || noList ? null
     : numbers ? { ...NUMBERS, label: "Thème", sections: [] }
-    : COLLECTIONS.find(c => c.id === sel) ?? COLLECTIONS[0]), [list, noList, numbers, sel]);
+    : [...UNITS, ...THEMES].find(c => c.id === sel) ?? UNITS[0]), [list, noList, numbers, sel]);
 
   // Sections to show: a collection has titled sections, a list is one block
   const sections = useMemo(() => (list ? [{ title: "", words: list.items }] : collection?.sections ?? []), [list, collection]);

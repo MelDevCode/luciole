@@ -109,7 +109,8 @@ lib/                  ← plain JavaScript helpers (no UI)
     tenses.js         ← tense names, groups, avoir/être tables (server + browser)
     format.js · words.js
   vocab/
-    data.js           ← the A1 words: units 0–4 + icon themes (one word per line)
+    data.js           ← the A1 words, by unit (one word per line)
+    themes.js         ← the themes: which of those words each one shows
     items.js          ← one shape for words and phrases, from any source
     useVocab.js       ← my lists, Je sais / À revoir, notes (saved in the browser)
   nombres.js          ← 0 → 999 999 999 999 in French words + IPA (liaisons, 1990 spelling,
