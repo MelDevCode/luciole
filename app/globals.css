@@ -762,6 +762,7 @@ html, body { overflow-x: clip; }
   content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
   background: var(--nav-line); box-shadow: 0 0 10px var(--nav-line);
 }
+[data-theme="jour"] .topnav-subitem[aria-current="page"]::after { box-shadow: none; }   /* by day: a plain line, no glow */
 
 /* the room before its pages ("Les sons" | Mon guide · L'alphabet…) */
 .topnav-room { display: flex; align-items: center; }
