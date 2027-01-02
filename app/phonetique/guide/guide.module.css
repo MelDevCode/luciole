@@ -2,6 +2,7 @@
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .head :global(.meli) { --meli-h: 145px; margin: 0; }
+@media (max-width: 640px) { .head :global(.meli) { --meli-h: 92px; } }
 .lede { margin: 6px 0 12px; color: var(--soft); font-size: 17px; }
 .print {
   font: inherit; font-weight: 600; cursor: pointer; color: var(--btn-t);

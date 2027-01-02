@@ -619,7 +619,11 @@ body {
 /* =========================================================
    Heure bleue: glass panels + ambient layers (js/ambiance.js)
    ========================================================= */
-.app { position: relative; z-index: 3; overflow-x: clip; }   /* Méli's glow may spill out of her box: never past the page edge (clip, unlike hidden, keeps position: sticky working) */
+.app { position: relative; z-index: 3; }
+/* Méli's glow may spill out of her box and out of the column: it stops only at the edge of the
+   window. Keep this on html and body, never on .app: the column is narrower than the window, so there it
+   cut Méli off in a straight line. (clip, unlike hidden, keeps position: sticky working) */
+html, body { overflow-x: clip; }
 .result, .empty, .modal, .conj, .vcard, .gh, .pairs {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
@@ -918,7 +922,7 @@ body {
 .page-head .meli { --meli-h: 145px; margin: 0; }   /* pinned to the right edge; same size as Mon carnet's */
 
 /* ---------- Méli ---------- */
-/* Méli's box is the jellyfish itself (components/Meli.js): its height is --meli-h,
+/* Méli's box holds her and her props (components/Meli.js): its height is --meli-h,
    the same in both themes and for every pose. The image inside is scaled and
    shifted to fit, and its glow spills outside the box. */
 .meli { --meli-h: 140px; position: relative; display: block; flex: none; height: var(--meli-h); margin: 0 auto;
@@ -949,6 +953,15 @@ body {
   .hero-text { left: 18px; top: 16px; font-size: 30px; }
   .page-head .meli { --meli-h: 92px; }
   .scene .meli { --meli-h: 130px; }
+}
+/* narrow phones: a long title (« Mes traductions ») must leave room for all of Méli */
+@media (max-width: 480px) {
+  .page-head, .page-head .page-title { gap: 10px; }
+  .page-head .page-title .ico-img { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .page-head .page-title { font-size: 27px; }
+  .page-head .meli { --meli-h: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { .meli { animation: none; } }
 
