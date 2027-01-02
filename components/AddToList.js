@@ -2,7 +2,7 @@
 /* "＋ Liste" button: add an item (word or phrase) to one of your lists, or
    create a new list with it. Used in Vocabulaire and in the Dictionnaire.
    A list that already has the item shows ✓ (click again to remove it).
-   compact: just a ＋, then a filled bookmark once saved (the grammar example rows).
+   compact: just a ＋, then a filled bookmark once saved (grammar example rows, faux amis).
 
    The menu is rendered in a PORTAL (directly in <body>, with position: fixed)
    so a parent with overflow: hidden (like the dictionary's result card) can't

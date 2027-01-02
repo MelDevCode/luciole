@@ -21,7 +21,7 @@ function FauxAmi({ f, track, lit }) {
         <button type="button" className={s.word} onClick={() => playWord(f.fr)} title="Écouter">
           <span className={s.fr}>{f.fr}</span> <Ipa text={f.ipa} className={s.ipa} />
         </button>
-        <AddToList item={{ fr: f.fr, en: f.means, ipa: f.ipa, t: "faux ami", ex: f.ex, exIpa: f.exIpa, exEn: f.exEn, from: "faux-amis" }} />
+        <AddToList item={{ fr: f.fr, en: f.means, ipa: f.ipa, t: "faux ami", ex: f.ex, exIpa: f.exIpa, exEn: f.exEn, from: "faux-amis" }} compact />
       </div>
       <p className={s.means}>= {f.means}</p>
       <button type="button" className={s.ex} onClick={() => playWord(f.ex)} title="Écouter la phrase">
