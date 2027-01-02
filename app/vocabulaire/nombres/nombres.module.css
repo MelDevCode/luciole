@@ -19,22 +19,45 @@
   background: var(--surface-2); border: 2px solid var(--edge); border-radius: 14px; padding: 6px 14px;
 }
 .smallBtn:hover { border-color: var(--btn); }
-.listen { position: absolute; top: 18px; right: 18px; margin-top: 0; }   /* same pill as the Dictionnaire, in the top right corner */
+.listen { position: absolute; top: 18px; right: 18px; margin-top: 0; display: grid; place-items: center; width: 48px; height: 44px; padding: 0; }   /* same look as the Dictionnaire pill, icon only, in the top right corner */
 
 /* ---------- the number ---------- */
 .dida { display: grid; gap: 18px; }
 .didaCard {
-  --c: hsl(var(--hue) 85% var(--num-l));   /* lighter at night, deeper by day (globals.css) */
-  position: relative;
+  --c: hsl(var(--hue) var(--sat, 85%) var(--lum, var(--num-l)));   /* lighter at night, deeper by day (globals.css) */
+  position: relative; container-type: inline-size;
   padding: 20px 22px; background: var(--card); border: 3px solid var(--edge); border-radius: 26px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent);
 }
-.didaTop { display: flex; align-items: center; gap: 18px; padding-right: 120px; }
+.didaTop { display: flex; align-items: center; gap: 18px; padding-right: 60px; }
+/* long numbers: words below, and digits that shrink just enough to stay on one line
+   beside the speaker button (100cqi = the card's width, .5em ≈ one digit) */
+.didaLong { flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 0; }
+.didaLong .didaNum {
+  display: flex; align-items: center; min-width: 0; min-height: 48px; white-space: nowrap;   /* 48px: the words start under the button */
+  font-size: min(calc((100cqi - 64px) / (var(--chars) * .5)), clamp(48px, 9vw, 76px));
+  text-shadow: 0 .05em 0 color-mix(in srgb, var(--c) 35%, #000), 0 0 .34em color-mix(in srgb, var(--c) 45%, transparent);
+}
 .didaNum {
   flex: none; min-width: 96px; text-align: center;
   font-family: var(--font-fredoka), var(--font-zen); font-weight: 700; font-size: clamp(48px, 9vw, 76px); line-height: 1;
   color: var(--c); text-shadow: 0 4px 0 color-mix(in srgb, var(--c) 35%, #000), 0 0 26px color-mix(in srgb, var(--c) 45%, transparent);
 }
+/* by day, red, blue, purple and pink are too bright next to the other tens: same hues, softer */
+:global(html[data-theme="jour"]) [data-decade="0"] { --sat: 52%; --lum: 46%; }    /* red */
+:global(html[data-theme="jour"]) [data-decade="7"] { --sat: 42%; --lum: 50%; }    /* blue */
+:global(html[data-theme="jour"]) [data-decade="8"] { --sat: 36%; --lum: 52%; }    /* purple */
+:global(html[data-theme="jour"]) [data-decade="9"] { --sat: 36%; --lum: 47%; }    /* pink */
+:global(html[data-theme="jour"]) [data-decade="10"] { --sat: 46%; --lum: 47%; }   /* 100 and more */
+/* and yellow-green, greens and teal are too pale to read on their tiles: a little darker */
+:global(html[data-theme="jour"]) [data-decade="2"] { --lum: 30%; }
+:global(html[data-theme="jour"]) :is([data-decade="3"], [data-decade="4"], [data-decade="5"]) { --lum: 31%; }
+/* by day, a halo on a pale card looks like a smudge: no glow, and an edge in a deeper shade
+   of the number's own colour instead of near-black */
+:global(html[data-theme="jour"]) .didaNum { text-shadow: 0 .05em 0 color-mix(in srgb, var(--c) 72%, #1b1140); }
+/* the edge is drawn INSIDE the tile (inset), so a lit tile never touches the one below */
+:global(html[data-theme="jour"]) .tileOn { border: 0; box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--c) 72%, #1b1140); }
+:global(html[data-theme="jour"]) .grid .tileOn:last-child { padding: 10px; }   /* 100: makes up for the missing 2px border */
 .didaWords { margin: 0; font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
 .didaIpa { margin: 4px 0 0; font-family: var(--font-ipa); font-size: 20px; color: var(--soft); overflow-wrap: anywhere; }
 .pieces { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
@@ -52,7 +75,7 @@
 .gridHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
 .tile {
-  --c: hsl(var(--hue) 85% var(--num-l));
+  --c: hsl(var(--hue) var(--sat, 85%) var(--lum, var(--num-l)));
   aspect-ratio: 1; display: grid; place-items: center;
   font-family: var(--font-fredoka), var(--font-zen); font-weight: 600; font-size: clamp(14px, 2.2vw, 20px);
   color: var(--c); cursor: pointer;
@@ -63,10 +86,11 @@
 .tile:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .tileOn { color: var(--num-on); background: var(--c); border-color: var(--c); transform: scale(1.1); box-shadow: 0 0 18px var(--c); }
 .grid .tile:last-child { grid-column: 1 / -1; aspect-ratio: auto; padding: 8px; }   /* 100 gets its own row */
+.grid .tileOn:last-child { transform: scale(1.01, 1.1); }   /* as wide as the grid: 1.1 would stick out on both sides */
 
 /* ---------- tablet / phone ---------- */
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .didaTop { flex-wrap: wrap; padding-right: 0; gap: 10px; }
+  .didaTop:not(.didaLong) { flex-wrap: wrap; padding-right: 0; gap: 10px; }
   .didaTop .grow { flex-basis: 100%; }
 }

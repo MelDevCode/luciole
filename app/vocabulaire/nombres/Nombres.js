@@ -2,7 +2,8 @@
 /* Les nombres (browser side), engine in lib/nombres.js:
    - search any number in digits → words, IPA, sound
    - the pieces of the number (soixante · et · onze = 60 + 11)
-   - Seul / + livres / + ans: how the end changes before a noun (liaison)
+   - Seul / + livres / + ans: how the end changes before a noun (liaison);
+     hidden when it does not change (douze, mille…)
    - tips for the traps the number uses
    - the grid from 0 to 100: click to hear, or count out loud
    Shown as the "Les nombres" theme of Vocabulaire; the number is kept in the
@@ -11,7 +12,7 @@ import { useMemo, useRef, useState } from "react";
 import Ipa from "@/components/Ipa";
 import { playWord } from "@/lib/audio";
 import { speak } from "@/lib/voice";
-import { frenchNumber, parseNumber, breakdown, formatNumber, MAX } from "@/lib/nombres";
+import { frenchNumber, parseNumber, breakdown, formatNumber, endingChanges, MAX } from "@/lib/nombres";
 import s from "./nombres.module.css";
 
 const UP_TO_100 = Array.from({ length: 101 }, (_, i) => i);
@@ -65,23 +66,29 @@ function Search({ onFind, placeholder = "Un nombre : 71, 1 984, 2 000 000…" })
   );
 }
 
-function ContextSwitch({ value, onChange }) {
+function ContextSwitch({ value, onChange, one }) {
   return (
     <div className={s.contexts} role="group" aria-label="Avec un nom ?">
       {CONTEXTS.map(([id, label]) => (
-        <button key={id} type="button" className="tog" aria-pressed={value === id} onClick={() => onChange(id)}>{label}</button>
+        <button key={id} type="button" className="tog" aria-pressed={value === id} onClick={() => onChange(id)}>{one ? label.replace(/s$/, "") : label}</button>
       ))}
     </div>
   );
 }
 
+/* From 6 digits on, the words go below the number: beside it they had no room left */
+const isLong = n => n > 99_999;
+
 const decade = n => (n >= 100 ? 10 : Math.floor(n / 10));
+// one colour per ten; data-decade lets the CSS soften some of them by day
+const tint = n => ({ "data-decade": decade(n), style: { "--hue": (decade(n) * 33) % 360 } });
 
 export default function Nombres({ start = 21 }) {
   const [n, setNum] = useState(start);
   const setN = k => { setNum(k); setUrl(k); };
   const [context, setContext] = useState("seul");
-  const r = useMemo(() => frenchNumber(n, { context }), [n, context]);
+  const changes = endingChanges(n);
+  const r = useMemo(() => frenchNumber(n, { context: changes ? context : "seul" }), [n, context, changes]);
   const { counting, count, stop } = useCounter();
   const sum = breakdown(n);
 
@@ -89,26 +96,30 @@ export default function Nombres({ start = 21 }) {
     <div className={s.dida}>
       <Search onFind={setN} />
 
-      <article className={s.didaCard} style={{ "--hue": (decade(n) * 33) % 360 }}>
-        <div className={s.didaTop}>
+      <article className={s.didaCard} {...tint(n)}>
+        <div className={`${s.didaTop} ${isLong(n) ? s.didaLong : ""}`} style={{ "--chars": formatNumber(n).length }}>
           <span className={s.didaNum}>{formatNumber(n)}</span>
           <div className={s.grow}>
             <p className={s.didaWords}>{r.say}</p>
             <p className={s.didaIpa}><Ipa text={r.ipa} /></p>
           </div>
-          <button type="button" className={`listen ${s.listen}`} onClick={() => say(r)}>🔊 Écouter</button>
+          <button type="button" className={`listen ${s.listen}`} aria-label="Écouter" title="Écouter" onClick={() => say(r)}><span aria-hidden="true">🔊</span></button>
         </div>
 
-        <div className={s.pieces} aria-label="Les morceaux">
-          {r.parts.map((p, i) => (
-            <span key={i} className={`${s.piece} ${p.role === "et" ? s.pieceEt : ""}`}>
-              <b>{p.w}</b><small>/{p.ipa}/</small>
-            </span>
-          ))}
-          {sum && <span className={s.sum}>= {sum}</span>}
-        </div>
+        {/* one piece only (douze, trente): no box, it would just repeat the word above.
+            dix-sept to dix-neuf keep their sum (10 + 7) */}
+        {(r.parts.length > 1 || sum) && (
+          <div className={s.pieces} aria-label="Les morceaux">
+            {r.parts.length > 1 && r.parts.map((p, i) => (
+              <span key={i} className={`${s.piece} ${p.role === "et" ? s.pieceEt : ""}`}>
+                <b>{p.w}</b><small>/{p.ipa}/</small>
+              </span>
+            ))}
+            {sum && <span className={s.sum}>= {sum}</span>}
+          </div>
+        )}
 
-        <ContextSwitch value={context} onChange={setContext} />
+        {changes && <ContextSwitch value={context} onChange={setContext} one={n === 1} />}
 
         {r.notes.length > 0 && (
           <ul className={s.tips}>
@@ -126,7 +137,7 @@ export default function Nombres({ start = 21 }) {
       <div className={s.grid}>
         {UP_TO_100.map(i => (
           <button key={i} type="button" className={`${s.tile} ${i === n ? s.tileOn : ""}`}
-                  style={{ "--hue": (decade(i) * 33) % 360 }} title={frenchNumber(i).words}
+                  {...tint(i)} title={frenchNumber(i).words}
                   onClick={() => { setN(i); say(frenchNumber(i)); }}>
             {i}
           </button>
